@@ -1620,10 +1620,544 @@
     "record": "results/cases/CVE-2013-1792/rep10/metrics.json"
   },
   {
+    "method": "IPB",
     "cve": "CVE-2015-7550",
-    "status": "not_started",
-    "record": "results/cases/CVE-2015-7550/not-started/status.json",
-    "bug_result": null
+    "repetition": 1,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep01/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2015-7550",
+    "repetition": 2,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep02/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2015-7550",
+    "repetition": 3,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep03/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2015-7550",
+    "repetition": 4,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep04/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2015-7550",
+    "repetition": 5,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep05/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2015-7550",
+    "repetition": 6,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep06/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2015-7550",
+    "repetition": 7,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep07/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2015-7550",
+    "repetition": 8,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep08/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2015-7550",
+    "repetition": 9,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep09/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2015-7550",
+    "repetition": 10,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 95,
+    "schedules_to_first_bug": 8,
+    "buggy_schedules": 14,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 2
+      },
+      {
+        "bound": 2,
+        "executed": 16,
+        "buggy": 3
+      },
+      {
+        "bound": 3,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 4,
+        "executed": 22,
+        "buggy": 3
+      },
+      {
+        "bound": 5,
+        "executed": 22,
+        "buggy": 3
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "unseparated",
+    "record": "results/cases/CVE-2015-7550/rep10/metrics.json"
   },
   {
     "cve": "CVE-2016-1972",
@@ -1638,16 +2172,1084 @@
     "bug_result": null
   },
   {
+    "method": "IPB",
     "cve": "CVE-2016-7911",
-    "status": "not_started",
-    "record": "results/cases/CVE-2016-7911/not-started/status.json",
-    "bug_result": null
+    "repetition": 1,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep01/metrics.json"
   },
   {
+    "method": "IPB",
+    "cve": "CVE-2016-7911",
+    "repetition": 2,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep02/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-7911",
+    "repetition": 3,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep03/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-7911",
+    "repetition": 4,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep04/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-7911",
+    "repetition": 5,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep05/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-7911",
+    "repetition": 6,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep06/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-7911",
+    "repetition": 7,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep07/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-7911",
+    "repetition": 8,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep08/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-7911",
+    "repetition": 9,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep09/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-7911",
+    "repetition": 10,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": true,
+    "schedules_explored": 122,
+    "schedules_to_first_bug": 3,
+    "buggy_schedules": 38,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 1
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 3
+      },
+      {
+        "bound": 2,
+        "executed": 20,
+        "buggy": 7
+      },
+      {
+        "bound": 3,
+        "executed": 29,
+        "buggy": 9
+      },
+      {
+        "bound": 4,
+        "executed": 30,
+        "buggy": 9
+      },
+      {
+        "bound": 5,
+        "executed": 30,
+        "buggy": 9
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "NPD",
+    "record": "results/cases/CVE-2016-7911/rep10/metrics.json"
+  },
+  {
+    "method": "IPB",
     "cve": "CVE-2016-9806",
-    "status": "not_started",
-    "record": "results/cases/CVE-2016-9806/not-started/status.json",
-    "bug_result": null
+    "repetition": 1,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep01/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-9806",
+    "repetition": 2,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep02/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-9806",
+    "repetition": 3,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep03/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-9806",
+    "repetition": 4,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep04/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-9806",
+    "repetition": 5,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep05/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-9806",
+    "repetition": 6,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep06/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-9806",
+    "repetition": 7,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep07/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-9806",
+    "repetition": 8,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep08/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-9806",
+    "repetition": 9,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep09/metrics.json"
+  },
+  {
+    "method": "IPB",
+    "cve": "CVE-2016-9806",
+    "repetition": 10,
+    "row_index": 1,
+    "status": "completed",
+    "bug_found": false,
+    "schedules_explored": 226,
+    "schedules_to_first_bug": null,
+    "buggy_schedules": 0,
+    "bounds": [
+      {
+        "bound": 0,
+        "executed": 3,
+        "buggy": 0
+      },
+      {
+        "bound": 1,
+        "executed": 10,
+        "buggy": 0
+      },
+      {
+        "bound": 2,
+        "executed": 27,
+        "buggy": 0
+      },
+      {
+        "bound": 3,
+        "executed": 50,
+        "buggy": 0
+      },
+      {
+        "bound": 4,
+        "executed": 65,
+        "buggy": 0
+      },
+      {
+        "bound": 5,
+        "executed": 71,
+        "buggy": 0
+      }
+    ],
+    "pb_limits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "per_bound_limit": 10000,
+    "bug_type": "DF",
+    "record": "results/cases/CVE-2016-9806/rep10/metrics.json"
   },
   {
     "cve": "CVE-2017-15265",

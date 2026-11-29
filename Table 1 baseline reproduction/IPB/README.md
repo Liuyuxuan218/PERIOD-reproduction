@@ -8,9 +8,9 @@ The ten programs are CVE-2009-3547, CVE-2011-2183, CVE-2013-1792, CVE-2015-7550,
 
 ## 2. Experimental Results
 
-Three of the ten programs have finished both methods. The other seven have not been reached, and their rows stay empty. An empty cell is not zero and it is not 10,000. A signal 11 crash is counted on a program's single published bug row. These programs do not produce an AddressSanitizer type.
+Six of the ten programs have finished both methods. CVE-2016-1972 and CVE-2016-1973 failed to compile, so they have no campaigns. CVE-2017-15265 and CVE-2017-6346 were not run. Their rows stay empty. An empty cell is not zero and it is not 10,000. A signal 11 crash is a program-level count. Programs with two published bug rows keep both rows, and the count is not split into those bug types. These programs do not produce an AddressSanitizer type.
 
-CVE-2009-3547: 10/10 campaigns detected the signal 11 crash. Measured first / explored / buggy is 3 ± 0 / 46 ± 0 / 6 ± 0. CVE-2011-2183: 10/10 campaigns detected the signal 11 crash. Measured first / explored / buggy is 5.5 ± 2.6 / 104.5 ± 25.8 / 10 ± 4.2. CVE-2013-1792: 10/10 campaigns detected the signal 11 crash. Measured first / explored / buggy is 15 ± 0 / 321 ± 0 / 18 ± 0.
+CVE-2009-3547: 10/10 campaigns detected the signal 11 crash. Measured first / explored / buggy is 3 ± 0 / 46 ± 0 / 6 ± 0. CVE-2011-2183: 10/10 campaigns detected the signal 11 crash. Measured first / explored / buggy is 5.5 ± 2.6 / 104.5 ± 25.8 / 10 ± 4.2. CVE-2013-1792: 10/10 campaigns detected the signal 11 crash. Measured first / explored / buggy is 15 ± 0 / 321 ± 0 / 18 ± 0. CVE-2015-7550: 10/10 campaigns detected the signal 11 crash. Measured first / explored / buggy is 8 ± 0 / 95 ± 0 / 14 ± 0. CVE-2016-7911: 10/10 campaigns detected the signal 11 crash. Measured first / explored / buggy is 3 ± 0 / 122 ± 0 / 38 ± 0. CVE-2016-9806: 0/10 campaigns detected the signal 11 crash. Measured first / explored / buggy is not measured / 226 ± 0 / 0 ± 0.
 
 The logs are under `results/cases/`. The generated table is [results/summary.csv](results/summary.csv).
 
@@ -19,14 +19,14 @@ The logs are under `results/cases/`. The generated table is [results/summary.csv
 | CVE-2009-3547 | NPD | 1 | 3 / 36 / 5 | 10/10 detected | 3 ± 0 / 46 ± 0 / 6 ± 0 |
 | CVE-2011-2183 | NPD | 1 | 8 / 98 / 11 | 10/10 detected | 5.5 ± 2.6 / 104.5 ± 25.8 / 10 ± 4.2 |
 | CVE-2013-1792 | NPD | 1 | 15 / 321 / 18 | 10/10 detected | 15 ± 0 / 321 ± 0 / 18 ± 0 |
-| CVE-2015-7550 | NPD | 1 | 8 / 73 / 11 | Not started | not measured |
-| CVE-2015-7550 | NPD | 2 | 16 / blank / 881 | Not started | not measured |
+| CVE-2015-7550 | NPD | 1 | 8 / 73 / 11 | 10/10 detected | 8 ± 0 / 95 ± 0 / 14 ± 0 |
+| CVE-2015-7550 | NPD | 2 | 16 / blank / 881 | not separated | not separated |
 | CVE-2016-1972 | UAF | 1 | 91 / L (10,000) / 918 | Not started | not measured |
 | CVE-2016-1972 | DF | 2 | blank / blank / 0 | Not started | not measured |
 | CVE-2016-1973 | NPD | 1 | blank / blank / 0 | Not started | not measured |
 | CVE-2016-1973 | UAF | 2 | blank / L (10,000) / 0 | Not started | not measured |
-| CVE-2016-7911 | NPD | 1 | 8 / 204 / 66 | Not started | not measured |
-| CVE-2016-9806 | DF | 1 | 9 / 226 / 84 | Not started | not measured |
+| CVE-2016-7911 | NPD | 1 | 8 / 204 / 66 | 10/10 detected | 3 ± 0 / 122 ± 0 / 38 ± 0 |
+| CVE-2016-9806 | DF | 1 | 9 / 226 / 84 | 0/10 detected | not measured / 226 ± 0 / 0 ± 0 |
 | CVE-2017-15265 | UAF | 1 | blank / 88 / 0 | Not started | not measured |
 | CVE-2017-15265 | NPD | 2 | blank / blank / 0 | Not started | not measured |
 | CVE-2017-6346 | UAF | 1 | blank / L (10,000) / 0 | Not started | not measured |
@@ -68,16 +68,19 @@ Rebuild the tables from whatever campaign records exist. With no `metrics.json` 
 python scripts/analyze.py
 ```
 
-A later run belongs in `results/cases/<CVE-ID>/<repetition>-<attempt>/` and is reusable only when its recorded source, tool commit, build, executable, arguments, budget, timeout, repetition, and seed match the request. This submission has no such record.
+The six finished programs have their campaign logs and metrics under `results/cases/`.
 
 ## 5. Comparison with Table 1
 
-CVE-2009-3547 publishes first 3, explored 36, and buggy 5. The executed bounds 0 through 5 measure 3 ± 0 / 46 ± 0 / 6 ± 0. Bounds 0 through 4 alone are 36 schedules and 5 buggy schedules. The ten campaigns use `srand(0)`, so a standard deviation of 0 is a repeated deterministic search.
-CVE-2011-2183 publishes first 8, explored 98, and buggy 11. The executed bounds 0 through 5 measure 5.5 ± 2.6 / 104.5 ± 25.8 / 10 ± 4.2. Bounds 0 through 4 alone are 61 schedules and 5 buggy schedules. The ten campaigns use `srand(0)`, so a standard deviation of 0 is a repeated deterministic search.
-CVE-2013-1792 publishes first 15, explored 321, and buggy 18. The executed bounds 0 through 5 measure 15 ± 0 / 321 ± 0 / 18 ± 0. Bounds 0 through 4 alone are 233 schedules and 13 buggy schedules. The ten campaigns use `srand(0)`, so a standard deviation of 0 is a repeated deterministic search.
+CVE-2009-3547 publishes first 3, explored 36, and buggy 5. Across ten campaigns the measured first / explored / buggy is 3 ± 0 / 46 ± 0 / 6 ± 0. 10 campaigns have bounds 0 through 4 equal to 36 schedules and 5 buggy schedules, and bounds 0 through 5 equal to 46 / 6 / 3. The campaigns use `srand(0)`.
+CVE-2011-2183 publishes first 8, explored 98, and buggy 11. Across ten campaigns the measured first / explored / buggy is 5.5 ± 2.6 / 104.5 ± 25.8 / 10 ± 4.2. 5 campaigns have bounds 0 through 4 equal to 61 schedules and 5 buggy schedules, and bounds 0 through 5 equal to 80 / 6 / 3; 5 campaigns have bounds 0 through 4 equal to 98 schedules and 11 buggy schedules, and bounds 0 through 5 equal to 129 / 14 / 8. The campaigns use `srand(0)`.
+CVE-2013-1792 publishes first 15, explored 321, and buggy 18. Across ten campaigns the measured first / explored / buggy is 15 ± 0 / 321 ± 0 / 18 ± 0. 10 campaigns have bounds 0 through 4 equal to 233 schedules and 13 buggy schedules, and bounds 0 through 5 equal to 321 / 18 / 15. The campaigns use `srand(0)`.
+CVE-2015-7550 publishes first 8, explored 73, and buggy 11. Across ten campaigns the measured first / explored / buggy is 8 ± 0 / 95 ± 0 / 14 ± 0. 10 campaigns have bounds 0 through 4 equal to 73 schedules and 11 buggy schedules, and bounds 0 through 5 equal to 95 / 14 / 8. The campaigns use `srand(0)`.
+CVE-2016-7911 publishes first 8, explored 204, and buggy 66. Across ten campaigns the measured first / explored / buggy is 3 ± 0 / 122 ± 0 / 38 ± 0. 10 campaigns have bounds 0 through 4 equal to 92 schedules and 29 buggy schedules, and bounds 0 through 5 equal to 122 / 38 / 3. The campaigns use `srand(0)`.
+CVE-2016-9806 publishes first 9, explored 226, and buggy 84. Across ten campaigns the measured first / explored / buggy is not measured / 226 ± 0 / 0 ± 0. 10 campaigns have bounds 0 through 4 equal to 155 schedules and 0 buggy schedules, and bounds 0 through 5 equal to 226 / 0 / not measured. The campaigns use `srand(0)`.
 
-The other programs have no measurement, so they are not counted as missed bugs. The guest is still running those campaigns.
+CVE-2016-1972 and CVE-2016-1973 have no measurement because they failed to compile. CVE-2017-15265 and CVE-2017-6346 were not run. They are not counted as missed bugs.
 
 ### Final Result
 
-The first three programs have finished IPB campaigns. The measured values above are the ones in the saved logs. The remaining seven programs are not part of this submission.
+Six programs have finished IPB campaigns. The measured values above are the ones in the saved logs. CVE-2016-1972, CVE-2016-1973, CVE-2017-15265, and CVE-2017-6346 are not part of this submission.

@@ -8,25 +8,25 @@ The ten programs are CVE-2009-3547, CVE-2011-2183, CVE-2013-1792, CVE-2015-7550,
 
 ## 2. Experimental Results
 
-Three of the ten programs have finished both methods. The other seven have not been reached, and their rows stay empty. An empty cell is not zero and it is not 10,000. A signal 11 crash is counted on a program's single published bug row. These programs do not produce an AddressSanitizer type.
+Six of the ten programs have finished both methods. CVE-2016-1972 and CVE-2016-1973 failed to compile, so they have no campaigns. CVE-2017-15265 and CVE-2017-6346 were not run. Their rows stay empty. An empty cell is not zero and it is not 10,000. A signal 11 crash is a program-level count. Programs with two published bug rows keep both rows, and the count is not split into those bug types. These programs do not produce an AddressSanitizer type.
 
-CVE-2009-3547: 11/11 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 3.8 ± 2.6 / 3334.9 ± 46.3. CVE-2011-2183: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 4 ± 2.7 / 3333.4 ± 48.5. CVE-2013-1792: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 56.5 ± 26.1 / 190.3 ± 7.6.
+CVE-2009-3547: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 4 ± 2.7 / 3333.4 ± 48.5. CVE-2011-2183: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 4 ± 2.7 / 3333.4 ± 48.5. CVE-2013-1792: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 56.5 ± 26.1 / 190.3 ± 7.6. CVE-2015-7550: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 12.3 ± 5.9 / 613.5 ± 25.5. CVE-2016-7911: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 5.5 ± 3.5 / 2441.5 ± 1429.7. CVE-2016-9806: 0/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is not measured / 0 ± 0.
 
 The logs are under `results/cases/`. The generated table is [results/summary.csv](results/summary.csv).
 
 | CVE | Bug type | Row | Published first / buggy | Status | Measured first / buggy |
 |---|---|---:|---|---|---|
-| CVE-2009-3547 | NPD | 1 | 5 / 3333 | 11/11 detected | 3.8 ± 2.6 / 3334.9 ± 46.3 |
+| CVE-2009-3547 | NPD | 1 | 5 / 3333 | 10/10 detected | 4 ± 2.7 / 3333.4 ± 48.5 |
 | CVE-2011-2183 | NPD | 1 | 5 / 394 | 10/10 detected | 4 ± 2.7 / 3333.4 ± 48.5 |
 | CVE-2013-1792 | NPD | 1 | 61 / 124 | 10/10 detected | 56.5 ± 26.1 / 190.3 ± 7.6 |
-| CVE-2015-7550 | NPD | 1 | 3 / 394 | Not started | not measured |
-| CVE-2015-7550 | NPD | 2 | 3 / 731 | Not started | not measured |
+| CVE-2015-7550 | NPD | 1 | 3 / 394 | 10/10 detected | 12.3 ± 5.9 / 613.5 ± 25.5 |
+| CVE-2015-7550 | NPD | 2 | 3 / 731 | not separated | not separated |
 | CVE-2016-1972 | UAF | 1 | 134 / 15 | Not started | not measured |
 | CVE-2016-1972 | DF | 2 | blank / 0 | Not started | not measured |
 | CVE-2016-1973 | NPD | 1 | blank / 0 | Not started | not measured |
 | CVE-2016-1973 | UAF | 2 | blank / 0 | Not started | not measured |
-| CVE-2016-7911 | NPD | 1 | 5 / 511 | Not started | not measured |
-| CVE-2016-9806 | DF | 1 | 3 / 1135 | Not started | not measured |
+| CVE-2016-7911 | NPD | 1 | 5 / 511 | 10/10 detected | 5.5 ± 3.5 / 2441.5 ± 1429.7 |
+| CVE-2016-9806 | DF | 1 | 3 / 1135 | 0/10 detected | not measured / 0 ± 0 |
 | CVE-2017-15265 | UAF | 1 | blank / 0 | Not started | not measured |
 | CVE-2017-15265 | NPD | 2 | blank / 0 | Not started | not measured |
 | CVE-2017-6346 | UAF | 1 | blank / 0 | Not started | not measured |
@@ -68,16 +68,19 @@ Rebuild the tables from whatever campaign records exist. With no `metrics.json` 
 python scripts/analyze.py
 ```
 
-A later run belongs in `results/cases/<CVE-ID>/<repetition>-<attempt>/` and is reusable only when its recorded source, tool commit, build, executable, arguments, budget, timeout, repetition, and seed match the request. This submission has no such record.
+The six finished programs have their campaign logs and metrics under `results/cases/`.
 
 ## 5. Comparison with Table 1
 
-CVE-2009-3547 publishes first 5 and buggy 3333. Nine or ten finished campaigns measure first 3.8 ± 2.6 and buggy 3334.9 ± 46.3, each over 11 detection observations.
-CVE-2011-2183 publishes first 5 and buggy 394. Nine or ten finished campaigns measure first 4 ± 2.7 and buggy 3333.4 ± 48.5, each over 10 detection observations.
-CVE-2013-1792 publishes first 61 and buggy 124. Nine or ten finished campaigns measure first 56.5 ± 26.1 and buggy 190.3 ± 7.6, each over 10 detection observations.
+CVE-2009-3547 publishes first 5 and buggy 3333. 10 finished campaigns measure first 4 ± 2.7 and buggy 3333.4 ± 48.5, over 10 detection observations.
+CVE-2011-2183 publishes first 5 and buggy 394. 10 finished campaigns measure first 4 ± 2.7 and buggy 3333.4 ± 48.5, over 10 detection observations.
+CVE-2013-1792 publishes first 61 and buggy 124. 10 finished campaigns measure first 56.5 ± 26.1 and buggy 190.3 ± 7.6, over 10 detection observations.
+CVE-2015-7550 publishes first 3 and buggy 394. 10 finished campaigns measure first 12.3 ± 5.9 and buggy 613.5 ± 25.5, over 10 detection observations.
+CVE-2016-7911 publishes first 5 and buggy 511. 10 finished campaigns measure first 5.5 ± 3.5 and buggy 2441.5 ± 1429.7, over 10 detection observations.
+CVE-2016-9806 publishes first 3 and buggy 1135. 10 finished campaigns measure first not measured and buggy 0 ± 0, over 0 detection observations.
 
-The other programs have no measurement, so they are not counted as missed bugs. The guest is still running those campaigns.
+CVE-2016-1972 and CVE-2016-1973 have no measurement because they failed to compile. CVE-2017-15265 and CVE-2017-6346 were not run. They are not counted as missed bugs.
 
 ### Final Result
 
-The first three programs have finished PCT campaigns. The measured values above are the ones in the saved logs. The remaining seven programs are not part of this submission.
+Six programs have finished PCT campaigns. The measured values above are the ones in the saved logs. CVE-2016-1972, CVE-2016-1973, CVE-2017-15265, and CVE-2017-6346 are not part of this submission.
