@@ -42,6 +42,28 @@ Contributor: 1240019547 邱洋.
 - [Splash2](SCTBench%20reproduction/Splash2/README.md)
 - [RADBench](SCTBench%20reproduction/RADBench/README.md)
 
+### week3
+**Responsibility: RQ3 runtime overhead reproduction and baseline comparison**
+
+- Prepared an isolated legacy environment for the five-configuration comparison: Native, PERIOD, IPB, IDB and PCT. The environment used a VirtualBox VM with 2 vCPUs and 2 GB RAM, Linux 3.16.0-77-generic, an Ubuntu 18.04.5 chroot userland, Clang 10, and Maple with PIN 2.12. Recorded the environment and tool versions.
+
+- Completed reduced-scale timing measurements for ten SCTBench programs across four families: four CS reorder programs, Inspect.qsort_mt, four Chess programs, and Misc.safestack. Each program was measured using five configurations, three sessions and ten adopted launches per configuration per session, producing 1,500 adopted timed launches.
+
+- Organized the nine-program dataset, including measurement tables, environment records, evidence archives, an Excel workbook, runtime-overhead plots and an English report draft. Added SWSQ as a separate 150-launch supplement with its own evidence and audit records. The existing nine-program plots do not include SWSQ.
+
+- Calculated session-level mean runtimes and slowdowns relative to the matching Native session, and summarized the three paired slowdown ratios using their mean and sample standard deviation. Documented that the metric includes process startup and does not represent steady-state execution overhead.
+
+- Investigated additional benchmarks and recorded unresolved outcomes. LU Native triggered the target completion-count assertion; boundedBuffer showed intermittent PERIOD preanalysis timeouts; stringbuffer passed the preliminary PERIOD check but required further review for other configurations; RADBench.bug2 was blocked by missing dependency source archives at the checked locations.
+
+- Documented the reproduction scope and limitations. The measurements cover 10 of 36 SCTBench programs and four of seven families. Exact numerical agreement with the paper's Figure 7, a unified ten-program presentation, clean-machine reproduction, and a separate one-factor extension remain to be completed or validated.
+
+**Results and evidence:** [RQ3 experiment materials](experiments/rq3-submission-20261122/)
+
+**AI assistance:** Used AI assistance for experiment scripting, troubleshooting, data organization and documentation drafting. Conclusions remain limited by the available execution logs and audit evidence.
+
+Contributor: 1240024116 梁羽帆
+
+
 ### Week 4 – PERIOD Workload Extension and Robustness Evaluation
 
 - Investigated the robustness of PERIOD under different workload structures. The goal was to understand how controlled workload perturbations affect Key Points and DKPS-related schedule exploration, bug-discovery behavior, and exploration cost, including first-error discovery round, failing schedules, and runtime.
