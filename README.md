@@ -86,41 +86,71 @@ Contributor: 1240024116 梁羽帆
 
 Contributor: 1240016737 刘语萱.
 
-### Table 1 – IPB and PCT Reproduction
+## IPB and PCT Contributions – 邱洋 (1240019547)
 
-- Reproduced the IPB and PCT columns of Table 1 for six ConVul CVE programs: `CVE-2009-3547`, `CVE-2011-2183`, `CVE-2013-1792`, `CVE-2015-7550`, `CVE-2016-7911`, and `CVE-2016-9806`.
-- IPB is the systematic preemption-bounding scheduler in SCTBench (`--mode pb`, preemption bounds 0 through 5). PCT is the probabilistic scheduler (`--mode pct`, bug depth 5, 10,000 schedules, one seed per campaign). Each program has ten campaigns for each method. A signal 11 crash is the program-level count. Where Table 1 prints two bug rows, both rows are kept and the count is not split between them.
-- The campaigns ran in an Ubuntu 14.04.6 guest, kernel 3.13.0-170-generic, under QEMU with WHPX. The guest used Pin 2.12 from SCTBench commit `d59ab26ddaedcd575ffb6a1f5e9711f7d6d2d9f2` and GCC 4.8. The paper's workstation was Ubuntu 18.04 with GCC 7.5.
-- IPB reports schedules to the first bug, schedules explored, and buggy schedules. The recorded values are mean ± sample standard deviation over the ten campaigns:
+This section supplements the previous weekly progress records and summarizes the IPB and PCT columns of Table 1 completed and documented by **1240019547 邱洋** (GitHub: [Aeyoung0701](https://github.com/Aeyoung0701)).
 
-  | Program | Published first / explored / buggy | Measured first / explored / buggy |
-  |---|---|---|
-  | CVE-2009-3547 | 3 / 36 / 5 | 3 ± 0 / 46 ± 0 / 6 ± 0 |
-  | CVE-2011-2183 | 8 / 98 / 11 | 5.5 ± 2.6 / 104.5 ± 25.8 / 10 ± 4.2 |
-  | CVE-2013-1792 | 15 / 321 / 18 | 15 ± 0 / 321 ± 0 / 18 ± 0 |
-  | CVE-2015-7550 | 8 / 73 / 11 | 8 ± 0 / 95 ± 0 / 14 ± 0 |
-  | CVE-2016-7911 | 8 / 204 / 66 | 3 ± 0 / 122 ± 0 / 38 ± 0 |
-  | CVE-2016-9806 | 9 / 226 / 84 | no signal 11 / 226 ± 0 / 0 ± 0 |
+The measurements use SCTBench's Maple and Pin schedulers on the official ConVul CVE sources. They are not PERIOD instrumentation runs. Each method directory contains its protocol, environment record, campaign logs, and summary tables.
 
-- Bounds 0 through 4 of `CVE-2009-3547` are 36 schedules and 5 buggy schedules, with the first bug at schedule 3, matching the published IPB cell. Bound 5 is included in the executed protocol, so the ten-campaign total is 46 schedules and 6 buggy schedules. `CVE-2015-7550` bounds 0 through 4 match the first published IPB row, 8 / 73 / 11; bound 5 brings the total to 95 schedules and 14 buggy schedules. `CVE-2013-1792` bounds 0 through 5 match the published cell, 15 / 321 / 18. `CVE-2016-9806` explored 226 schedules, the published schedule count, and recorded no signal 11 crash.
-- `CVE-2011-2183` IPB campaigns form two groups of five. Five campaigns have bounds 0 through 4 equal to 61 schedules and 5 buggy schedules. The other five have bounds 0 through 4 equal to 98 schedules and 11 buggy schedules, with the first bug at schedule 8, which is the published IPB cell.
-- PCT reports schedules to the first bug and buggy schedules over 10,000 schedules:
+### 1. Completed Programs
 
-  | Program | Published first / buggy | Measured first / buggy |
-  |---|---|---|
-  | CVE-2009-3547 | 5 / 3333 | 4 ± 2.7 / 3333.4 ± 48.5 |
-  | CVE-2011-2183 | 5 / 394 | 4 ± 2.7 / 3333.4 ± 48.5 |
-  | CVE-2013-1792 | 61 / 124 | 56.5 ± 26.1 / 190.3 ± 7.6 |
-  | CVE-2015-7550 | 3 / 394 | 12.3 ± 5.9 / 613.5 ± 25.5 |
-  | CVE-2016-7911 | 5 / 511 | 5.5 ± 3.5 / 2441.5 ± 1429.7 |
-  | CVE-2016-9806 | 3 / 1135 | no signal 11 / 0 ± 0 |
+| Program | IPB result | PCT result |
+|---|---|---|
+| [CVE-2009-3547](Table%201%20baseline%20reproduction/IPB/README.md) | 10/10 detected; first 3, explored 46, buggy 6 | 10/10 detected; first 4 ± 2.7, buggy 3333.4 ± 48.5 |
+| [CVE-2011-2183](Table%201%20baseline%20reproduction/IPB/README.md) | 10/10 detected; two groups of five campaigns | 10/10 detected; first 4 ± 2.7, buggy 3333.4 ± 48.5 |
+| [CVE-2013-1792](Table%201%20baseline%20reproduction/IPB/README.md) | 10/10 detected; first 15, explored 321, buggy 18 | 10/10 detected; first 56.5 ± 26.1, buggy 190.3 ± 7.6 |
+| [CVE-2015-7550](Table%201%20baseline%20reproduction/IPB/README.md) | 10/10 detected; first 8, explored 95, buggy 14 | 10/10 detected; first 12.3 ± 5.9, buggy 613.5 ± 25.5 |
+| [CVE-2016-7911](Table%201%20baseline%20reproduction/IPB/README.md) | 10/10 detected; first 3, explored 122, buggy 38 | 10/10 detected; first 5.5 ± 3.5, buggy 2441.5 ± 1429.7 |
+| [CVE-2016-9806](Table%201%20baseline%20reproduction/IPB/README.md) | 0/10 signal 11; explored 226, buggy 0 | 0/10 signal 11; buggy 0 |
 
-- The PCT logs for `CVE-2009-3547` and `CVE-2011-2183` name different source files. Their signal 11 counts are the same in every repetition. `CVE-2009-3547` buggy schedules, 3333.4 ± 48.5, sit beside the published count of 3333.
+Each program has ten IPB campaigns and ten PCT campaigns. A signal 11 crash is a program-level count. Where Table 1 prints two bug rows, both rows are kept and the count is not split between them.
 
-Contributor: 1240019547 邱洋.
+### 2. Ten-campaign Experimental Results
+
+IPB values are schedules to the first bug, schedules explored, and buggy schedules. PCT values are schedules to the first bug and buggy schedules over 10,000 schedules. Entries are the mean ± sample standard deviation of the ten campaigns.
+
+| Program | IPB first / explored / buggy | PCT first / buggy |
+|---|---|---|
+| CVE-2009-3547 | 3 ± 0 / 46 ± 0 / 6 ± 0 | 4 ± 2.7 / 3333.4 ± 48.5 |
+| CVE-2011-2183 | 5.5 ± 2.6 / 104.5 ± 25.8 / 10 ± 4.2 | 4 ± 2.7 / 3333.4 ± 48.5 |
+| CVE-2013-1792 | 15 ± 0 / 321 ± 0 / 18 ± 0 | 56.5 ± 26.1 / 190.3 ± 7.6 |
+| CVE-2015-7550 | 8 ± 0 / 95 ± 0 / 14 ± 0 | 12.3 ± 5.9 / 613.5 ± 25.5 |
+| CVE-2016-7911 | 3 ± 0 / 122 ± 0 / 38 ± 0 | 5.5 ± 3.5 / 2441.5 ± 1429.7 |
+| CVE-2016-9806 | no signal 11 / 226 ± 0 / 0 ± 0 | no signal 11 / 0 ± 0 |
+
+`CVE-2011-2183` IPB campaigns form two groups of five. Five campaigns have bounds 0 through 4 equal to 61 schedules and 5 buggy schedules. The other five have bounds 0 through 4 equal to 98 schedules and 11 buggy schedules, with the first bug at schedule 8.
+
+The PCT logs for `CVE-2009-3547` and `CVE-2011-2183` name different source files. Their signal 11 counts are the same in every repetition.
+
+### 3. Comparison with Published Table 1
+
+| Program | Column | Published | Measured | Relation |
+|---|---|---|---|---|
+| CVE-2009-3547 | IPB, bounds 0–4 | 3 / 36 / 5 | 3 / 36 / 5 | Match |
+| CVE-2009-3547 | IPB, bounds 0–5 | — | 3 / 46 / 6 | Bound 5 is included in the executed protocol |
+| CVE-2009-3547 | PCT buggy | 3333 | 3333.4 ± 48.5 | Beside the published count |
+| CVE-2011-2183 | IPB, one group of five, bounds 0–4 | 8 / 98 / 11 | 8 / 98 / 11 | Match for that group |
+| CVE-2013-1792 | IPB, bounds 0–5 | 15 / 321 / 18 | 15 / 321 / 18 | Match |
+| CVE-2015-7550 | IPB, bounds 0–4 | 8 / 73 / 11 | 8 / 73 / 11 | Match for the first published row |
+| CVE-2015-7550 | IPB, bounds 0–5 | — | 8 / 95 / 14 | Bound 5 is included in the executed protocol |
+| CVE-2016-9806 | IPB explored | 226 | 226 | Match on the schedule count; buggy schedules are 0 |
+
+The other measured cells differ from the printed Table 1 cells. The campaign logs and per-bound counts are in the method READMEs.
+
+### 4. Reproduction Artifacts and Documentation
+
+The method directories preserve the materials needed to inspect the campaigns:
+
+- Environment record, source checksums, and the scheduler protocol.
+- Ten IPB campaign logs and ten PCT campaign logs for each finished program.
+- Per-campaign metrics and the generated summary tables.
+
+The campaigns ran in an Ubuntu 14.04.6 guest, kernel 3.13.0-170-generic, under QEMU with WHPX, using Pin 2.12 from SCTBench commit `d59ab26ddaedcd575ffb6a1f5e9711f7d6d2d9f2` and GCC 4.8.
 
 - [IPB](Table%201%20baseline%20reproduction/IPB/README.md)
 - [PCT](Table%201%20baseline%20reproduction/PCT/README.md)
+
+**Contributor: 1240019547 邱洋 (GitHub: [Aeyoung0701](https://github.com/Aeyoung0701)).**
 
 ---
 
