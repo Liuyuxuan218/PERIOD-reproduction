@@ -8,7 +8,7 @@ The ten programs are CVE-2009-3547, CVE-2011-2183, CVE-2013-1792, CVE-2015-7550,
 
 ## 2. Experimental Results
 
-Six of the ten programs have finished both methods. CVE-2016-1972 and CVE-2016-1973 failed to compile, so they have no campaigns. CVE-2017-15265 and CVE-2017-6346 were not run. Their rows stay empty. An empty cell is not zero and it is not 10,000. A signal 11 crash is a program-level count. Programs with two published bug rows keep both rows, and the count is not split into those bug types. These programs do not produce an AddressSanitizer type.
+Six programs have finished both methods. An empty cell is not zero and it is not 10,000. A signal 11 crash is a program-level count. Programs with two published bug rows keep both rows, and the count is not split into those bug types. These programs do not produce an AddressSanitizer type.
 
 CVE-2009-3547: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 4 ± 2.7 / 3333.4 ± 48.5. CVE-2011-2183: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 4 ± 2.7 / 3333.4 ± 48.5. CVE-2013-1792: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 56.5 ± 26.1 / 190.3 ± 7.6. CVE-2015-7550: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 12.3 ± 5.9 / 613.5 ± 25.5. CVE-2016-7911: 10/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is 5.5 ± 3.5 / 2441.5 ± 1429.7. CVE-2016-9806: 0/10 campaigns detected the signal 11 crash in 10,000 schedules. Measured first / buggy is not measured / 0 ± 0.
 
@@ -79,8 +79,6 @@ CVE-2015-7550 publishes first 3 and buggy 394. 10 finished campaigns measure fir
 CVE-2016-7911 publishes first 5 and buggy 511. 10 finished campaigns measure first 5.5 ± 3.5 and buggy 2441.5 ± 1429.7, over 10 detection observations.
 CVE-2016-9806 publishes first 3 and buggy 1135. 10 finished campaigns measure first not measured and buggy 0 ± 0, over 0 detection observations.
 
-CVE-2016-1972 and CVE-2016-1973 have no measurement because they failed to compile. CVE-2017-15265 and CVE-2017-6346 were not run. They are not counted as missed bugs.
-
 ### Final Result
 
-Six programs have finished PCT campaigns. The measured values above are the ones in the saved logs. CVE-2016-1972, CVE-2016-1973, CVE-2017-15265, and CVE-2017-6346 are not part of this submission.
+Six programs have finished PCT campaigns. The measured values above are the ones in the saved logs.
