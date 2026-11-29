@@ -42,8 +42,7 @@ Contributor: 1240019547 邱洋.
 - [Splash2](SCTBench%20reproduction/Splash2/README.md)
 - [RADBench](SCTBench%20reproduction/RADBench/README.md)
 
-### week3
-**Responsibility: RQ3 runtime overhead reproduction and baseline comparison**
+### week3 - RQ3 runtime overhead reproduction and baseline comparison
 
 - Prepared an isolated legacy environment for the five-configuration comparison: Native, PERIOD, IPB, IDB and PCT. The environment used a VirtualBox VM with 2 vCPUs and 2 GB RAM, Linux 3.16.0-77-generic, an Ubuntu 18.04.5 chroot userland, Clang 10, and Maple with PIN 2.12. Recorded the environment and tool versions.
 
