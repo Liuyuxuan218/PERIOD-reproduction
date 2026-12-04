@@ -1,0 +1,13 @@
+CVE,group,rep,added_point,baseline_static_KP,augmented_static_KP,MaxKpNum,first_error_test,error_interleavings,timeouts,Runtime_raw,wall_seconds,exit_code,status
+2013-1792,baseline,1,Added point: 2013-1792.cpp:174,9,10,8,0009,2,0,5789,3.0098,0,COMPLETE
+2013-1792,baseline,2,Added point: 2013-1792.cpp:174,9,10,8,0009,2,0,2925,2.3222,0,COMPLETE
+2013-1792,baseline,3,Added point: 2013-1792.cpp:174,9,10,8,0009,2,0,3770,2.4560,0,COMPLETE
+2013-1792,augmented,1,Added point: 2013-1792.cpp:174,9,10,9,0010,3,0,3418,2.4880,0,COMPLETE
+2013-1792,augmented,2,Added point: 2013-1792.cpp:174,9,10,9,0010,3,0,3561,2.5014,0,COMPLETE
+2013-1792,augmented,3,Added point: 2013-1792.cpp:174,9,10,9,0010,3,0,2945,2.2258,0,COMPLETE
+2017-15265,baseline,1,Added point: 2017-15265.cpp:168,16,17,11,0011,1,0,3336,2.3379,0,COMPLETE
+2017-15265,baseline,2,Added point: 2017-15265.cpp:168,16,17,11,0011,1,0,2961,2.1741,0,COMPLETE
+2017-15265,baseline,3,Added point: 2017-15265.cpp:168,16,17,,,,,,0.4426,0,INCOMPLETE
+2017-15265,augmented,1,Added point: 2017-15265.cpp:168,16,17,11,0008,2,0,3352,2.3594,0,COMPLETE
+2017-15265,augmented,2,Added point: 2017-15265.cpp:168,16,17,11,0011,1,0,3458,2.2101,0,COMPLETE
+2017-15265,augmented,3,Added point: 2017-15265.cpp:168,16,17,,,,,,0.3887,0,INCOMPLETE

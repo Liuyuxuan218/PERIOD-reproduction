@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470">
+<rect width="100%" height="100%" fill="white"/>
+<text x="480.0" y="35" text-anchor="middle" font-size="22" font-family="Arial" font-weight="bold">Mean Wall-clock Runtime</text>
+<text x="25" y="222.5" transform="rotate(-90 25 222.5)" text-anchor="middle" font-size="14" font-family="Arial">Seconds</text>
+<line x1="90" y1="365.0" x2="925" y2="365.0" stroke="#d9dee5"/>
+<text x="78" y="370.0" text-anchor="end" font-size="12" font-family="Arial">0</text>
+<line x1="90" y1="293.75" x2="925" y2="293.75" stroke="#d9dee5"/>
+<text x="78" y="298.75" text-anchor="end" font-size="12" font-family="Arial">0.8</text>
+<line x1="90" y1="222.5" x2="925" y2="222.5" stroke="#d9dee5"/>
+<text x="78" y="227.5" text-anchor="end" font-size="12" font-family="Arial">1.6</text>
+<line x1="90" y1="151.25" x2="925" y2="151.25" stroke="#d9dee5"/>
+<text x="78" y="156.25" text-anchor="end" font-size="12" font-family="Arial">2.4</text>
+<line x1="90" y1="80.0" x2="925" y2="80.0" stroke="#d9dee5"/>
+<text x="78" y="85.0" text-anchor="end" font-size="12" font-family="Arial">3.2</text>
+<rect x="221.75" y="133.79375000000002" width="72" height="231.20624999999998" fill="#65758b"/>
+<text x="257.75" y="125.79375000000002" text-anchor="middle" font-size="13" font-family="Arial">2.60</text>
+<rect x="303.75" y="150.79578125000003" width="72" height="214.20421874999997" fill="#2674a6"/>
+<text x="339.75" y="142.79578125000003" text-anchor="middle" font-size="13" font-family="Arial">2.41</text>
+<text x="298.75" y="393" text-anchor="middle" font-size="13" font-family="Arial">CVE-2013</text>
+<rect x="639.25" y="145.68359375" width="72" height="219.31640625" fill="#65758b"/>
+<text x="675.25" y="137.68359375" text-anchor="middle" font-size="13" font-family="Arial">2.46</text>
+<rect x="721.25" y="159.23" width="72" height="205.77" fill="#2674a6"/>
+<text x="757.25" y="151.23" text-anchor="middle" font-size="13" font-family="Arial">2.31</text>
+<text x="716.25" y="393" text-anchor="middle" font-size="13" font-family="Arial">CVE-2017</text>
+<rect x="365.0" y="430" width="16" height="12" fill="#65758b"/>
+<text x="388.0" y="440" font-size="13" font-family="Arial">Baseline</text>
+<rect x="485.0" y="430" width="16" height="12" fill="#2674a6"/>
+<text x="508.0" y="440" font-size="13" font-family="Arial">Augmented</text>
+<text x="480.0" y="418" text-anchor="middle" font-size="11" fill="#555" font-family="Arial">Three repetitions per condition; descriptive comparison only.</text>
+</svg>

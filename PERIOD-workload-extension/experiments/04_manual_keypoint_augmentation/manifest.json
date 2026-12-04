@@ -1,0 +1,45 @@
+{
+  "experiment_id": "04_manual_keypoint_augmentation",
+  "title": "Manual Key Point Augmentation on Two CVE Benchmarks",
+  "contributor": "1240016737 刘语萱",
+  "date": "2026-12-04",
+  "benchmarks": [
+    "CVE-2013-1792",
+    "CVE-2017-15265"
+  ],
+  "conditions": [
+    "baseline",
+    "augmented"
+  ],
+  "repetitions_per_condition": 3,
+  "final_run_records": 12,
+  "period_depth": 4,
+  "schedule_budget": 60,
+  "per_execution_timeout_seconds": 5,
+  "docker_image": "wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc",
+  "interventions": {
+    "CVE-2013-1792": {
+      "source_location": "2013-1792.cpp:174",
+      "operation": "atomic_inc(&key->usage);",
+      "baseline_conconfig_entries": 9,
+      "augmented_conconfig_entries": 10
+    },
+    "CVE-2017-15265": {
+      "source_location": "2017-15265.cpp:168",
+      "operation": "next->prev = prev;",
+      "baseline_conconfig_entries": 16,
+      "augmented_conconfig_entries": 17
+    }
+  },
+  "runner_retry": {
+    "dry_run_abort_on_error": 0,
+    "default_calibration_abort_on_error": 0,
+    "formal_exploration_abort_on_error": 1,
+    "note": "CVE-2017-15265 repetition 3 was rerun after this adjustment; repetitions 1 and 2 used the original runner."
+  },
+  "limitations": [
+    "DKPS cardinality was not directly measured.",
+    "Raw run logs and binaries were not part of the uploaded source materials.",
+    "CVE-2017-15265 Rep 3 first-error test index is missing."
+  ]
+}
