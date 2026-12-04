@@ -84,6 +84,28 @@ Contributor: 1240024116 梁羽帆
 - The results suggest that increasing workload or the recorded Key Point structure does not automatically improve bug-discovery effectiveness. The observed effects vary by benchmark and workload type, and greater workload can increase search cost without increasing the number of failing schedules. The shared read-only experiment is specifically a memory-access workload with a manually added scheduling point; it should not be interpreted as automatic SVF discovery of additional static Key Points.
 - Organized the experiment configurations, run-level CSVs, per-CVE summaries, figures, plotting/retry scripts, and methodology in [PERIOD-workload-extension](PERIOD-workload-extension/README.md).
 
+#### Additional Experiment – Manual Augmentation of Meaningful Key Points
+
+**Motivation: Limitation 2 – Potentially Insufficient Coverage of Meaningful Key Points.**
+
+Our analysis of the paper's second limitation raised a specific question: if static analysis does not identify some semantically meaningful scheduling points, could PERIOD miss useful opportunities to explore bug-triggering thread interleavings? Key Points guide where PERIOD can control and observe concurrent execution, and they contribute to the dynamic Key Point Slices (DKPSs) used during schedule exploration. Therefore, adding a meaningful Key Point may expose additional scheduling opportunities and could, in principle, help reveal existing concurrency bugs.
+
+However, **the number of Key Points is not the same as the number of bugs**. A newly added point only helps when it participates in a feasible, bug-relevant interleaving. Its effect also depends on thread dependencies, execution reachability, and the finite schedule budget. More points may enlarge the candidate schedule space and increase exploration cost without improving bug discovery. Our hypothesis was therefore that manually adding a meaningful point might improve the exploration structure and bug-discovery effectiveness, but this needed to be tested rather than assumed.
+
+- **Experimental design:** Selected one source-level memory-access point absent from the original SVF-generated `ConConfig` for each of two CVEs (CVE-2013-1792 and CVE-2017-15265). Compared the original configuration (**Baseline**) with a configuration containing exactly one additional manually selected point (**Augmented**). The original CVE source code and bug-triggering logic were unchanged. Each condition used three repetitions, PERIOD depth bound 4, and a schedule budget of 60 (12 final run records in total).
+- **Results:**
+
+  | CVE | Static ConConfig entries (Baseline → Augmented) | Dynamic MaxKpNum | Mean error-triggering interleavings |
+  |---|---:|---:|---:|
+  | CVE-2013-1792 | 9 → 10 | 8 → 9 | 2.00 → 3.00 |
+  | CVE-2017-15265 | 16 → 17 | 11 → 11 | 1.33 → 1.67 |
+
+  For CVE-2013-1792, the added static entry was also reflected in the dynamic `MaxKpNum`; for CVE-2017-15265, the dynamic value did not change. The mean error-triggering interleavings did not decrease in either benchmark. These are counts of error-triggering schedules/interleavings, **not counts of distinct bugs or vulnerabilities**. The observed wall-clock means were slightly lower in the Augmented runs, but three repetitions are insufficient to establish a reliable efficiency improvement. For CVE-2017-15265, the Rep 3 first-error index was unavailable, so its first-error comparison uses only two observations per condition.
+- **Interpretation:** The experiment does not support a simple “more Key Points means more bugs found” relationship. Adding a static point does not guarantee an increase in runtime-observed Key Points, and a higher Key Point count alone does not establish better bug-discovery effectiveness. The broader three-workload study also showed that Key Points increased from N=0 to N=8 while mean failing schedules decreased. Together, these results suggest that the *semantic relevance and participation of a Key Point in feasible bug-triggering interleavings* matter more than the raw count alone.
+- **Takeaway:** Key Points are important guidance for schedule exploration, but they are an exploration signal—not a direct measure of bug count or detection quality. PERIOD should be evaluated using Key Point structure together with bug-triggering schedules, first-error discovery, and exploration cost.
+
+Detailed configuration, run-level data, summary tables, figures, retry notes, and analysis scripts are available in [Manual Key Point Augmentation](PERIOD-workload-extension/experiments/04_manual_keypoint_augmentation/README.md).
+
 Contributor: 1240016737 刘语萱.
 
 ## IPB and PCT Contributions – 邱洋 (1240019547)
