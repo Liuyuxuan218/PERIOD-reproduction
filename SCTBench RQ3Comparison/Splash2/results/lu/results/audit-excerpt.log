@@ -1,0 +1,72 @@
+PROGRAM=Splash2.lu
+
+METHOD=IDB STATUS=needs_review
+REASON=
+ISSUES=["non-normal child exit/completion; exit=77 target_assertion=False"]
+CHILD=1 EXIT=77 TIMEOUT=False CONTROLLED=True
+Program EXIT
+
+Number of preemptions/delays: 0
+[CHESS] search done
+
+STDERR:
+
+METHOD=IPB STATUS=needs_review
+REASON=
+ISSUES=["non-normal child exit/completion; exit=1 target_assertion=False"]
+CHILD=1 EXIT=1 TIMEOUT=False CONTROLLED=True
+Program EXIT
+
+Number of preemptions/delays: 0
+Saving race DB
+
+STDERR:
+
+METHOD=Native STATUS=needs_review
+REASON=
+ISSUES=["non-normal child exit/completion; exit=-6 target_assertion=True"]
+CHILD=1 EXIT=-6 TIMEOUT=False CONTROLLED=True
+LU-native: lu.c:358: void SlaveStartCheck(): Assertion `numFinished == P' failed.
+
+METHOD=PCT STATUS=needs_review
+REASON=
+ISSUES=["timeout/infrastructure: ['out_of_range']", "non-normal child exit/completion; exit=134 target_assertion=False"]
+CHILD=1 EXIT=134 TIMEOUT=False CONTROLLED=True
+HandleThreadStart 3
+
+STDERR:
+terminate called after throwing an instance of 'std::out_of_range'
+  what():  vector::_M_range_check
+Pin app terminated abnormally due to signal 6.
+
+METHOD=PERIOD STATUS=needs_review
+REASON=PERIOD discovery/schedule/thread/keypoint/timeout check
+ISSUES=[]
+CHILD=1 EXIT=0 TIMEOUT=False CONTROLLED=False
+Overall finish time               :       1795231375
+Total time with initialization    :                0
+Total time without initialization :                0
+
+
+STDERR:
+CHILD=2 EXIT=0 TIMEOUT=False CONTROLLED=False
+Overall finish time               :       1795231375
+Total time with initialization    :                0
+Total time without initialization :                0
+
+
+STDERR:
+CHILD=3 EXIT=0 TIMEOUT=False CONTROLLED=True
+Overall finish time               :       1795231375
+Total time with initialization    :                0
+Total time without initialization :                0
+
+
+STDERR:
+
+METHOD=race STATUS=needs_review
+REASON=
+ISSUES=["non-normal child exit/completion; exit=134 target_assertion=True"]
+CHILD=1 EXIT=134 TIMEOUT=False CONTROLLED=True
+LU-native: lu.c:358: void SlaveStartCheck(): Assertion `numFinished == P' failed.
+

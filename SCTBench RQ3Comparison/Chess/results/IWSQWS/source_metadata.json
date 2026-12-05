@@ -1,0 +1,82 @@
+{
+  "case": "Chess.IWSQWS",
+  "period_commit": "b6f72a7b06d01ffa7114b640312873ec2578a5ea",
+  "recorded_build": {
+    "arguments": [
+      "2",
+      "4",
+      "2"
+    ],
+    "assertion_rules": [
+      {
+        "file": "InterlockedWorkStealQueueWithState.cpp",
+        "line": 59
+      },
+      {
+        "file": "WorkStealQueueWithState.h",
+        "line": 72
+      },
+      {
+        "file": "WorkStealQueueWithState.h",
+        "line": 79
+      },
+      {
+        "file": "WorkStealQueueWithState.h",
+        "line": 567
+      },
+      {
+        "file": "WorkStealQueueWithState.h",
+        "line": 592
+      }
+    ],
+    "bitcode_sha256": "e57f4c30a5c62e8793ccd2df664454ee8322c0f3fc7096433c122df1770d746b",
+    "case": "Chess.IWSQWS",
+    "compile_command": [
+      "clang++",
+      "-g",
+      "-O0",
+      "-pthread",
+      "-std=c++0x",
+      "-emit-llvm",
+      "-c",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQWS/build/InterlockedWorkStealQueueWithState.cpp",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQWS/build/InterlockedWorkStealQueueWithState.bc"
+    ],
+    "native_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQWS/build/InterlockedWorkStealQueueWithState-native",
+    "native_binary_sha256": "1cd71e015a6b7fbdc802e5f8f2aff51707609d0c460a39743fa28c8be13db485",
+    "native_link_command": [
+      "clang++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQWS/build/InterlockedWorkStealQueueWithState.bc",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQWS/build/InterlockedWorkStealQueueWithState-native",
+      "-lpthread",
+      "-ldl"
+    ],
+    "pct_depth": 3,
+    "pct_k": 16384,
+    "pct_n": 4,
+    "pct_smoke_observed_steps": 1512,
+    "period_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQWS/build/InterlockedWorkStealQueueWithState",
+    "period_binary_sha256": "5ba6545d562a53587809b345782acc5fd517fca7d8e7f3614cbc59168589369f",
+    "period_link_command": [
+      "/workdir/PERIOD/tool/staticAnalysis/DBDS-INSTRU/dbds-clang-fast++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQWS/build/InterlockedWorkStealQueueWithState.bc",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQWS/build/InterlockedWorkStealQueueWithState",
+      "-lpthread",
+      "-ldl"
+    ],
+    "source_sha256": {
+      "InterlockedWorkStealQueueWithState.cpp": "36bd8afe44101be31a33bef3efc5e85b37ec9ac1333c88f090aa5ac8bca3b0cf",
+      "WorkStealQueueWithState.h": "d27ca3c52fc5fbadc6d19ec0b0d4ee082496474b76225839a3113d06fb573bda"
+    },
+    "worker_threads": 3
+  }
+}

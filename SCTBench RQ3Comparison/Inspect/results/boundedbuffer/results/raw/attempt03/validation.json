@@ -1,0 +1,54 @@
+{
+  "PERIOD": {
+    "driver_exit_code": 1,
+    "issues": [
+      "driver exit 1"
+    ],
+    "keypoints_per_thread": null,
+    "log_directory": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt03/period-validation",
+    "observed_worker_threads": null,
+    "pattern_count": 0,
+    "reason": "PERIOD discovery/schedule/thread/keypoint/timeout check",
+    "samples": [
+      {
+        "command": [
+          "sudo",
+          "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+          "Dry_Run=1",
+          "DBDS_Run=0",
+          "NO_Trace=1",
+          "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+          "TSAN_OPTIONS=report_bugs=0",
+          "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+        ],
+        "controlled": false,
+        "effective_timeout_seconds": 15,
+        "exit_code": 0,
+        "index": 1,
+        "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt03/period-validation/children.json.child-01.log",
+        "round": 0,
+        "timed_out": false
+      },
+      {
+        "command": [
+          "sudo",
+          "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+          "Dry_Run=0",
+          "DBDS_Run=1",
+          "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+          "TSAN_OPTIONS=report_bugs=0",
+          "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+        ],
+        "controlled": false,
+        "effective_timeout_seconds": 60,
+        "exit_code": -9,
+        "index": 2,
+        "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt03/period-validation/children.json.child-02.log",
+        "round": 0,
+        "timed_out": true,
+        "timeout_state_log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt03/period-validation/children.json.child-02.timeout-state.json"
+      }
+    ],
+    "status": "needs_review"
+  }
+}

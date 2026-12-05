@@ -1,0 +1,96 @@
+{
+  "mode": "period",
+  "samples": [
+    {
+      "index": 1,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=1",
+        "DBDS_Run=0",
+        "NO_Trace=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=0",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+      ],
+      "round": 0,
+      "controlled": false,
+      "effective_timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-01.log"
+    },
+    {
+      "index": 2,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=0",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+      ],
+      "round": 0,
+      "controlled": false,
+      "effective_timeout_seconds": 60,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-02.log"
+    },
+    {
+      "index": 3,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=0",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+      ],
+      "round": 0,
+      "controlled": false,
+      "effective_timeout_seconds": 60,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-03.log"
+    },
+    {
+      "index": 4,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+      ],
+      "round": 1,
+      "controlled": true,
+      "effective_timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-04.log"
+    },
+    {
+      "index": 5,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+      ],
+      "round": 1,
+      "controlled": true,
+      "effective_timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-05.log"
+    }
+  ]
+}

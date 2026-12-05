@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "case": "Chess.SWSQ",
+      "pct_n": 4,
+      "arguments": [
+        "2",
+        "4",
+        "2"
+      ],
+      "source_sha256": {
+        "StateWorkStealQueue.cpp": "e056c4154de178c27c96a613accab7e83904b6f66593045f68c0bf1c9f803597",
+        "WorkStealQueueWithState.h": "d27ca3c52fc5fbadc6d19ec0b0d4ee082496474b76225839a3113d06fb573bda"
+      },
+      "compile_command": [
+        "clang++",
+        "-g",
+        "-O0",
+        "-pthread",
+        "-std=c++0x",
+        "-emit-llvm",
+        "-c",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Chess.SWSQ/build/StateWorkStealQueue.cpp",
+        "-o",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Chess.SWSQ/build/StateWorkStealQueue.bc"
+      ],
+      "native_link_command": [
+        "clang++",
+        "-g",
+        "-O0",
+        "-no-pie",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Chess.SWSQ/build/StateWorkStealQueue.bc",
+        "-o",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Chess.SWSQ/build/StateWorkStealQueue-native",
+        "-lpthread",
+        "-ldl"
+      ],
+      "period_link_command": [
+        "/workdir/PERIOD/tool/staticAnalysis/DBDS-INSTRU/dbds-clang-fast++",
+        "-g",
+        "-O0",
+        "-no-pie",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Chess.SWSQ/build/StateWorkStealQueue.bc",
+        "-o",
+        "/workdir/rq3-cross-family-screen-o5n8qz/Chess.SWSQ/build/StateWorkStealQueue",
+        "-lpthread",
+        "-ldl"
+      ],
+      "native_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Chess.SWSQ/build/StateWorkStealQueue-native",
+      "native_binary_sha256": "1d2d50a29d1df6163f8b2130a18470394b04274016610988abc6728131a5575b",
+      "period_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Chess.SWSQ/build/StateWorkStealQueue",
+      "period_binary_sha256": "3d31d4613ed4ddf0fa6f629be9213a8ccaa95290384ea1e53d10f3d2cac796e9",
+      "bitcode_sha256": "515292896a4cb80c663b38db31019312b4f6fd0f64acaca9e7802186b86faab8",
+      "worker_threads": 3,
+      "pct_k": 8192,
+      "pct_depth": 3,
+      "pct_smoke_observed_steps": 551,
+      "assertion_rules": [
+        {
+          "file": "StateWorkStealQueue.cpp",
+          "line": 60
+        },
+        {
+          "file": "WorkStealQueueWithState.h",
+          "line": 72
+        },
+        {
+          "file": "WorkStealQueueWithState.h",
+          "line": 79
+        },
+        {
+          "file": "WorkStealQueueWithState.h",
+          "line": 567
+        },
+        {
+          "file": "WorkStealQueueWithState.h",
+          "line": 592
+        }
+      ]
+    }
+  ],
+  "source_build_directory": "/workdir/rq3-cross-family-screen-o5n8qz",
+  "environment_id": "E1",
+  "systematic_bounds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "period_commit": "b6f72a7b06d01ffa7114b640312873ec2578a5ea",
+  "selected_before_formal_measurement": true,
+  "excluded_special_cases": [
+    "Inspect.boundedbuffer"
+  ],
+  "audited_source_archive_sha256": "b53c88e09439e7b19a6f5d4f484ad373a312a7cbef10b4c9b910a56a9537da77",
+  "period_retest_archive_sha256": "d16b0a0707e2a4bd7ba91c42821c2b50878f9b905f18086838450d6dd60c35cc",
+  "pct_calibration_log_sha256": "22f913ccea78001bc24d2ecec43ea28c3d9be617c5dae2f0b0a1e194c89a1465",
+  "source_metadata_sha256": "36dc3905a9a2ce97803c9063213b1c40cb0b67e369bf3703313e9743b6356f64",
+  "retest_audit_sha256": "776764f165acf427dc5a30458f4d4a5ad74e8496e9b2dbe95fa12af1ac421fa4",
+  "scope": "one additional SWSQ case, 15 groups / 150 actual measured children; no change to accepted nine-case results"
+}

@@ -1,0 +1,43 @@
+COMMAND=["python3", "/workdir/rq3-cross-family-screen-aefqNl/screen-child-observer.py", "period", "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json", "--", "/workdir/PERIOD/tool/DBDS/run_PDS.py", "-y", "-d", "3", "-f", "1", "-t", "15", "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"]
+opts: [('-y', ''), ('-d', '3'), ('-f', '1'), ('-t', '15')]
+args: ['/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer']
+bugDepth: 3
+runs_limit: 1
+subprocessTimeout: 15
+
+
+[4;36mPerform Dry Run![0m
+
+[4;36mPerform DBDS Run with default system scheduling![0m
+
+[4;36mPerform DBDS Run again due to increasing number of Key Points![0m
+
+--------------------------------------
+Runtime: 4536
+ThreadNum:  4
+MaxKpNum:  36
+TupleScheduling: 0
+kpNumArray: 25 28 32 32 
+prefix: []
+coverage_hashID: 716800
+--------------------------------------
+Enter 'debug' to view the debug information
+Consider all variables
+
+[4;36mStart Testing![0m
+Targeting bugs that bug depth = 1 . Iterate for 2 periods
+[4;36mtest 0001:[0m [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]]
+[4;36mtest 0001 (retest) [0m 
+[4;36mtest 0002:[0m [4;36mEnd Testing!
+[0m
+[1;35m
+Total Error Interleavings: 0
+Total Timeouts Interleavings: 0
+1 status found:
+	 [0]
+0 results found:
+--------------------------------------------------
+	Last New Find		Total
+Round	0			2
+Time	00:00:00.00000		00:00:00.28204
+[0m

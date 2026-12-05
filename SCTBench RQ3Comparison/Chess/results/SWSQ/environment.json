@@ -1,0 +1,11 @@
+{
+  "case": "Chess.SWSQ",
+  "environment": "E1",
+  "arguments": "2 4 2",
+  "worker_threads": 3,
+  "total_threads": 4,
+  "pct_n": 4,
+  "pct_k": 8192,
+  "pct_d": 3,
+  "source_batches": "swsq-formal-20261121T020111Z-49a91f"
+}

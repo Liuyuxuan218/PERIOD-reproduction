@@ -1,0 +1,72 @@
+{
+  "case": "Inspect.qsort_mt",
+  "period_commit": "b6f72a7b06d01ffa7114b640312873ec2578a5ea",
+  "recorded_build": {
+    "arguments": [
+      "-n",
+      "32",
+      "-f",
+      "4",
+      "-h",
+      "3",
+      "-v"
+    ],
+    "assertion_rules": [
+      {
+        "file": "qsort_mt.c",
+        "line": 477
+      },
+      {
+        "file": "qsort_mt.c",
+        "line": 649
+      }
+    ],
+    "bitcode_sha256": "4750db54f8f804aab12b8f0fc8a4a7f747945a438810b9793498ff08a464f78d",
+    "case": "Inspect.qsort_mt",
+    "compile_command": [
+      "clang",
+      "-g",
+      "-O0",
+      "-pthread",
+      "-emit-llvm",
+      "-c",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.qsort_mt/build/qsort_mt.c",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.qsort_mt/build/qsort_mt.bc"
+    ],
+    "native_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.qsort_mt/build/qsort_mt-native",
+    "native_binary_sha256": "5373b85edb1444ca950e0a789648996793b0229cf7a1b77f5671e0d311694210",
+    "native_link_command": [
+      "clang++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.qsort_mt/build/qsort_mt.bc",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.qsort_mt/build/qsort_mt-native",
+      "-lpthread",
+      "-ldl"
+    ],
+    "pct_depth": 3,
+    "pct_k": 512,
+    "pct_n": 4,
+    "pct_smoke_observed_steps": 55,
+    "period_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.qsort_mt/build/qsort_mt",
+    "period_binary_sha256": "f9eb829b8bb309d65f29e36a03f940e234ba9deabc6939e1139fcdac11872b95",
+    "period_link_command": [
+      "/workdir/PERIOD/tool/staticAnalysis/DBDS-INSTRU/dbds-clang-fast++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.qsort_mt/build/qsort_mt.bc",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.qsort_mt/build/qsort_mt",
+      "-lpthread",
+      "-ldl"
+    ],
+    "source_sha256": {
+      "qsort_mt.c": "e23cf7a23a8986c9cd8d64da4447ca122f37d986b9f05be439a22d32e487121c"
+    },
+    "worker_threads": 3
+  }
+}

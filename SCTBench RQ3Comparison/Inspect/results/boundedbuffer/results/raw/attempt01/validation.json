@@ -1,0 +1,111 @@
+{
+  "PERIOD": {
+    "controlled_launches": 2,
+    "driver_exit_code": 0,
+    "issues": [],
+    "keypoints_per_thread": 36,
+    "log_directory": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation",
+    "observed_worker_threads": 4,
+    "pattern_count": 1,
+    "samples": [
+      {
+        "command": [
+          "sudo",
+          "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+          "Dry_Run=1",
+          "DBDS_Run=0",
+          "NO_Trace=1",
+          "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+          "TSAN_OPTIONS=report_bugs=0",
+          "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+        ],
+        "controlled": false,
+        "effective_timeout_seconds": 15,
+        "exit_code": 0,
+        "index": 1,
+        "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-01.log",
+        "round": 0,
+        "target_assertion_requires_audit": false,
+        "timed_out": false
+      },
+      {
+        "command": [
+          "sudo",
+          "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+          "Dry_Run=0",
+          "DBDS_Run=1",
+          "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+          "TSAN_OPTIONS=report_bugs=0",
+          "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+        ],
+        "controlled": false,
+        "effective_timeout_seconds": 60,
+        "exit_code": 0,
+        "index": 2,
+        "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-02.log",
+        "round": 0,
+        "target_assertion_requires_audit": false,
+        "timed_out": false
+      },
+      {
+        "command": [
+          "sudo",
+          "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+          "Dry_Run=0",
+          "DBDS_Run=1",
+          "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+          "TSAN_OPTIONS=report_bugs=0",
+          "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+        ],
+        "controlled": false,
+        "effective_timeout_seconds": 60,
+        "exit_code": 0,
+        "index": 3,
+        "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-03.log",
+        "round": 0,
+        "target_assertion_requires_audit": false,
+        "timed_out": false
+      },
+      {
+        "command": [
+          "sudo",
+          "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+          "Dry_Run=0",
+          "DBDS_Run=1",
+          "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+          "TSAN_OPTIONS=report_bugs=1",
+          "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+        ],
+        "controlled": true,
+        "effective_timeout_seconds": 15,
+        "exit_code": 0,
+        "index": 4,
+        "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-04.log",
+        "round": 1,
+        "target_assertion_requires_audit": false,
+        "timed_out": false
+      },
+      {
+        "command": [
+          "sudo",
+          "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+          "Dry_Run=0",
+          "DBDS_Run=1",
+          "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+          "TSAN_OPTIONS=report_bugs=1",
+          "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"
+        ],
+        "controlled": true,
+        "effective_timeout_seconds": 15,
+        "exit_code": 0,
+        "index": 5,
+        "log": "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt01/period-validation/children.json.child-05.log",
+        "round": 1,
+        "target_assertion_requires_audit": false,
+        "timed_out": false
+      }
+    ],
+    "status": "smoke_passed_with_retests",
+    "target_assertion_requires_audit": false
+  }
+}

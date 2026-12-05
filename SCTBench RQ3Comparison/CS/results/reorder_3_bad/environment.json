@@ -1,0 +1,14 @@
+{
+  "case": "CS.reorder_3_bad",
+  "environment": "E1",
+  "arguments": "(none)",
+  "worker_threads": "3",
+  "total_threads": "4",
+  "pct_n": "4",
+  "pct_k": "48",
+  "pct_d": "3",
+  "build_directory": "/workdir/rq3-four-cs-QRUZy7/reorder_3_bad/build",
+  "native_binary_sha256": "edc17c2587e9b139112d3564f79624404d1fd588012b389f70eeb891e93519aa",
+  "period_binary_sha256": "4c158386eb262fd618f3bcb68dffc1cc52dfd5db54881215a591708ac5a470ee",
+  "source_batches": "four-cs-formal-20261120T122804Z"
+}

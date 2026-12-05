@@ -1,0 +1,27 @@
+Loading race DB
+SEED: -2015446862
+Priorities: 5, 3, 4
+hook signal 1
+hook syscall 1
+hook call return 1
+desc_.HookBeforeMem()0
+desc_.TrackInstCount()0
+desc_.HookAtomicInst()0
+desc_.HookMem()0
+desc_.HookCallReturn()1
+HandleThreadStart 0
+
+WorkStealQueue Test: 1 stealers, 4 items, and 2 stealAttempts
+HandleThreadStart 2
+HandleThreadStart 3
+Thread Exit 3
+HandleThreadExit 3
+Thread Exit 2
+HandleThreadExit 2
+Thread Exit 0
+HandleThreadExit 0
+PCT NUM STEPS: 87
+Program EXIT
+Saving race DB
+
+STDERR:

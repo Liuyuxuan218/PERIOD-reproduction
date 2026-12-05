@@ -1,0 +1,62 @@
+[
+  {
+    "method": "Native",
+    "mean_seconds": 0.019747464332613162,
+    "sample_sd_seconds": 0.0038588463834759406,
+    "paired_slowdown_mean": 1.0,
+    "paired_slowdown_sample_sd": 0.0,
+    "paired_slowdowns": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "method": "PERIOD",
+    "mean_seconds": 0.1456126516997756,
+    "sample_sd_seconds": 0.014492796434322844,
+    "paired_slowdown_mean": 7.574144523696131,
+    "paired_slowdown_sample_sd": 1.6675505040137344,
+    "paired_slowdowns": [
+      5.677806605107611,
+      8.811539272519918,
+      8.233087693460865
+    ]
+  },
+  {
+    "method": "IPB",
+    "mean_seconds": 12.073012633766242,
+    "sample_sd_seconds": 0.14717148596207,
+    "paired_slowdown_mean": 625.1609594340971,
+    "paired_slowdown_sample_sd": 106.12897919210072,
+    "paired_slowdowns": [
+      507.84193012670266,
+      653.1521802628127,
+      714.4887679127758
+    ]
+  },
+  {
+    "method": "IDB",
+    "mean_seconds": 12.136026518232878,
+    "sample_sd_seconds": 0.12249118785604893,
+    "paired_slowdown_mean": 629.9061676987874,
+    "paired_slowdown_sample_sd": 118.62442885317924,
+    "paired_slowdowns": [
+      500.7979317863049,
+      654.8363953182879,
+      734.0841759917694
+    ]
+  },
+  {
+    "method": "PCT",
+    "mean_seconds": 12.115376876698914,
+    "sample_sd_seconds": 0.05593543948298716,
+    "paired_slowdown_mean": 628.091914692402,
+    "paired_slowdown_sample_sd": 112.43521145382695,
+    "paired_slowdowns": [
+      504.86904616819805,
+      654.2947302414445,
+      725.1119676675636
+    ]
+  }
+]

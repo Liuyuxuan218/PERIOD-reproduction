@@ -1,0 +1,40 @@
+Loading race DB
+SEED: 1423625098
+Priorities: 3, 5, 4
+hook signal 1
+hook syscall 1
+hook call return 1
+desc_.HookBeforeMem()0
+desc_.TrackInstCount()0
+desc_.HookAtomicInst()0
+desc_.HookMem()0
+desc_.HookCallReturn()1
+HandleThreadStart 0
+
+WorkStealQueue Test: 1 stealers, 4 items, and 2 stealAttempts
+HandleThreadStart 2
+HandleThreadStart 3
+..Lowering 2
+Thread Exit 2
+HandleThreadExit 2
+Thread Exit 3
+HandleThreadExit 3
+HandleSignalReceived 0 6 
+ERROR: signal 6 !!!!
+Stack for thread 1:
+ <InterlockedWorkStealQueue-native> bc4 ??:0
+ <libc.so.6> 21bf5 ??:0
+ <InterlockedWorkStealQueue-native> 11d1 /workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue.cpp:119
+ <InterlockedWorkStealQueue-native> 1651 /workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue.cpp:57
+ <libc.so.6> 304fd ??:0
+ <libc.so.6> 30485 ??:0
+ <libc.so.6> 4091c ??:0
+Stack for thread 2:
+ <libc.so.6> 12171d ??:0
+Stack for thread 3:
+ <libc.so.6> 12171d ??:0
+Program EXIT
+Saving race DB
+
+STDERR:
+InterlockedWorkStealQueue-native: /workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue.cpp:57: void ObjType::Check(): Assertion `field == 1' failed.

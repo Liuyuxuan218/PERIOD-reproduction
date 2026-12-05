@@ -1,0 +1,49 @@
+Loading race DB
+SEED: -1116615930
+Priorities: 3, 7, 10, 4, 11, 13, 5, 12, 6, 9, 8
+hook signal 1
+hook syscall 1
+hook call return 1
+desc_.HookBeforeMem()0
+desc_.TrackInstCount()0
+desc_.HookAtomicInst()0
+desc_.HookMem()0
+desc_.HookCallReturn()1
+HandleThreadStart 0
+HandleThreadStart 2
+Thread Exit 2
+HandleThreadExit 2
+HandleThreadStart 3
+Thread Exit 3
+HandleThreadExit 3
+HandleThreadStart 4
+Thread Exit 4
+HandleThreadExit 4
+HandleThreadStart 5
+Thread Exit 5
+HandleThreadExit 5
+HandleThreadStart 6
+Thread Exit 6
+HandleThreadExit 6
+HandleThreadStart 7
+Thread Exit 7
+HandleThreadExit 7
+HandleThreadStart 8
+Thread Exit 8
+HandleThreadExit 8
+HandleThreadStart 9
+Thread Exit 9
+HandleThreadExit 9
+HandleThreadStart 10
+Thread Exit 10
+HandleThreadExit 10
+HandleThreadStart 11
+Thread Exit 11
+HandleThreadExit 11
+Thread Exit 0
+HandleThreadExit 0
+PCT NUM STEPS: 40
+Program EXIT
+Saving race DB
+
+STDERR:

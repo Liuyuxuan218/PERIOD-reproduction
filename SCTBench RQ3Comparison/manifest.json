@@ -1,0 +1,47 @@
+{
+  "purpose": "SCTBench RQ3 runtime overhead comparison",
+  "formal_programs": [
+    "CS.reorder_10_bad",
+    "CS.reorder_3_bad",
+    "CS.reorder_4_bad",
+    "CS.reorder_5_bad",
+    "Chess.IWSQ",
+    "Chess.IWSQWS",
+    "Chess.SWSQ",
+    "Chess.WSQ",
+    "Inspect.qsort_mt",
+    "Misc.safestack"
+  ],
+  "formal_program_count": 10,
+  "formal_families": [
+    "CS",
+    "Chess",
+    "Inspect",
+    "Misc"
+  ],
+  "configured_families": [
+    "CS",
+    "Inspect",
+    "Chess",
+    "Misc",
+    "Splash2",
+    "CB",
+    "RADBench"
+  ],
+  "methods": [
+    "Native",
+    "PERIOD",
+    "IPB",
+    "IDB",
+    "PCT"
+  ],
+  "groups": 150,
+  "adopted_launches": 1500,
+  "diagnostic_programs": {
+    "Splash2.lu": "Native 断言 numFinished == P 触发；PCT 报 std::out_of_range。IPB/IDB 的非零返回包含正常完成标记，不能仅按退出码认定工具失效。PERIOD 子进程退出 0，但筛查的发现/线程等条件未全部满足。根因不能从摘录完全确定。",
+    "CB.stringbuffer": "Native 的 LeakSanitizer 报 72 bytes / 2 allocations；IPB/IDB/PCT 出现超时；race 异常退出 139，摘录包含 sanitizer 栈；PERIOD 初步检查通过。未进入正式计时。",
+    "RADBench.bug2": "已检查位置缺少 js-1.7.0.tar.gz 和 nspr-4.6.7.tar.gz；这是当前构建依赖受阻，不代表五方法不可用。",
+    "Inspect.boundedbuffer": "PERIOD 三次复测一次完成，两次在默认调度预分析阶段超过 60 秒；观察到 futex 等待和 sched_yield。具体用户态根因尚未确定。"
+  },
+  "nine_program_outputs_include_swsq": false
+}

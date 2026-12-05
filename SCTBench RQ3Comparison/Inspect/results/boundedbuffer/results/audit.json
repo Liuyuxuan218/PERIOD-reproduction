@@ -1,0 +1,567 @@
+{
+  "batch": "cross-family-screen-20261121T011048Z-e1e1dd",
+  "archive_sha256": "d16b0a0707e2a4bd7ba91c42821c2b50878f9b905f18086838450d6dd60c35cc",
+  "scope": "six single-pattern PERIOD diagnostics; no formal performance statistics",
+  "actual_children_read": 21,
+  "results": [
+    {
+      "case": "Inspect.boundedbuffer",
+      "attempt": 1,
+      "passed": true,
+      "patterns": 1,
+      "retests": 1,
+      "controlled_children": 2,
+      "driver_exit_code": 0,
+      "normal_driver": true,
+      "driver_log": "Inspect.boundedbuffer\\attempt01\\period-validation\\driver.log",
+      "children": [
+        {
+          "index": 1,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Inspect.boundedbuffer/attempt01/period-validation/children.json.child-01.log"
+        },
+        {
+          "index": 2,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 60,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Inspect.boundedbuffer/attempt01/period-validation/children.json.child-02.log"
+        },
+        {
+          "index": 3,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 60,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Inspect.boundedbuffer/attempt01/period-validation/children.json.child-03.log"
+        },
+        {
+          "index": 4,
+          "round": 1,
+          "controlled": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Inspect.boundedbuffer/attempt01/period-validation/children.json.child-04.log"
+        },
+        {
+          "index": 5,
+          "round": 1,
+          "controlled": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Inspect.boundedbuffer/attempt01/period-validation/children.json.child-05.log"
+        }
+      ]
+    },
+    {
+      "case": "Inspect.boundedbuffer",
+      "attempt": 2,
+      "passed": false,
+      "patterns": 0,
+      "retests": 0,
+      "controlled_children": 0,
+      "driver_exit_code": 1,
+      "normal_driver": false,
+      "driver_log": "Inspect.boundedbuffer\\attempt02\\period-validation\\driver.log",
+      "children": [
+        {
+          "index": 1,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Inspect.boundedbuffer/attempt02/period-validation/children.json.child-01.log"
+        },
+        {
+          "index": 2,
+          "round": 0,
+          "controlled": false,
+          "exit_code": -9,
+          "timed_out": true,
+          "effective_timeout_seconds": 60,
+          "normal": false,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Inspect.boundedbuffer/attempt02/period-validation/children.json.child-02.log",
+          "snapshot": {
+            "case": "Inspect.boundedbuffer",
+            "attempt": 2,
+            "child_index": 2,
+            "controlled": false,
+            "snapshot_log": "Inspect.boundedbuffer/attempt02/period-validation/children.json.child-02.timeout-state.json",
+            "processes": [
+              {
+                "pid": 22062,
+                "command_line": "sudo LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib Dry_Run=0 DBDS_Run=1 ASAN_OPTIONS=abort_on_error=1:detect_leaks=0 TSAN_OPTIONS=report_bugs=0 /workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer ",
+                "threads": [
+                  {
+                    "tid": 22062,
+                    "state": "S (sleeping)",
+                    "wchan": "poll_schedule_timeout",
+                    "syscall": "7 0x7f247e943f10 0x2 0xffffffff 0x8 0x7f247c9db7f1 0x7ffff74cd270 0x7ffff74cd388 0x7f247c6eec84",
+                    "stack": "[<ffffffff811ea429>] poll_schedule_timeout+0x49/0x70\n[<ffffffff811eb9e2>] do_sys_poll+0x422/0x540\n[<ffffffff811ebbd5>] SyS_poll+0x65/0x100\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+                  }
+                ]
+              },
+              {
+                "pid": 22063,
+                "command_line": "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer ",
+                "threads": [
+                  {
+                    "tid": 22063,
+                    "state": "S (sleeping)",
+                    "wchan": "futex_wait_queue_me",
+                    "syscall": "202 0x7ff93ffff9d0 0x0 0x5631 0x0 0xca 0x7ff93ffff9d0 0x7ffd92fe2a80 0x7ff945d9cd2d",
+                    "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+                  },
+                  {
+                    "tid": 22065,
+                    "state": "S (sleeping)",
+                    "wchan": "futex_wait_queue_me",
+                    "syscall": "202 0x7ffd92fe2e60 0x80 0x2 0x0 0x7ffd92fe2e60 0x0 0x7ff93fffed00 0x7ff945da51fd",
+                    "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+                  },
+                  {
+                    "tid": 22066,
+                    "state": "R (running)",
+                    "wchan": "0",
+                    "syscall": "running",
+                    "stack": "[<ffffffff810a24fc>] sys_sched_yield+0x6c/0xd0\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+                  },
+                  {
+                    "tid": 22067,
+                    "state": "S (sleeping)",
+                    "wchan": "futex_wait_queue_me",
+                    "syscall": "202 0x7ffd92fe2e60 0x80 0x2 0x0 0x7ffd92fe2e60 0x0 0x7ff93effcb50 0x7ff945da51fd",
+                    "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "Inspect.boundedbuffer",
+      "attempt": 3,
+      "passed": false,
+      "patterns": 0,
+      "retests": 0,
+      "controlled_children": 0,
+      "driver_exit_code": 1,
+      "normal_driver": false,
+      "driver_log": "Inspect.boundedbuffer\\attempt03\\period-validation\\driver.log",
+      "children": [
+        {
+          "index": 1,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Inspect.boundedbuffer/attempt03/period-validation/children.json.child-01.log"
+        },
+        {
+          "index": 2,
+          "round": 0,
+          "controlled": false,
+          "exit_code": -9,
+          "timed_out": true,
+          "effective_timeout_seconds": 60,
+          "normal": false,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Inspect.boundedbuffer/attempt03/period-validation/children.json.child-02.log",
+          "snapshot": {
+            "case": "Inspect.boundedbuffer",
+            "attempt": 3,
+            "child_index": 2,
+            "controlled": false,
+            "snapshot_log": "Inspect.boundedbuffer/attempt03/period-validation/children.json.child-02.timeout-state.json",
+            "processes": [
+              {
+                "pid": 22076,
+                "command_line": "sudo LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib Dry_Run=0 DBDS_Run=1 ASAN_OPTIONS=abort_on_error=1:detect_leaks=0 TSAN_OPTIONS=report_bugs=0 /workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer ",
+                "threads": [
+                  {
+                    "tid": 22076,
+                    "state": "S (sleeping)",
+                    "wchan": "poll_schedule_timeout",
+                    "syscall": "7 0x7f10a2d42f10 0x2 0xffffffff 0x8 0x7f10a1a887f1 0x7ffc1dd5bec0 0x7ffc1dd5bfd8 0x7f10a179bc84",
+                    "stack": "[<ffffffff811ea429>] poll_schedule_timeout+0x49/0x70\n[<ffffffff811eb9e2>] do_sys_poll+0x422/0x540\n[<ffffffff811ebbd5>] SyS_poll+0x65/0x100\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+                  }
+                ]
+              },
+              {
+                "pid": 22077,
+                "command_line": "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer ",
+                "threads": [
+                  {
+                    "tid": 22077,
+                    "state": "S (sleeping)",
+                    "wchan": "futex_wait_queue_me",
+                    "syscall": "202 0x7fecd8f7b9d0 0x0 0x563e 0x0 0xca 0x7fecd8f7b9d0 0x7fff004f4d00 0x7fecd9eb8d2d",
+                    "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+                  },
+                  {
+                    "tid": 22078,
+                    "state": "S (sleeping)",
+                    "wchan": "futex_wait_queue_me",
+                    "syscall": "202 0x7fff004f5114 0x80 0x0 0x0 0x1 0x0 0x7fecd8f7aac0 0x7fecd9ebdad3",
+                    "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+                  },
+                  {
+                    "tid": 22081,
+                    "state": "R (running)",
+                    "wchan": "0",
+                    "syscall": "running",
+                    "stack": "[<ffffffff810a24fc>] sys_sched_yield+0x6c/0xd0\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "Chess.SWSQ",
+      "attempt": 1,
+      "passed": true,
+      "patterns": 1,
+      "retests": 0,
+      "controlled_children": 1,
+      "driver_exit_code": 0,
+      "normal_driver": true,
+      "driver_log": "Chess.SWSQ\\attempt01\\period-validation\\driver.log",
+      "children": [
+        {
+          "index": 1,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt01/period-validation/children.json.child-01.log"
+        },
+        {
+          "index": 2,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 60,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt01/period-validation/children.json.child-02.log"
+        },
+        {
+          "index": 3,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 60,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt01/period-validation/children.json.child-03.log"
+        },
+        {
+          "index": 4,
+          "round": 1,
+          "controlled": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt01/period-validation/children.json.child-04.log"
+        }
+      ]
+    },
+    {
+      "case": "Chess.SWSQ",
+      "attempt": 2,
+      "passed": true,
+      "patterns": 1,
+      "retests": 0,
+      "controlled_children": 1,
+      "driver_exit_code": 0,
+      "normal_driver": true,
+      "driver_log": "Chess.SWSQ\\attempt02\\period-validation\\driver.log",
+      "children": [
+        {
+          "index": 1,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt02/period-validation/children.json.child-01.log"
+        },
+        {
+          "index": 2,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 60,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt02/period-validation/children.json.child-02.log"
+        },
+        {
+          "index": 3,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 60,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt02/period-validation/children.json.child-03.log"
+        },
+        {
+          "index": 4,
+          "round": 1,
+          "controlled": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt02/period-validation/children.json.child-04.log"
+        }
+      ]
+    },
+    {
+      "case": "Chess.SWSQ",
+      "attempt": 3,
+      "passed": true,
+      "patterns": 1,
+      "retests": 0,
+      "controlled_children": 1,
+      "driver_exit_code": 0,
+      "normal_driver": true,
+      "driver_log": "Chess.SWSQ\\attempt03\\period-validation\\driver.log",
+      "children": [
+        {
+          "index": 1,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt03/period-validation/children.json.child-01.log"
+        },
+        {
+          "index": 2,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 60,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt03/period-validation/children.json.child-02.log"
+        },
+        {
+          "index": 3,
+          "round": 0,
+          "controlled": false,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 60,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt03/period-validation/children.json.child-03.log"
+        },
+        {
+          "index": 4,
+          "round": 1,
+          "controlled": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "effective_timeout_seconds": 15,
+          "normal": true,
+          "assertion": false,
+          "infrastructure_errors": [],
+          "log": "Chess.SWSQ/attempt03/period-validation/children.json.child-04.log"
+        }
+      ]
+    }
+  ],
+  "timeout_snapshots": [
+    {
+      "case": "Inspect.boundedbuffer",
+      "attempt": 2,
+      "child_index": 2,
+      "controlled": false,
+      "snapshot_log": "Inspect.boundedbuffer/attempt02/period-validation/children.json.child-02.timeout-state.json",
+      "processes": [
+        {
+          "pid": 22062,
+          "command_line": "sudo LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib Dry_Run=0 DBDS_Run=1 ASAN_OPTIONS=abort_on_error=1:detect_leaks=0 TSAN_OPTIONS=report_bugs=0 /workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer ",
+          "threads": [
+            {
+              "tid": 22062,
+              "state": "S (sleeping)",
+              "wchan": "poll_schedule_timeout",
+              "syscall": "7 0x7f247e943f10 0x2 0xffffffff 0x8 0x7f247c9db7f1 0x7ffff74cd270 0x7ffff74cd388 0x7f247c6eec84",
+              "stack": "[<ffffffff811ea429>] poll_schedule_timeout+0x49/0x70\n[<ffffffff811eb9e2>] do_sys_poll+0x422/0x540\n[<ffffffff811ebbd5>] SyS_poll+0x65/0x100\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+            }
+          ]
+        },
+        {
+          "pid": 22063,
+          "command_line": "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer ",
+          "threads": [
+            {
+              "tid": 22063,
+              "state": "S (sleeping)",
+              "wchan": "futex_wait_queue_me",
+              "syscall": "202 0x7ff93ffff9d0 0x0 0x5631 0x0 0xca 0x7ff93ffff9d0 0x7ffd92fe2a80 0x7ff945d9cd2d",
+              "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+            },
+            {
+              "tid": 22065,
+              "state": "S (sleeping)",
+              "wchan": "futex_wait_queue_me",
+              "syscall": "202 0x7ffd92fe2e60 0x80 0x2 0x0 0x7ffd92fe2e60 0x0 0x7ff93fffed00 0x7ff945da51fd",
+              "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+            },
+            {
+              "tid": 22066,
+              "state": "R (running)",
+              "wchan": "0",
+              "syscall": "running",
+              "stack": "[<ffffffff810a24fc>] sys_sched_yield+0x6c/0xd0\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+            },
+            {
+              "tid": 22067,
+              "state": "S (sleeping)",
+              "wchan": "futex_wait_queue_me",
+              "syscall": "202 0x7ffd92fe2e60 0x80 0x2 0x0 0x7ffd92fe2e60 0x0 0x7ff93effcb50 0x7ff945da51fd",
+              "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "Inspect.boundedbuffer",
+      "attempt": 3,
+      "child_index": 2,
+      "controlled": false,
+      "snapshot_log": "Inspect.boundedbuffer/attempt03/period-validation/children.json.child-02.timeout-state.json",
+      "processes": [
+        {
+          "pid": 22076,
+          "command_line": "sudo LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib Dry_Run=0 DBDS_Run=1 ASAN_OPTIONS=abort_on_error=1:detect_leaks=0 TSAN_OPTIONS=report_bugs=0 /workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer ",
+          "threads": [
+            {
+              "tid": 22076,
+              "state": "S (sleeping)",
+              "wchan": "poll_schedule_timeout",
+              "syscall": "7 0x7f10a2d42f10 0x2 0xffffffff 0x8 0x7f10a1a887f1 0x7ffc1dd5bec0 0x7ffc1dd5bfd8 0x7f10a179bc84",
+              "stack": "[<ffffffff811ea429>] poll_schedule_timeout+0x49/0x70\n[<ffffffff811eb9e2>] do_sys_poll+0x422/0x540\n[<ffffffff811ebbd5>] SyS_poll+0x65/0x100\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+            }
+          ]
+        },
+        {
+          "pid": 22077,
+          "command_line": "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer ",
+          "threads": [
+            {
+              "tid": 22077,
+              "state": "S (sleeping)",
+              "wchan": "futex_wait_queue_me",
+              "syscall": "202 0x7fecd8f7b9d0 0x0 0x563e 0x0 0xca 0x7fecd8f7b9d0 0x7fff004f4d00 0x7fecd9eb8d2d",
+              "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+            },
+            {
+              "tid": 22078,
+              "state": "S (sleeping)",
+              "wchan": "futex_wait_queue_me",
+              "syscall": "202 0x7fff004f5114 0x80 0x0 0x0 0x1 0x0 0x7fecd8f7aac0 0x7fecd9ebdad3",
+              "stack": "[<ffffffff810e5db3>] futex_wait_queue_me+0xd3/0x130\n[<ffffffff810e68d2>] futex_wait+0x182/0x290\n[<ffffffff810e8ace>] do_futex+0xde/0x6a0\n[<ffffffff810e9101>] SyS_futex+0x71/0x150\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+            },
+            {
+              "tid": 22081,
+              "state": "R (running)",
+              "wchan": "0",
+              "syscall": "running",
+              "stack": "[<ffffffff810a24fc>] sys_sched_yield+0x6c/0xd0\n[<ffffffff8177590d>] system_call_fastpath+0x1a/0x1f\n[<ffffffffffffffff>] 0xffffffffffffffff"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preservation": {
+    "old_cs_build_files_checked": 151,
+    "changed_files": [],
+    "old_screening_unchanged": true,
+    "deliverable_hash_counts": {
+      "rq3-final-20261120": 27,
+      "rq3-expanded-20261121": 43
+    }
+  },
+  "timing": {
+    "exit_code": 0,
+    "ended_utc": "2026-11-21T01:13:56.3791963Z",
+    "host_elapsed_seconds": 187.5683391,
+    "started_utc": "2026-11-21T01:10:48.8030813Z",
+    "formal_timing_started": false,
+    "screening_complete": true
+  }
+}

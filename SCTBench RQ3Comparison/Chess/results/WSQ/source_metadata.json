@@ -1,0 +1,74 @@
+{
+  "case": "Chess.WSQ",
+  "period_commit": "b6f72a7b06d01ffa7114b640312873ec2578a5ea",
+  "recorded_build": {
+    "arguments": [
+      "1",
+      "4",
+      "2"
+    ],
+    "assertion_rules": [
+      {
+        "file": "WorkStealQueue.cpp",
+        "line": 53
+      },
+      {
+        "file": "WorkStealQueue.h",
+        "line": 359
+      },
+      {
+        "file": "WorkStealQueue.h",
+        "line": 373
+      }
+    ],
+    "bitcode_sha256": "2c1cc368e37d8ef7ecd18f43c409e5bb02f7bd34f9d8b8ae839a3347d0db3e6c",
+    "case": "Chess.WSQ",
+    "compile_command": [
+      "clang++",
+      "-g",
+      "-O0",
+      "-pthread",
+      "-std=c++0x",
+      "-emit-llvm",
+      "-c",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue.cpp",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue.bc"
+    ],
+    "native_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue-native",
+    "native_binary_sha256": "60aeea08b5bf5c2f4a6294f88de69fdfc925e22ca4b91101d554c47ede096ae6",
+    "native_link_command": [
+      "clang++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue.bc",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue-native",
+      "-lpthread",
+      "-ldl"
+    ],
+    "pct_depth": 3,
+    "pct_k": 1024,
+    "pct_n": 3,
+    "pct_smoke_observed_steps": 90,
+    "period_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue",
+    "period_binary_sha256": "9aa9fb12b8595aefb69f6a5b855bdb5bc0063847ebe367f10b39661d1d7511e0",
+    "period_link_command": [
+      "/workdir/PERIOD/tool/staticAnalysis/DBDS-INSTRU/dbds-clang-fast++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue.bc",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue",
+      "-lpthread",
+      "-ldl"
+    ],
+    "source_sha256": {
+      "WorkStealQueue.cpp": "e0e486a5d1ee366fb9730a00b03826775647b20a2ba4b0c936f5265a6417abd0",
+      "WorkStealQueue.h": "66d4789c3fe93c5452421f69781e72fd825532f59eab46065b48d5cdb9245891"
+    },
+    "worker_threads": 2
+  }
+}

@@ -1,0 +1,35 @@
+COMMAND=["python3", "/workdir/rq3-cross-family-screen-aefqNl/screen-child-observer.py", "period", "/workdir/rq3-cross-family-screen-aefqNl/Inspect.boundedbuffer/attempt02/period-validation/children.json", "--", "/workdir/PERIOD/tool/DBDS/run_PDS.py", "-y", "-d", "3", "-f", "1", "-t", "15", "/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer"]
+opts: [('-y', ''), ('-d', '3'), ('-f', '1'), ('-t', '15')]
+args: ['/workdir/rq3-cross-family-screen-o5n8qz/Inspect.boundedbuffer/build/boundedBuffer']
+bugDepth: 3
+runs_limit: 1
+subprocessTimeout: 15
+
+
+[4;36mPerform Dry Run![0m
+
+[4;36mPerform DBDS Run with default system scheduling![0m
+Traceback (most recent call last):
+  File "/workdir/rq3-cross-family-screen-aefqNl/screen-child-observer.py", line 176, in <module>
+    main()
+  File "/workdir/rq3-cross-family-screen-aefqNl/screen-child-observer.py", line 165, in main
+    runpy.run_path(arguments[0], run_name='__main__')
+  File "/usr/lib/python3.6/runpy.py", line 263, in run_path
+    pkg_name=pkg_name, script_name=fname)
+  File "/usr/lib/python3.6/runpy.py", line 96, in _run_module_code
+    mod_name, mod_spec, pkg_name, script_name)
+  File "/usr/lib/python3.6/runpy.py", line 85, in _run_code
+    exec(code, run_globals)
+  File "/workdir/PERIOD/tool/DBDS/run_PDS.py", line 494, in <module>
+    process.communicate()
+  File "/workdir/rq3-cross-family-screen-aefqNl/screen-child-observer.py", line 123, in communicate
+    output = original.communicate(self, *args, **kwargs)
+  File "/usr/lib/python3.6/subprocess.py", line 863, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/usr/lib/python3.6/subprocess.py", line 1534, in _communicate
+    ready = selector.select(timeout)
+  File "/usr/lib/python3.6/selectors.py", line 376, in select
+    fd_event_list = self._poll.poll(timeout)
+  File "/workdir/rq3-cross-family-screen-aefqNl/screen-child-observer.py", line 116, in expire
+    raise RuntimeError('Smoke child exceeded %s seconds' % effective_timeout)
+RuntimeError: Smoke child exceeded 60 seconds

@@ -1,0 +1,6 @@
+{
+  "case": "CB.stringbuffer",
+  "status": "diagnostic_only",
+  "adopted_launches": 0,
+  "finding": "Native 的 LeakSanitizer 报 72 bytes / 2 allocations；IPB/IDB/PCT 出现超时；race 异常退出 139，摘录包含 sanitizer 栈；PERIOD 初步检查通过。未进入正式计时。"
+}

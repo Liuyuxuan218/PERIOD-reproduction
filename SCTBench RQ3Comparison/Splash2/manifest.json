@@ -1,0 +1,11 @@
+{
+  "family": "Splash2",
+  "programs": [
+    {
+      "case": "Splash2.lu",
+      "status": "diagnostic_only",
+      "adopted_launches": 0,
+      "finding": "Native 断言 numFinished == P 触发；PCT 报 std::out_of_range。IPB/IDB 的非零返回包含正常完成标记，不能仅按退出码认定工具失效。PERIOD 子进程退出 0，但筛查的发现/线程等条件未全部满足。根因不能从摘录完全确定。"
+    }
+  ]
+}

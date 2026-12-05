@@ -1,0 +1,29 @@
+{
+  "case": "Chess.WSQ",
+  "status": "adopted_formal_measurements",
+  "methods": [
+    "Native",
+    "PERIOD",
+    "IPB",
+    "IDB",
+    "PCT"
+  ],
+  "sessions": 3,
+  "adopted_launches_per_method_per_session": 10,
+  "adopted_launches": 150,
+  "environment": {
+    "case": "Chess.WSQ",
+    "environment": "E1",
+    "arguments": "1 4 2",
+    "worker_threads": "2",
+    "total_threads": "3",
+    "pct_n": "3",
+    "pct_k": "1024",
+    "pct_d": "3",
+    "build_directory": "/workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build",
+    "native_binary_sha256": "60aeea08b5bf5c2f4a6294f88de69fdfc925e22ca4b91101d554c47ede096ae6",
+    "period_binary_sha256": "9aa9fb12b8595aefb69f6a5b855bdb5bc0063847ebe367f10b39661d1d7511e0",
+    "source_batches": "five-extra-formal-20261120T151904Z-b3d307"
+  },
+  "original_batch_records": "results/records.json"
+}

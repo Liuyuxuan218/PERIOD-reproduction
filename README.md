@@ -42,26 +42,34 @@ Contributor: 1240019547 邱洋.
 - [Splash2](SCTBench%20reproduction/Splash2/README.md)
 - [RADBench](SCTBench%20reproduction/RADBench/README.md)
 
-### week3 - RQ3 runtime overhead reproduction and baseline comparison
+### Week 3 – RQ3 Runtime Overhead Comparison
 
-- Prepared an isolated legacy environment for the five-configuration comparison: Native, PERIOD, IPB, IDB and PCT. The environment used a VirtualBox VM with 2 vCPUs and 2 GB RAM, Linux 3.16.0-77-generic, an Ubuntu 18.04.5 chroot userland, Clang 10, and Maple with PIN 2.12. Recorded the environment and tool versions.
+- Prepared the isolated comparison environment: a VirtualBox VM with 2 vCPUs and 2 GB RAM, Linux 3.16.0-77-generic, Ubuntu 18.04.5 chroot userland, Clang 10 and Maple/PIN 2.12. Windows/WSL and Vagrant controlled the runs; the image supplied userland materials rather than serving as the formal runtime container.
+- Collected adopted timing data for ten programs in four of seven SCTBench families: CS (4/18), Inspect (1/2), Chess (4/4), and Misc (1/1). Each program has Native, PERIOD, IPB, IDB and PCT measurements across three sessions and ten adopted launches per configuration per session: 150 groups and 1,500 adopted timed launches. Native is the reference configuration; race is auxiliary preparation.
+- Organized each family's program records, source copies where available, environment parameters, five-configuration tables and adopted raw logs in [SCTBench RQ3Comparison](SCTBench%20RQ3Comparison/README.md). Original batch archives and the nine-program workbook, figures and English report draft remain available. SWSQ is the Chess StateWorkStealQueue benchmark and adds 150 supplementary launches; the preserved nine-program figures exclude it.
+- The table below is recomputed from the adopted records. Native is mean child lifetime in seconds; other columns are slowdown relative to Native in the same session. Values are mean ± sample standard deviation across three session-level values. Timing includes process startup; the ten launches within a session are not independent experimental repetitions.
 
-- Completed reduced-scale timing measurements for ten SCTBench programs across four families: four CS reorder programs, Inspect.qsort_mt, four Chess programs, and Misc.safestack. Each program was measured using five configurations, three sessions and ten adopted launches per configuration per session, producing 1,500 adopted timed launches.
+| Program | Native (s) | PERIOD (x) | IPB (x) | IDB (x) | PCT (x) |
+|---|---:|---:|---:|---:|---:|
+| CS.reorder_10_bad | 0.017956 ± 0.002743 | 4.33 ± 2.01 | 306.87 ± 47.43 | 305.92 ± 39.61 | 307.20 ± 42.30 |
+| CS.reorder_3_bad | 0.016541 ± 0.003297 | 3.81 ± 0.85 | 333.01 ± 58.92 | 327.85 ± 54.53 | 316.17 ± 48.37 |
+| CS.reorder_4_bad | 0.019163 ± 0.003136 | 3.16 ± 1.59 | 280.14 ± 48.06 | 289.10 ± 44.98 | 278.77 ± 46.97 |
+| CS.reorder_5_bad | 0.015215 ± 0.000423 | 5.32 ± 2.69 | 357.55 ± 14.83 | 356.83 ± 3.36 | 359.48 ± 8.69 |
+| Chess.IWSQ | 0.021805 ± 0.006202 | 2.03 ± 0.93 | 421.97 ± 105.16 | 416.98 ± 137.63 | 419.23 ± 137.22 |
+| Chess.IWSQWS | 0.018917 ± 0.001877 | 8.35 ± 1.21 | 623.94 ± 60.56 | 615.44 ± 66.29 | 591.84 ± 77.58 |
+| Chess.SWSQ | 0.019747 ± 0.003859 | 7.57 ± 1.67 | 625.16 ± 106.13 | 629.91 ± 118.62 | 628.09 ± 112.44 |
+| Chess.WSQ | 0.020630 ± 0.004281 | 2.67 ± 0.96 | 438.15 ± 84.25 | 420.50 ± 104.28 | 425.94 ± 89.32 |
+| Inspect.qsort_mt | 0.017981 ± 0.002120 | 6.27 ± 0.86 | 394.17 ± 53.02 | 370.10 ± 44.00 | 377.59 ± 27.58 |
+| Misc.safestack | 0.019747 ± 0.004307 | 2.42 ± 1.34 | 307.21 ± 56.17 | 314.62 ± 46.32 | 297.66 ± 61.28 |
 
-- Organized the nine-program dataset, including measurement tables, environment records, evidence archives, an Excel workbook, runtime-overhead plots and an English report draft. Added SWSQ as a separate 150-launch supplement with its own evidence and audit records. The existing nine-program plots do not include SWSQ.
+- Recorded diagnostic outcomes separately: LU Native triggered its completion-count assertion, LU PCT reported `std::out_of_range`, stringbuffer Native reported LeakSanitizer allocations and Maple checks included failures/timeouts, boundedBuffer showed intermittent PERIOD preanalysis timeouts, and RADBench.bug2 lacked the required source archives at the checked paths. These are not additional adopted performance data; target defects, detector reports and tool failures require distinct interpretations.
+- This is a reduced-scale RQ3 comparison. Exact agreement with Figure 7 and clean-machine portability of the historical scripts have not been established. The separate workload-extension experiments are documented in Week 4 by their contributors and are not attributed to this work.
 
-- Calculated session-level mean runtimes and slowdowns relative to the matching Native session, and summarized the three paired slowdown ratios using their mean and sample standard deviation. Documented that the metric includes process startup and does not represent steady-state execution overhead.
+**Results and evidence:** [Program results and five-configuration comparison](SCTBench%20RQ3Comparison/README.md).
 
-- Investigated additional benchmarks and recorded unresolved outcomes. LU Native triggered the target completion-count assertion; boundedBuffer showed intermittent PERIOD preanalysis timeouts; stringbuffer passed the preliminary PERIOD check but required further review for other configurations; RADBench.bug2 was blocked by missing dependency source archives at the checked locations.
+**AI assistance:** AI assisted scripting, troubleshooting, data organization and documentation. Claims are limited to the archived records and documented audit scope.
 
-- Documented the reproduction scope and limitations. The measurements cover 10 of 36 SCTBench programs and four of seven families. Exact numerical agreement with the paper's Figure 7, a unified ten-program presentation, clean-machine reproduction, and a separate one-factor extension remain to be completed or validated.
-
-**Results and evidence:** [RQ3 experiment materials](experiments/rq3-submission-20261122/)
-
-**AI assistance:** Used AI assistance for experiment scripting, troubleshooting, data organization and documentation drafting. Conclusions remain limited by the available execution logs and audit evidence.
-
-Contributor: 1240024116 梁羽帆
-
+Contributor: 1240024116 梁羽帆.
 
 ### Week 4 – PERIOD Workload Extension and Robustness Evaluation
 

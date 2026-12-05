@@ -1,0 +1,11 @@
+{
+  "family": "RADBench",
+  "programs": [
+    {
+      "case": "RADBench.bug2",
+      "status": "diagnostic_only",
+      "adopted_launches": 0,
+      "finding": "已检查位置缺少 js-1.7.0.tar.gz 和 nspr-4.6.7.tar.gz；这是当前构建依赖受阻，不代表五方法不可用。"
+    }
+  ]
+}

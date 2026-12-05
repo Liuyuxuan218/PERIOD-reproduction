@@ -1,0 +1,34 @@
+{
+  "family": "Misc",
+  "programs": [
+    {
+      "case": "Misc.safestack",
+      "status": "adopted_formal_measurements",
+      "methods": [
+        "Native",
+        "PERIOD",
+        "IPB",
+        "IDB",
+        "PCT"
+      ],
+      "sessions": 3,
+      "adopted_launches_per_method_per_session": 10,
+      "adopted_launches": 150,
+      "environment": {
+        "case": "Misc.safestack",
+        "environment": "E1",
+        "arguments": "(none)",
+        "worker_threads": "3",
+        "total_threads": "4",
+        "pct_n": "4",
+        "pct_k": "1024",
+        "pct_d": "3",
+        "build_directory": "/workdir/rq3-cross-family-screen-o5n8qz/Misc.safestack/build",
+        "native_binary_sha256": "4c6857f6f46c3f4abf8558adf803bd6a1db2de05a04cef17d0b73d8cadd2abea",
+        "period_binary_sha256": "8a2e7cd0ca9decf3b4ec2b816b61744a76cab2853e02bfa856e6a661a99776b6",
+        "source_batches": "five-extra-formal-20261120T151904Z-b3d307"
+      },
+      "original_batch_records": "results/records.json"
+    }
+  ]
+}

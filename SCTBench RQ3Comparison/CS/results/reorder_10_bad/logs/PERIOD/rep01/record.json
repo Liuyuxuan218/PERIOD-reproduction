@@ -1,0 +1,684 @@
+{
+  "actual_executions": 10,
+  "assertion_executions": 0,
+  "case": "CS.reorder_10_bad",
+  "mean_seconds": 0.05932879410001988,
+  "method": "PERIOD",
+  "method_directory": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD",
+  "repetition": 1,
+  "samples": [
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.06253307599990876,
+      "exit_code": 0,
+      "index": 1,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-01.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 1,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-01.log"
+    },
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.05296512400013853,
+      "exit_code": 0,
+      "index": 2,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-02.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 2,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-02.log"
+    },
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.04207500799998343,
+      "exit_code": 0,
+      "index": 3,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-03.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 3,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-03.log"
+    },
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.06755030699991948,
+      "exit_code": 0,
+      "index": 4,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-04.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 4,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-04.log"
+    },
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.05412476800006516,
+      "exit_code": 0,
+      "index": 5,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-05.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 5,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-05.log"
+    },
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.05608017000008658,
+      "exit_code": 0,
+      "index": 6,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-06.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 6,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-06.log"
+    },
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.05583015700017313,
+      "exit_code": 0,
+      "index": 7,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-07.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 7,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-07.log"
+    },
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.047548508999852857,
+      "exit_code": 0,
+      "index": 8,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-08.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 8,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-08.log"
+    },
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.10575517500001297,
+      "exit_code": 0,
+      "index": 9,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-09.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 9,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-09.log"
+    },
+    {
+      "bound": null,
+      "command": [
+        "sudo",
+        "LD_LIBRARY_PATH=/opt/rq3-maple-legacy/lib:/workdir/PERIOD/clang+llvm/lib",
+        "Dry_Run=0",
+        "DBDS_Run=1",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0",
+        "TSAN_OPTIONS=report_bugs=1",
+        "/workdir/rq3-four-cs-QRUZy7/reorder_10_bad/build/reorder_10_bad"
+      ],
+      "elapsed_seconds": 0.04882564700005787,
+      "exit_code": 0,
+      "index": 10,
+      "infrastructure_errors": [],
+      "log": "/workdir/rq3-formal-i79V0e/rep01/reorder_10_bad/PERIOD/samples.json.child-10.log",
+      "maple_diagnostics": [],
+      "maple_normal_continuation": false,
+      "pct_steps": [],
+      "round": 10,
+      "target_assertion": false,
+      "timed_out": false,
+      "valid": true,
+      "yield_pattern": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "archive_log": "rep01/reorder_10_bad/PERIOD/samples.json.child-10.log"
+    }
+  ],
+  "worker_threads": 10,
+  "source_batch": "four-cs-formal-20261120T122804Z",
+  "archive_method_directory": "rep01/reorder_10_bad/PERIOD"
+}

@@ -1,0 +1,39 @@
+Loading race DB
+hook signal 1
+hook syscall 1
+hook call return 1
+desc_.HookBeforeMem()0
+desc_.TrackInstCount()0
+desc_.HookAtomicInst()0
+desc_.HookMem()0
+desc_.HookCallReturn()1
+HandleThreadStart 0
+
+WorkStealQueue Test: 1 stealers, 4 items, and 2 stealAttempts
+HandleThreadStart 2
+HandleThreadStart 3
+Thread Exit 2
+HandleThreadExit 2
+Thread Exit 3
+HandleThreadExit 3
+HandleSignalReceived 0 6 
+ERROR: signal 6 !!!!
+Stack for thread 1:
+ <WorkStealQueue-native> cd4 ??:0
+ <libc.so.6> 21bf5 ??:0
+ <WorkStealQueue-native> 12fc /workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue.cpp:116
+ <WorkStealQueue-native> 1791 /workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue.cpp:53
+ <libc.so.6> 304fd ??:0
+ <libc.so.6> 30485 ??:0
+ <libc.so.6> 4091c ??:0
+Stack for thread 2:
+ <libc.so.6> 12171d ??:0
+Stack for thread 3:
+ <libc.so.6> 12171d ??:0
+Program EXIT
+
+Number of preemptions/delays: 1
+Saving race DB
+
+STDERR:
+WorkStealQueue-native: /workdir/rq3-cross-family-screen-o5n8qz/Chess.WSQ/build/WorkStealQueue.cpp:53: void ObjType::Check(): Assertion `field == 1' failed.

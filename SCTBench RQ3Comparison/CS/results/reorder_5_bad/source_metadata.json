@@ -1,0 +1,53 @@
+{
+  "case": "CS.reorder_5_bad",
+  "period_commit": "b6f72a7b06d01ffa7114b640312873ec2578a5ea",
+  "recorded_build": {
+    "bitcode_sha256": "fb2c574060f00e4b173a162e5bd33751744265b98946920d09288bd79294e895",
+    "canonical_source": "/workdir/PERIOD/evaluation/CS/reorder_5/reorder_5_bad.c",
+    "case": "reorder_5_bad",
+    "compile_command": [
+      "clang",
+      "-g",
+      "-O0",
+      "-emit-llvm",
+      "-c",
+      "/workdir/rq3-four-cs-QRUZy7/reorder_5_bad/build/reorder_5_bad.c",
+      "-o",
+      "/workdir/rq3-four-cs-QRUZy7/reorder_5_bad/build/reorder_5_bad.bc"
+    ],
+    "formal_pct_k": null,
+    "formal_timing_started": false,
+    "native_binary": "/workdir/rq3-four-cs-QRUZy7/reorder_5_bad/build/reorder_5_bad-native",
+    "native_binary_sha256": "00c5c5489cf9a6a9a5698ba359d468b8187ae5092b90be132e1e921cbad3409b",
+    "native_link_command": [
+      "clang++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-four-cs-QRUZy7/reorder_5_bad/build/reorder_5_bad.bc",
+      "-o",
+      "/workdir/rq3-four-cs-QRUZy7/reorder_5_bad/build/reorder_5_bad-native",
+      "-lpthread",
+      "-ldl"
+    ],
+    "pct_depth": 3,
+    "pct_n": 6,
+    "period_binary": "/workdir/rq3-four-cs-QRUZy7/reorder_5_bad/build/reorder_5_bad",
+    "period_binary_sha256": "4aa63c2684ebc613c1562ef7ce4de53b3237e716918a8bb4f74ce840956c5b3b",
+    "period_link_command": [
+      "/workdir/PERIOD/tool/staticAnalysis/DBDS-INSTRU/dbds-clang-fast++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-four-cs-QRUZy7/reorder_5_bad/build/reorder_5_bad.bc",
+      "-o",
+      "/workdir/rq3-four-cs-QRUZy7/reorder_5_bad/build/reorder_5_bad",
+      "-lpthread",
+      "-ldl"
+    ],
+    "source_sha256": "ac72c1ca4f16ab1df2b7f655106c722eed9e5520927b8e7d7055f6e3c625118e",
+    "total_threads_including_main": 6,
+    "validation_pct_k": 100000,
+    "worker_threads": 5
+  }
+}

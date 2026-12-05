@@ -1,0 +1,6 @@
+{
+  "case": "Inspect.boundedbuffer",
+  "status": "diagnostic_only",
+  "adopted_launches": 0,
+  "finding": "PERIOD 三次复测一次完成，两次在默认调度预分析阶段超过 60 秒；观察到 futex 等待和 sched_yield。具体用户态根因尚未确定。"
+}

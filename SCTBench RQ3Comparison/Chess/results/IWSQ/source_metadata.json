@@ -1,0 +1,74 @@
+{
+  "case": "Chess.IWSQ",
+  "period_commit": "b6f72a7b06d01ffa7114b640312873ec2578a5ea",
+  "recorded_build": {
+    "arguments": [
+      "1",
+      "4",
+      "2"
+    ],
+    "assertion_rules": [
+      {
+        "file": "InterlockedWorkStealQueue.cpp",
+        "line": 57
+      },
+      {
+        "file": "WorkStealQueue.h",
+        "line": 359
+      },
+      {
+        "file": "WorkStealQueue.h",
+        "line": 373
+      }
+    ],
+    "bitcode_sha256": "0acf50c5bd56f84a4be9525c17bdcfe20dede318353f430ce8c9f129f8b15e56",
+    "case": "Chess.IWSQ",
+    "compile_command": [
+      "clang++",
+      "-g",
+      "-O0",
+      "-pthread",
+      "-std=c++0x",
+      "-emit-llvm",
+      "-c",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue.cpp",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue.bc"
+    ],
+    "native_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue-native",
+    "native_binary_sha256": "3b8c8f1a291f86f5fa0901362e9fec05927c4af90672e4cfcbcc76d7ab12351d",
+    "native_link_command": [
+      "clang++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue.bc",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue-native",
+      "-lpthread",
+      "-ldl"
+    ],
+    "pct_depth": 3,
+    "pct_k": 1024,
+    "pct_n": 3,
+    "pct_smoke_observed_steps": 93,
+    "period_binary": "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue",
+    "period_binary_sha256": "88303172b71a43fd402a5d3f16ac574c83c09e5e7914f70e97439733e85d21f3",
+    "period_link_command": [
+      "/workdir/PERIOD/tool/staticAnalysis/DBDS-INSTRU/dbds-clang-fast++",
+      "-g",
+      "-O0",
+      "-no-pie",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue.bc",
+      "-o",
+      "/workdir/rq3-cross-family-screen-o5n8qz/Chess.IWSQ/build/InterlockedWorkStealQueue",
+      "-lpthread",
+      "-ldl"
+    ],
+    "source_sha256": {
+      "InterlockedWorkStealQueue.cpp": "d06d886f4e37b6c098a04944e5f2dde64682ef6a7eca7c35e92eaed938dab97f",
+      "WorkStealQueue.h": "66d4789c3fe93c5452421f69781e72fd825532f59eab46065b48d5cdb9245891"
+    },
+    "worker_threads": 2
+  }
+}
