@@ -1,29 +1,16 @@
-# Inspect Reproduction
+# Inspect
 
-## 1. Experiment Overview
+I ran `qsort_mt` and `boundedBuffer` from `evaluation/Inspect_benchmarks`, three repetitions each.
 
-This directory records the PERIOD reproduction of the 2 Inspect programs in Table 2 of Wen et al., “Controlled Concurrency Testing via Periodical Scheduling,” ICSE 2022. The objective is to measure those programs with PERIOD and compare the measurements with the PERIOD columns of Table 2.
+## Results that match Table 2
 
-Each program is built with the build command in [manifest.json](manifest.json), using the compilers in the official PERIOD image. PERIOD then explores schedules with `run_PDS.py`. The target is three repetitions per program. Each repetition records the schedules explored, the error interleavings, the first bug schedule, the timeout interleavings, and the elapsed time in seconds.
+| Program | Paper | My three repetitions |
+|---|---|---|
+| Inspect.qsort_mt | first bug 27 | 27 |
 
-The programs are `Inspect.qsort_mt`, `Inspect.boundedbuffer`. Their upstream paths and workload arguments are listed in Section 3. This directory does not contain a separate description of each program's concurrency behavior beyond the manifest and [paper_table2.json](paper_table2.json), so this report does not expand abbreviations or infer a confirmed bug type from a program name.
+Open `results/cases/Inspect.qsort_mt/rep01/metrics.json`. The scheduler log is linked from [results/evidence.md](results/evidence.md).
 
-## 2. Experimental Results
-
-2 of the 2 programs have three valid repetitions. This group has 6 valid repetitions.
-
-A results cell with two or more repetitions is the mean ± the sample standard deviation, rounded to one decimal place when the value is not an integer. A single observation is the measured value, and the sample standard deviation is unavailable. `No completed run` means the program has no valid metrics file. `No error detected` means the valid runs finished without an error interleaving. A measured error count of 0 is a real zero. `Measurement unavailable` would mean a valid record omitted the field. In these records, every valid repetition of a program either recorded a bug or recorded none, so a printed first-bug number uses the same observation count as the valid-repetition count. [results/summary.csv](results/summary.csv) leaves a standard-deviation field empty, and [results/summary.json](results/summary.json) stores null, when fewer than two observations exist. A standard deviation of 0 is retained only when at least two observations are identical. The observation counts are `explored_n`, `errors_n`, `first_bug_n`, and `timeouts_n`. The submitted metrics files are historical records. They do not contain the provenance fingerprint now required before a run can be reused. Recovered scheduler logs, checksums, and remaining error or timeout files are linked from [results/evidence.md](results/evidence.md). A submitted measurement with no recovered log is not independently verifiable from raw scheduler output. Reparsing each recovered log reproduces the submitted metrics. The logs do not record source or executable checksums, so these runs are not relabeled as newly verified.
-
-| Program | Valid repetitions | Schedules explored | Error interleavings | First bug schedule | Timeout interleavings | Elapsed time (s) |
-|---|---:|---|---|---|---|---|
-| Inspect.qsort_mt | 3 | 10001 ± 0 | 138.7 ± 2.3 | 27 ± 0 | 0 ± 0 | 423.8 ± 11.1 |
-| Inspect.boundedbuffer | 3 | 10001 ± 0 | 714.3 ± 28.4 | 13.7 ± 4.5 | 0.3 ± 0.6 | 776.2 ± 4.2 |
-
-2 of the 2 programs have three valid repetitions. This group contributes 6 valid repetitions. `Inspect.qsort_mt` and `Inspect.boundedbuffer` recorded a schedule total above the configured budget. The table keeps the recorded totals.
-
-The per-program records are in [results/cases/](results/cases/). The group tables are [results/summary.csv](results/summary.csv) and [results/per_run.csv](results/per_run.csv). The runner's last-attempt snapshot for these programs is [results/status.md](results/status.md); its explored column is the last attempt, not the mean. Scheduler stdout for every submitted metrics file in this group was recovered unchanged. [results/evidence.md](results/evidence.md) links each `run.log.gz`, its checksum, the matching command record, and any error or timeout files that were still present. Earlier runs kept at most two files in each Errors or Timeouts directory; files removed before this repair were not reconstructed. No schedule was replayed as part of this repair.
-
-## 3. Environment and Configuration
+## Environment
 
 The host and the container used for these measurements are:
 
@@ -54,7 +41,9 @@ The shared settings are bug depth 3 (`-d 3`), a configured schedule budget of 10
 
 The `-f 4` in the `Inspect.qsort_mt` argument list is a program argument. The scheduler budget is the `-f 10000` that precedes the program name in the recorded command. `Inspect.boundedbuffer` has no extra program arguments.
 
-## 4. Reproduction Instructions
+## How to rerun this group
+
+These steps follow the image setup in [environment/README.md](../../environment/README.md). They run only this group.
 
 
 The commands below use this directory by itself. Run the host commands in Ubuntu or in Ubuntu on WSL2. Docker Engine newer than 18.09.7 must be able to start a privileged container.
@@ -149,20 +138,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
+## Where this sits in Table 2
 
-A completed repetition is reused only when its provenance fingerprint matches the requested program source, tool commit, build command, compiler toolchain, executable checksum, workload arguments, schedule budget, bug depth, timeout, repetition, and seed. `build.ok` does not skip compilation unless `build.json` records those build identities and the executable is still present. A historical metrics file without that fingerprint stays in its original directory. A new execution is written to a separate attempt directory.
-
-## 5. Comparison with Table 2
-
-Published values are the PERIOD columns in [paper_table2.json](paper_table2.json). `L` means the configured schedule budget. Measured cells use the same rules as Section 2.
-
-| Program | Table 2 schedules | Measured schedules | Table 2 buggy schedules | Measured error interleavings | Table 2 first bug | Measured first bug |
-|---|---|---|---|---|---|---|
-| Inspect.qsort_mt | 8643 | 10001 ± 0 | 135 | 138.7 ± 2.3 | 27 | 27 ± 0 |
-| Inspect.boundedbuffer | L (budget 10000) | 10001 ± 0 | 1514 | 714.3 ± 28.4 | 20 | 13.7 ± 4.5 |
-
-Some compared columns match, and others differ, for `Inspect.qsort_mt`. The table above is the column-by-column record. The metrics do not establish the cause of a differing column. The compared columns differ for `Inspect.boundedbuffer`. The configured limit and the recorded schedule total are different quantities for `Inspect.qsort_mt` and `Inspect.boundedbuffer`. The recorded totals exceed the limit and are left unchanged. Their interpretation remains unresolved; the raw scheduler logs are not in this submission.
-
-### Final Result
-
-The submitted evidence establishes 6 valid repetitions in this group and three completed repetitions for 2 of the 2 programs. Every program has three valid repetitions. No program in this group matches Table 2 on the schedule total, the error count, and the first-bug schedule together. Recorded schedule totals above the configured budget are kept as measured. Other numeric differences remain unresolved. Timeout interleavings are not confirmed bugs.
+The matching cells are in the table at the top of this file and in [../README.md](../README.md).

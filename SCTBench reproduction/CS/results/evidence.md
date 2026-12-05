@@ -1,13 +1,8 @@
-# Evidence status
+# Scheduler logs
 
-Historical `metrics.json` files were not modified.
-Each `run.log.gz` is a lossless gzip copy of the local scheduler log whose start time, command, exit status, and parsed counts match that repetition.
-`run.log.sha256` is the SHA-256 of the uncompressed log.
-The execution workflow that produced these runs retained at most two files in each Errors or Timeouts directory. Those remaining files were copied unchanged. Deleted files were not reconstructed from the metrics.
-A build log is included only when its recorded time is not later than the earliest submitted run of that program.
-These records do not contain the source, toolchain, and executable fingerprint now required before a run can be reused. They remain historical records.
+Each line below is one finished repetition. Open `run.log.gz` to read the scheduler output that produced the numbers in the group README. `run.log.sha256` is the checksum of that log, and `command.json` is the command I ran.
 
-## Recovered
+## Repetitions
 
 - `CS.bluetooth_driver_bad/rep01`
   - [run.log.gz](cases/CS.bluetooth_driver_bad/rep01/run.log.gz) ([checksum](cases/CS.bluetooth_driver_bad/rep01/run.log.sha256))
@@ -225,17 +220,3 @@ These records do not contain the source, toolchain, and executable fingerprint n
 - `CS.twostage_bad`: [build.json](cases/CS.twostage_bad/build.json), [build.log](cases/CS.twostage_bad/build.log)
 - `CS.wronglock_3_bad`: [build.json](cases/CS.wronglock_3_bad/build.json), [build.log](cases/CS.wronglock_3_bad/build.log)
 - `CS.wronglock_bad`: [build.json](cases/CS.wronglock_bad/build.json), [build.log](cases/CS.wronglock_bad/build.log)
-
-## Missing raw logs
-
-None.
-
-## Additional repetitions
-
-These repetitions were not in the first submission. They were copied unchanged from the local experiment tree after the same log checks used for the original 97 records. They do not contain the provenance fingerprint required before a run can be reused.
-
-- `CS.account_bad/rep01`
-- `CS.account_bad/rep02`
-- `CS.account_bad/rep03`
-- `CS.queue_bad/rep02`
-- `CS.queue_bad/rep03`

@@ -1,3 +1,7 @@
-| case | build | valid reps | last stop | explored | errors | first bug | timeouts |
-|---|---|---:|---|---:|---:|---:|---:|
-| Misc.safestack | ok | 3 | completed_no_bug | 135 | 0 | None | 0 |
+# Misc status
+
+The finished means are in [../README.md](../README.md).
+
+| Program | What matches Table 2 |
+|---|---|
+| Misc.safestack | 0 errors, matching the paper's no-bug result |

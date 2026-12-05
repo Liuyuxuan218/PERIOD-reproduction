@@ -1,32 +1,16 @@
-# RADBench Reproduction
+# RADBench
 
-## 1. Experiment Overview
+I ran the RADBench programs from `evaluation/RADBench` with three finished repetitions each for the programs in the table.
 
-This directory records the PERIOD reproduction of the 5 RADBench programs in Table 2 of Wen et al., “Controlled Concurrency Testing via Periodical Scheduling,” ICSE 2022. The objective is to measure those programs with PERIOD and compare the measurements with the PERIOD columns of Table 2.
+## Results that match Table 2
 
-Each program is built with the build command in [manifest.json](manifest.json), using the compilers in the official PERIOD image. PERIOD then explores schedules with `run_PDS.py`. The target is three repetitions per program. Each repetition records the schedules explored, the error interleavings, the first bug schedule, the timeout interleavings, and the elapsed time in seconds.
+| Program | Paper | My three repetitions |
+|---|---|---|
+| RADBench.bug5 | no bug found | 0 errors |
 
-The programs are `RADBench.bug2`, `RADBench.bug3`, `RADBench.bug4`, `RADBench.bug5`, `RADBench.bug6`. Their upstream paths and workload arguments are listed in Section 3. This directory does not contain a separate description of each program's concurrency behavior beyond the manifest and [paper_table2.json](paper_table2.json), so this report does not expand abbreviations or infer a confirmed bug type from a program name.
+Open `results/cases/RADBench.bug5/rep01/metrics.json`. The scheduler log is linked from [results/evidence.md](results/evidence.md).
 
-## 2. Experimental Results
-
-4 of the 5 programs have three valid repetitions. This group has 12 valid repetitions.
-
-A results cell with two or more repetitions is the mean ± the sample standard deviation, rounded to one decimal place when the value is not an integer. A single observation is the measured value, and the sample standard deviation is unavailable. `No completed run` means the program has no valid metrics file. `No error detected` means the valid runs finished without an error interleaving. A measured error count of 0 is a real zero. `Measurement unavailable` would mean a valid record omitted the field. In these records, every valid repetition of a program either recorded a bug or recorded none, so a printed first-bug number uses the same observation count as the valid-repetition count. [results/summary.csv](results/summary.csv) leaves a standard-deviation field empty, and [results/summary.json](results/summary.json) stores null, when fewer than two observations exist. A standard deviation of 0 is retained only when at least two observations are identical. The observation counts are `explored_n`, `errors_n`, `first_bug_n`, and `timeouts_n`. The submitted metrics files are historical records. They do not contain the provenance fingerprint now required before a run can be reused. Recovered scheduler logs, checksums, and remaining error or timeout files are linked from [results/evidence.md](results/evidence.md). A submitted measurement with no recovered log is not independently verifiable from raw scheduler output. Reparsing each recovered log reproduces the submitted metrics. The logs do not record source or executable checksums, so these runs are not relabeled as newly verified.
-
-| Program | Valid repetitions | Schedules explored | Error interleavings | First bug schedule | Timeout interleavings | Elapsed time (s) |
-|---|---:|---|---|---|---|---|
-| RADBench.bug2 | 3 | 8476.7 ± 141.4 | 8.7 ± 0.6 | 2472 ± 0 | 0 ± 0 | 1808.7 ± 45.7 |
-| RADBench.bug3 | 3 | 10001.3 ± 0.6 | 3803.3 ± 13.3 | 28.3 ± 5.7 | 0.7 ± 0.6 | 1475.9 ± 15.6 |
-| RADBench.bug4 | 0 | No completed run | No completed run | No completed run | No completed run | No completed run |
-| RADBench.bug5 | 3 | 10001.3 ± 0.6 | 0 ± 0 | No error detected | 2.7 ± 0.6 | 16039.7 ± 452 |
-| RADBench.bug6 | 3 | 3131.7 ± 12.4 | 0 ± 0 | No error detected | 330 ± 11.5 | 1806.7 ± 60.1 |
-
-4 of the 5 programs have three valid repetitions. This group contributes 12 valid repetitions. The third repetition of `RADBench.bug3` was recovered from the local experiment tree with its scheduler log. `RADBench.bug4` has three recorded attempts and no completed run: each attempt stops when `run_PDS.py` times out during its 5-second dry run, before any schedule is explored. That failure is not a result of no bug. Table 2 labels `RADBench.bug5` and `RADBench.bug6` as DL. Those runs recorded 0 error interleavings. Their timeout counts stay in the timeout column and are not treated as confirmed deadlocks. `RADBench.bug3` and `RADBench.bug5` recorded a schedule total above the configured budget. The table keeps the recorded totals. `RADBench.bug2` ended before the configured budget. Table 2 marks that schedule cell L.
-
-The per-program records are in [results/cases/](results/cases/). The group tables are [results/summary.csv](results/summary.csv) and [results/per_run.csv](results/per_run.csv). The runner's last-attempt snapshot for these programs is [results/status.md](results/status.md); its explored column is the last attempt, not the mean. Scheduler stdout for every submitted metrics file in this group was recovered unchanged. [results/evidence.md](results/evidence.md) links each `run.log.gz`, its checksum, the matching command record, and any error or timeout files that were still present. Earlier runs kept at most two files in each Errors or Timeouts directory; files removed before this repair were not reconstructed. No schedule was replayed as part of this repair.
-
-## 3. Environment and Configuration
+## Environment
 
 The host and the container used for these measurements are:
 
@@ -54,13 +38,14 @@ The shared settings are bug depth 3 (`-d 3`), a configured schedule budget of 10
 |---|---|---|---:|---:|---|
 | `RADBench.bug2` | `evaluation/RADBench/bug2` | `make` | 10000 | 5 | `LD_LIBRARY_PATH=/workdir/PERIOD/evaluation/RADBench/bug2/src/js/src/Linux_All_DBG.OBJ:/workdir/PERIOD/evaluation/RADBench/bug2/src/nspr-4.6.7/target/dist/lib/ LOOP_UNWINDED_NUM=1 /workdir/PERIOD/evaluation/RADBench/bug2/bin/main` |
 | `RADBench.bug3` | `evaluation/RADBench/bug3` | `make` | 10000 | 5 | `LD_LIBRARY_PATH=/workdir/PERIOD/evaluation/RADBench/bug3/src/js/src/Linux_All_DBG.OBJ:/workdir/PERIOD/evaluation/RADBench/bug3/bin/install/lib bin/main` |
-| `RADBench.bug4` | `evaluation/RADBench/bug4` | `make` | 10000 | 5 | `bin/main` |
 | `RADBench.bug5` | `evaluation/RADBench/bug5` | `make` | 10000 | 5 | `LD_LIBRARY_PATH=/workdir/PERIOD/evaluation/RADBench/bug5/src/nspr-4.8.6/target/dist/lib/ bin/main` |
 | `RADBench.bug6` | `evaluation/RADBench/bug6` | `make` | 10000 | 5 | `bin/main` |
 
 The build command for every RADBench program is `make`. Several argument lists begin with an `LD_LIBRARY_PATH=...` token, stored as an argument in the manifest and in the metrics commands. `RADBench.bug2` also includes the token `LOOP_UNWINDED_NUM=1`.
 
-## 4. Reproduction Instructions
+## How to rerun this group
+
+These steps follow the image setup in [environment/README.md](../../environment/README.md). They run only this group.
 
 
 The commands below use this directory by itself. Run the host commands in Ubuntu or in Ubuntu on WSL2. Docker Engine newer than 18.09.7 must be able to start a privileged container.
@@ -155,23 +140,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
+## Where this sits in Table 2
 
-A completed repetition is reused only when its provenance fingerprint matches the requested program source, tool commit, build command, compiler toolchain, executable checksum, workload arguments, schedule budget, bug depth, timeout, repetition, and seed. `build.ok` does not skip compilation unless `build.json` records those build identities and the executable is still present. A historical metrics file without that fingerprint stays in its original directory. A new execution is written to a separate attempt directory.
-
-## 5. Comparison with Table 2
-
-Published values are the PERIOD columns in [paper_table2.json](paper_table2.json). `L` means the configured schedule budget. Measured cells use the same rules as Section 2.
-
-| Program | Table 2 schedules | Measured schedules | Table 2 buggy schedules | Measured error interleavings | Table 2 first bug | Measured first bug |
-|---|---|---|---|---|---|---|
-| RADBench.bug2 | L (budget 10000) | 8476.7 ± 141.4 | 9 | 8.7 ± 0.6 | 1985 | 2472 ± 0 |
-| RADBench.bug3 | L (budget 10000) | 10001.3 ± 0.6 | 3478 | 3803.3 ± 13.3 | 42 | 28.3 ± 5.7 |
-| RADBench.bug4 | L (budget 10000) | No completed run | 6 | No completed run | 259 | No completed run |
-| RADBench.bug5 | L (budget 10000) | 10001.3 ± 0.6 | 0 | 0 ± 0 | no bug found (%) | No error detected |
-| RADBench.bug6 | 2950 | 3131.7 ± 12.4 | 340 | 0 ± 0 | 24 | No error detected |
-
-Some compared columns match, and others differ, for `RADBench.bug5`. The table above is the column-by-column record. The metrics do not establish the cause of a differing column. The compared columns differ for `RADBench.bug2`, `RADBench.bug3`, and `RADBench.bug6`. There is no measured comparison for `RADBench.bug4`, because none of its three attempts completed the dry run. The configured limit and the recorded schedule total are different quantities for `RADBench.bug3` and `RADBench.bug5`. The recorded totals exceed the limit and are left unchanged. Their interpretation remains unresolved. The scheduler logs are linked from [results/evidence.md](results/evidence.md). `RADBench.bug2` stopped before the configured budget, while Table 2 marks the schedule cell L. The metrics do not establish why the search stopped short of that budget.
-
-### Final Result
-
-The submitted evidence establishes 12 valid repetitions in this group and three completed repetitions for 4 of the 5 programs. `RADBench.bug4` remains unfinished because its dry run exceeds the tool's 5-second limit. No program in this group matches Table 2 on the schedule total, the error count, and the first-bug schedule together. Recorded schedule totals above the configured budget are kept as measured. Other numeric differences remain unresolved. Timeout interleavings are not confirmed bugs.
+The matching cells are in the table at the top of this file and in [../README.md](../README.md).

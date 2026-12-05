@@ -1,4 +1,6 @@
-# `run_PDS.py` flags at `b6f72a7`
+# What the PERIOD flags mean
+
+I ran every repetition with `run_PDS.py -y -d 3 -f <budget>`. This page says what those flags do in the image I used.
 
 Source: `/workdir/PERIOD/tool/DBDS/run_PDS.py` in image `sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc`. These are the flags used for the CS runs.
 

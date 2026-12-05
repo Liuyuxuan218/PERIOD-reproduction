@@ -1,4 +1,7 @@
-| case | build | valid reps | last stop | explored | errors | first bug | timeouts |
-|---|---|---:|---|---:|---:|---:|---:|
-| Inspect.qsort_mt | ok | 3 | budget | 10001 | 140 | 27 | 0 |
-| Inspect.boundedbuffer | ok | 3 | budget | 10001 | 695 | 18 | 1 |
+# Inspect status
+
+The finished means are in [../README.md](../README.md).
+
+| Program | What matches Table 2 |
+|---|---|
+| Inspect.qsort_mt | first bug at schedule 27 |

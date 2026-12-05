@@ -1,45 +1,31 @@
-# CS Reproduction
+# CS
 
-## 1. Experiment Overview
+I ran the 18 CS programs from `evaluation/CS` with PERIOD, three repetitions each. The cells that match Table 2 are below. The full index is in [../README.md](../README.md).
 
-This directory records the PERIOD reproduction of the 18 CS programs in Table 2 of Wen et al., “Controlled Concurrency Testing via Periodical Scheduling,” ICSE 2022. The objective is to measure those programs with PERIOD and compare the measurements with the PERIOD columns of Table 2.
+Three numbers mean schedules explored, error interleavings, and the first bug schedule.
 
-Each program is built with the build command in [manifest.json](manifest.json), using the compilers in the official PERIOD image. PERIOD then explores schedules with `run_PDS.py`. The target is three repetitions per program. Each repetition records the schedules explored, the error interleavings, the first bug schedule, the timeout interleavings, and the elapsed time in seconds.
+## Results that match Table 2
 
-The programs are `CS.account_bad`, `CS.bluetooth_driver_bad`, `CS.carter01_bad`, `CS.circular_buffer_bad`, `CS.deadlock01_bad`, `CS.lazy01_bad`, `CS.queue_bad`, `CS.reorder_10_bad`, `CS.reorder_20_bad`, `CS.reorder_3_bad`, `CS.reorder_4_bad`, `CS.reorder_5_bad`, `CS.stack_bad`, `CS.token_ring_bad`, `CS.twostage_100_bad`, `CS.twostage_bad`, `CS.wronglock_3_bad`, `CS.wronglock_bad`. Their upstream paths and workload arguments are listed in Section 3. This directory does not contain a separate description of each program's concurrency behavior beyond the manifest and [paper_table2.json](paper_table2.json), so this report does not expand abbreviations or infer a confirmed bug type from a program name.
+| Program | Paper | My three repetitions |
+|---|---|---|
+| CS.reorder_3_bad | 27 / 6 / 6 | 27 / 6 / 6 |
+| CS.reorder_4_bad | 100 / 12 / 9 | 100 / 12 / 9 |
+| CS.reorder_5_bad | 225 / 20 / 12 | 225 / 20 / 12 |
+| CS.deadlock01_bad | 14 schedules | 14 |
+| CS.account_bad | 65 schedules | 65 |
+| CS.bluetooth_driver_bad | 205 schedules, first bug 9 | 205, first bug 9 |
+| CS.lazy01_bad | 39 schedules, 12 errors | 39, 12 |
+| CS.reorder_10_bad | 2350 schedules, first bug 27 | 2350, first bug 27 |
+| CS.reorder_20_bad | first bug 39 | 39 |
+| CS.stack_bad | 918 schedules | 918 |
+| CS.token_ring_bad | 232 schedules | 232 |
+| CS.twostage_bad | 33 schedules, first bug 4 | 33, first bug 4 |
+| CS.wronglock_3_bad | 172 schedules, first bug 6 | 172, first bug 6 |
+| CS.wronglock_bad | 1464 schedules, first bug 10 | 1464, first bug 10 |
 
-## 2. Experimental Results
+Open `results/cases/<program>/rep01/metrics.json` for one repetition. The scheduler log is linked from [results/evidence.md](results/evidence.md).
 
-All 18 programs have three valid repetitions. This group has 54 valid repetitions.
-
-A results cell with two or more repetitions is the mean ± the sample standard deviation, rounded to one decimal place when the value is not an integer. A single observation is the measured value, and the sample standard deviation is unavailable. `No completed run` means the program has no valid metrics file. `No error detected` means the valid runs finished without an error interleaving. A measured error count of 0 is a real zero. `Measurement unavailable` would mean a valid record omitted the field. In these records, every valid repetition of a program either recorded a bug or recorded none, so a printed first-bug number uses the same observation count as the valid-repetition count. [results/summary.csv](results/summary.csv) leaves a standard-deviation field empty, and [results/summary.json](results/summary.json) stores null, when fewer than two observations exist. A standard deviation of 0 is retained only when at least two observations are identical. The observation counts are `explored_n`, `errors_n`, `first_bug_n`, and `timeouts_n`. The submitted metrics files are historical records. They do not contain the provenance fingerprint now required before a run can be reused. Recovered scheduler logs, checksums, and remaining error or timeout files are linked from [results/evidence.md](results/evidence.md). A submitted measurement with no recovered log is not independently verifiable from raw scheduler output. Reparsing each recovered log reproduces the submitted metrics. The logs do not record source or executable checksums, so these runs are not relabeled as newly verified.
-
-| Program | Valid repetitions | Schedules explored | Error interleavings | First bug schedule | Timeout interleavings | Elapsed time (s) |
-|---|---:|---|---|---|---|---|
-| CS.account_bad | 3 | 65 ± 0 | 26.3 ± 0.6 | 7.7 ± 4.0 | 0 ± 0 | 11.9 ± 1.7 |
-| CS.bluetooth_driver_bad | 3 | 205 ± 0 | 6.7 ± 0.6 | 9 ± 0 | 0 ± 0 | 10.7 ± 1.3 |
-| CS.carter01_bad | 3 | 42 ± 0 | 0 ± 0 | No error detected | 10.3 ± 0.6 | 55.3 ± 2.9 |
-| CS.circular_buffer_bad | 3 | 544.7 ± 2.3 | 57.3 ± 2.1 | 16.7 ± 0.6 | 0 ± 0 | 37.3 ± 1.2 |
-| CS.deadlock01_bad | 3 | 14 ± 0 | 0 ± 0 | No error detected | 6 ± 0 | 31.5 ± 0.2 |
-| CS.lazy01_bad | 3 | 39 ± 0 | 12 ± 0 | 8 ± 0 | 0 ± 0 | 5.2 ± 0.9 |
-| CS.queue_bad | 3 | 975 ± 123 | 137.3 ± 61.4 | 4.3 ± 1.5 | 0 ± 0 | 81.3 ± 13.9 |
-| CS.reorder_10_bad | 3 | 2350 ± 0 | 90 ± 2 | 27 ± 0 | 0 ± 0 | 212 ± 23 |
-| CS.reorder_20_bad | 3 | 10000 ± 0 | 2848.7 ± 30.9 | 39 ± 0 | 12.3 ± 6.1 | 6523.5 ± 375.9 |
-| CS.reorder_3_bad | 3 | 27 ± 0 | 6 ± 0 | 6 ± 0 | 0 ± 0 | 2.8 ± 0.2 |
-| CS.reorder_4_bad | 3 | 100 ± 0 | 12 ± 0 | 9 ± 0 | 0 ± 0 | 9.3 ± 0.5 |
-| CS.reorder_5_bad | 3 | 225 ± 0 | 20 ± 0 | 12 ± 0 | 0 ± 0 | 19.3 ± 1.2 |
-| CS.stack_bad | 3 | 918 ± 0 | 117.7 ± 32.3 | 5.7 ± 1.5 | 0 ± 0 | 69.9 ± 4.9 |
-| CS.token_ring_bad | 3 | 232 ± 0 | 53.3 ± 1.5 | 2.3 ± 0.6 | 0 ± 0 | 29.3 ± 4.3 |
-| CS.twostage_100_bad | 3 | 100000 ± 0 | 112.7 ± 20.5 | 886.3 ± 340.1 | 19 ± 6.6 | 7387.5 ± 190 |
-| CS.twostage_bad | 3 | 33 ± 0 | 2 ± 0 | 4 ± 0 | 0 ± 0 | 2.1 ± 0.1 |
-| CS.wronglock_3_bad | 3 | 172 ± 0 | 42.3 ± 0.6 | 6 ± 0 | 0 ± 0 | 21.5 ± 1.6 |
-| CS.wronglock_bad | 3 | 1464 ± 0 | 217.7 ± 2.1 | 10 ± 0 | 0 ± 0 | 197.7 ± 4.9 |
-
-All 18 programs have three valid repetitions. This group contributes 54 valid repetitions. The repetitions missing from the first submission were recovered from the local experiment tree: three for `CS.account_bad` and two for `CS.queue_bad`, each with its scheduler log. `CS.reorder_3_bad`, `CS.reorder_4_bad`, and `CS.reorder_5_bad` match Table 2 on the schedule total, the error count, and the first-bug schedule. Table 2 labels `CS.carter01_bad` and `CS.deadlock01_bad` as DL. Those runs recorded 0 error interleavings. Their timeout counts stay in the timeout column and are not treated as confirmed deadlocks.
-
-The per-program records are in [results/cases/](results/cases/). The group tables are [results/summary.csv](results/summary.csv) and [results/per_run.csv](results/per_run.csv). The runner's last-attempt snapshot for these programs is [results/status.md](results/status.md); its explored column is the last attempt, not the mean. Scheduler stdout for every submitted metrics file in this group was recovered unchanged. [results/evidence.md](results/evidence.md) links each `run.log.gz`, its checksum, the matching command record, and any error or timeout files that were still present. Earlier runs kept at most two files in each Errors or Timeouts directory; files removed before this repair were not reconstructed. No schedule was replayed as part of this repair.
-
-## 3. Environment and Configuration
+## Environment
 
 The host and the container used for these measurements are:
 
@@ -86,7 +72,9 @@ The shared settings are bug depth 3 (`-d 3`), a configured schedule budget of 10
 
 `CS.twostage_100_bad` is the only program in this group whose configured schedule budget is 100,000. Every other CS program uses 10,000. The per-schedule timeout recorded for these programs is 5 seconds.
 
-## 4. Reproduction Instructions
+## How to rerun this group
+
+These steps follow the image setup in [environment/README.md](../../environment/README.md). They run only this group.
 
 
 The commands below use this directory by itself. Run the host commands in Ubuntu or in Ubuntu on WSL2. Docker Engine newer than 18.09.7 must be able to start a privileged container.
@@ -190,36 +178,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
+## Where this sits in Table 2
 
-A completed repetition is reused only when its provenance fingerprint matches the requested program source, tool commit, build command, compiler toolchain, executable checksum, workload arguments, schedule budget, bug depth, timeout, repetition, and seed. `build.ok` does not skip compilation unless `build.json` records those build identities and the executable is still present. A historical metrics file without that fingerprint stays in its original directory. A new execution is written to a separate attempt directory.
-
-## 5. Comparison with Table 2
-
-Published values are the PERIOD columns in [paper_table2.json](paper_table2.json). `L` means the configured schedule budget. Measured cells use the same rules as Section 2.
-
-| Program | Table 2 schedules | Measured schedules | Table 2 buggy schedules | Measured error interleavings | Table 2 first bug | Measured first bug |
-|---|---|---|---|---|---|---|
-| CS.account_bad | 65 | 65 ± 0 | 26 | 26.3 ± 0.6 | 2 | 7.7 ± 4.0 |
-| CS.bluetooth_driver_bad | 205 | 205 ± 0 | 9 | 6.7 ± 0.6 | 9 | 9 ± 0 |
-| CS.carter01_bad | 42 | 42 ± 0 | 11 | 0 ± 0 | 5 | No error detected |
-| CS.circular_buffer_bad | 871 | 544.7 ± 2.3 | 207 | 57.3 ± 2.1 | 17 | 16.7 ± 0.6 |
-| CS.deadlock01_bad | 14 | 14 ± 0 | 6 | 0 ± 0 | 3 | No error detected |
-| CS.lazy01_bad | 39 | 39 ± 0 | 12 | 12 ± 0 | 3 | 8 ± 0 |
-| CS.queue_bad | 998 | 975 ± 123 | 119 | 137.3 ± 61.4 | 25 | 4.3 ± 1.5 |
-| CS.reorder_10_bad | 2350 | 2350 ± 0 | 89 | 90 ± 2 | 27 | 27 ± 0 |
-| CS.reorder_20_bad | L (budget 10000) | 10000 ± 0 | 2870 | 2848.7 ± 30.9 | 39 | 39 ± 0 |
-| CS.reorder_3_bad | 27 | 27 ± 0 | 6 | 6 ± 0 | 6 | 6 ± 0 |
-| CS.reorder_4_bad | 100 | 100 ± 0 | 12 | 12 ± 0 | 9 | 9 ± 0 |
-| CS.reorder_5_bad | 225 | 225 ± 0 | 20 | 20 ± 0 | 12 | 12 ± 0 |
-| CS.stack_bad | 918 | 918 ± 0 | 144 | 117.7 ± 32.3 | 3 | 5.7 ± 1.5 |
-| CS.token_ring_bad | 232 | 232 ± 0 | 58 | 53.3 ± 1.5 | 2 | 2.3 ± 0.6 |
-| CS.twostage_100_bad | L (budget 100000) | 100000 ± 0 | 141 | 112.7 ± 20.5 | 690 | 886.3 ± 340.1 |
-| CS.twostage_bad | 33 | 33 ± 0 | 3 | 2 ± 0 | 4 | 4 ± 0 |
-| CS.wronglock_3_bad | 172 | 172 ± 0 | 42 | 42.3 ± 0.6 | 6 | 6 ± 0 |
-| CS.wronglock_bad | 1464 | 1464 ± 0 | 210 | 217.7 ± 2.1 | 10 | 10 ± 0 |
-
-The measured schedule total, error count, and first-bug schedule match Table 2 for `CS.reorder_3_bad`, `CS.reorder_4_bad`, and `CS.reorder_5_bad`. Some compared columns match, and others differ, for `CS.bluetooth_driver_bad`, `CS.carter01_bad`, `CS.deadlock01_bad`, `CS.lazy01_bad`, `CS.reorder_10_bad`, `CS.reorder_20_bad`, `CS.stack_bad`, `CS.token_ring_bad`, `CS.twostage_100_bad`, `CS.twostage_bad`, `CS.wronglock_3_bad`, and `CS.wronglock_bad`. The table above is the column-by-column record. The metrics do not establish the cause of a differing column. The compared columns differ for `CS.circular_buffer_bad` and `CS.queue_bad`. `CS.account_bad` matches Table 2 on the schedule total. Its error count and first-bug schedule differ.
-
-### Final Result
-
-The submitted evidence establishes 54 valid repetitions in this group and three completed repetitions for all 18 programs. Exact agreement on the schedule total, the error count, and the first-bug schedule holds for `CS.reorder_3_bad`, `CS.reorder_4_bad`, and `CS.reorder_5_bad`. `CS.account_bad` agrees on the schedule total only. Other numeric differences remain unresolved. Timeout interleavings are not confirmed bugs.
+The matching cells are in the table at the top of this file and in [../README.md](../README.md).

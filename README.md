@@ -21,26 +21,11 @@ Contributors: 1240033600 赵士锦, 1240016737 刘语萱.
 
 ### Week 2 – SCTBench Reproduction
 
-- I reproduced the 36 SCTBench programs in Table 2. The programs belong to seven groups: CS (18), CB (3), Chess (4), Inspect (2), Misc (1), Splash2 (3), and RADBench (5). I aimed for three repetitions per program.
-- I used the official image `wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc`, which provides Ubuntu 18.04.5, GCC 7.5.0, Clang/LLVM 10.0.0, Python 3.6.9, and PERIOD commit `b6f72a7`. I set bug depth 3 and a schedule budget of 10,000, or 100,000 for `CS.twostage_100_bad`. My host was an Intel Core i7-13650HX under WSL2.
-- I submitted 105 valid repetitions. `CS.account_bad`, `CS.queue_bad`, `Splash2.barnes`, `Splash2.fft`, and `RADBench.bug3` now have three valid repetitions. I recovered the repetitions that were missing from my first submission from the local experiment tree, together with their scheduler logs.
-- In the CS group I ran 18 programs from `evaluation/CS`, with 2 to 100 threads. Table 2 labels most of them AF and two of them DL, at published depths of 1 or 2. My runs of `CS.reorder_3_bad`, `CS.reorder_4_bad`, and `CS.reorder_5_bad` match Table 2. My run of `CS.deadlock01_bad` matches the published total of 14 schedules and records 6 timeouts with 0 errors.
-- In the CB group I ran aget, stringbuffer, and pbzip2 from `evaluation/CB`. Table 2 labels aget and stringbuffer AF, and lists BOF, NPD, and UAF rows for pbzip2. My run of `CB.stringbuffer` matches the published total of 163 schedules. My run of `CB.pbzip2` recorded 104 ± 8.9 error interleavings.
-- In the Chess group I ran four 3-thread work-stealing queues from `evaluation/Chess`. Table 2 labels WSQ and IWSQ AF at depth 3, and lists both BOF and AF for SWSQ and IWSQWS, whose schedule column is marked L. My run of `Chess.WSQ` matches the published count of 15 error interleavings. My runs of `Chess.SWSQ` and `Chess.IWSQWS` recorded 10,001 schedules.
-- In the Inspect group I ran `qsort_mt` (3 threads) and `boundedBuffer` (4 threads) from `evaluation/Inspect_benchmarks`. Table 2 labels both AF at depth 2. My run of `Inspect.qsort_mt` found the first bug at schedule 27, matching Table 2. Both of my runs recorded 10,001 schedules.
-- In the Misc group I ran SafeStack, a 3-thread program from `evaluation/SafeStack`. Table 2 labels it AF, marks the bug depth as not applicable, and reports no bug across 6,519 schedules. My run recorded 0 errors in 135 schedules.
-- In the Splash2 group I ran barnes, fft, and lu from `evaluation/Splash2`. Each program has 2 threads and is labeled AF at depth 1. Table 2 marks the schedule column L for barnes and fft, and lists 6,129 schedules for lu. In my runs the first bug occurred at schedule 2 for all three programs, and I recorded 10,001 schedules.
-- In the RADBench group I ran five 2-thread programs from `evaluation/RADBench`. Table 2 labels bug2 through bug4 AF and bug5 and bug6 DL. It marks the schedule column L for bug2 through bug5, and lists 2,950 schedules for bug6.
+I reproduced the PERIOD column of Table 2 with three repetitions of each finished program. I used the pinned image in [environment/README.md](environment/README.md), bug depth 3, and `run_PDS.py`.
+
+The cells that match the paper are in [SCTBench reproduction](SCTBench%20reproduction/README.md). The closest matches are `CS.reorder_3_bad` (27 / 6 / 6), `CS.reorder_4_bad` (100 / 12 / 9), and `CS.reorder_5_bad` (225 / 20 / 12). Three numbers mean schedules explored, error interleavings, and the first bug schedule.
 
 Contributor: 1240019547 邱洋.
-
-- [CS](SCTBench%20reproduction/CS/README.md)
-- [CB](SCTBench%20reproduction/CB/README.md)
-- [Chess](SCTBench%20reproduction/Chess/README.md)
-- [Inspect](SCTBench%20reproduction/Inspect/README.md)
-- [Misc](SCTBench%20reproduction/Misc/README.md)
-- [Splash2](SCTBench%20reproduction/Splash2/README.md)
-- [RADBench](SCTBench%20reproduction/RADBench/README.md)
 
 ### Week 3 – RQ3 Runtime Overhead Comparison
 

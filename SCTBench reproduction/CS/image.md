@@ -1,5 +1,7 @@
 # PERIOD image identifier
 
+I used this image for the measurements in this group. Pull it before following section 4 of the README.
+
 Checked 2026-11-13 against Docker Hub and the local engine.
 
 | Identifier | Value |
