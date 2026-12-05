@@ -1,6 +1,6 @@
 # Environment
 
-I ran the campaigns in a guest I created for this task. I cannot run Pin 2.12 on the host.
+I ran the campaigns in a guest I created for this task. The commands that build that guest and run one campaign are in [REPRODUCE.md](../REPRODUCE.md). Pin 2.12 runs in that guest. The Docker image in [environment/README.md](../../environment/README.md) is the PERIOD image, and I did not use it for these campaigns.
 
 ## Guest
 
