@@ -44,10 +44,32 @@ Contributor: 1240019547 邱洋.
 
 ### Week 3 – RQ3 Runtime Overhead Comparison
 
-- Prepared the isolated comparison environment: a VirtualBox VM with 2 vCPUs and 2 GB RAM, Linux 3.16.0-77-generic, Ubuntu 18.04.5 chroot userland, Clang 10 and Maple/PIN 2.12. Windows/WSL and Vagrant controlled the runs; the image supplied userland materials rather than serving as the formal runtime container.
-- Collected adopted timing data for ten programs in four of seven SCTBench families: CS (4/18), Inspect (1/2), Chess (4/4), and Misc (1/1). Each program has Native, PERIOD, IPB, IDB and PCT measurements across three sessions and ten adopted launches per configuration per session: 150 groups and 1,500 adopted timed launches. Native is the reference configuration; race is auxiliary preparation.
-- Organized each family's program records, source copies where available, environment parameters, five-configuration tables and adopted raw logs in [SCTBench RQ3Comparison](SCTBench%20RQ3Comparison/README.md). Original batch archives and the nine-program workbook, figures and English report draft remain available. SWSQ is the Chess StateWorkStealQueue benchmark and adds 150 supplementary launches; the preserved nine-program figures exclude it.
-- The table below is recomputed from the adopted records. Native is mean child lifetime in seconds; other columns are slowdown relative to Native in the same session. Values are mean ± sample standard deviation across three session-level values. Timing includes process startup; the ten launches within a session are not independent experimental repetitions.
+Compared Native, PERIOD, IPB, IDB and PCT on ten SCTBench programs, using three sessions and ten adopted launches per configuration per session (**1,500 adopted timed launches**).
+
+#### 1. Environment
+
+VirtualBox VM with 2 vCPUs and 2 GB RAM; Linux 3.16.0-77-generic; Ubuntu 18.04.5 chroot userland; Clang 10; Maple/PIN 2.12; PERIOD commit `b6f72a7b06d01ffa7114b640312873ec2578a5ea`. Prepared the environment and checked dependencies, tool startup and preliminary execution before formal measurements.
+
+#### 2. Method
+
+Native is the reference; PERIOD uses periodical scheduling, while IPB, IDB and PCT use Maple. Measured child-process lifetime, including startup, with compilation and profiling/discovery excluded. Calculated slowdown against Native in the same session and reported mean ± sample standard deviation across three sessions. Audited actual launches and logs, including retests and the replacement of the interrupted IWSQWS third-session block. Launches within a session are not independent repetitions.
+
+#### 3. Workload Coverage and Data Collection
+
+| SCTBench family | Adopted programs | Coverage of the family |
+|---|---|---:|
+| CS | reorder_3_bad, reorder_4_bad, reorder_5_bad, reorder_10_bad | 4/18 |
+| Inspect | qsort_mt | 1/2 |
+| Chess | WSQ, IWSQ, IWSQWS, SWSQ | 4/4 |
+| Misc | safestack | 1/1 |
+| Splash2, CB, RADBench | Diagnostic checks only; no adopted formal timing data | 0/11 |
+| **Total** | **Ten programs across four of seven families** | **10/36** |
+
+The main dataset contains nine programs and 1,350 adopted launches. I subsequently measured SWSQ (`StateWorkStealQueue`, a Chess benchmark) as a separate 150-launch supplement. SWSQ is included in the ten-program table below; the preserved nine-program figures, workbook and report draft exclude it.
+
+#### 4. Measured Runtime Comparison
+
+Native is mean observed child-process lifetime in **seconds**; the other columns are slowdown factors (**x**) relative to Native within the same session. Values are **mean ± sample standard deviation across three sessions**.
 
 | Program | Native (s) | PERIOD (x) | IPB (x) | IDB (x) | PCT (x) |
 |---|---:|---:|---:|---:|---:|
@@ -62,14 +84,50 @@ Contributor: 1240019547 邱洋.
 | Inspect.qsort_mt | 0.017981 ± 0.002120 | 6.27 ± 0.86 | 394.17 ± 53.02 | 370.10 ± 44.00 | 377.59 ± 27.58 |
 | Misc.safestack | 0.019747 ± 0.004307 | 2.42 ± 1.34 | 307.21 ± 56.17 | 314.62 ± 46.32 | 297.66 ± 61.28 |
 
-- Recorded diagnostic outcomes separately: LU Native triggered its completion-count assertion, LU PCT reported `std::out_of_range`, stringbuffer Native reported LeakSanitizer allocations and Maple checks included failures/timeouts, boundedBuffer showed intermittent PERIOD preanalysis timeouts, and RADBench.bug2 lacked the required source archives at the checked paths. These are not additional adopted performance data; target defects, detector reports and tool failures require distinct interpretations.
-- This is a reduced-scale RQ3 comparison. Exact agreement with Figure 7 and clean-machine portability of the historical scripts have not been established. The separate workload-extension experiments are documented in Week 4 by their contributors and are not attributed to this work.
+- Across the selected programs, PERIOD's mean paired slowdown ranges from **2.03–8.35x**, compared with **278.77–629.91x** for the measured IPB/IDB/PCT configurations. PERIOD has lower measured slowdown than each of the three Maple baselines for every selected program in this dataset.
+- This supports a limited qualitative conclusion about relative runtime cost in the measured environment. It does not establish exact numerical reproduction of Figure 7, statistical significance, equal schedule coverage, or superior bug-finding effectiveness.
+- The metric includes process and tool startup, so these numbers are not steady-state application overhead. Differences from the paper require matched settings and evidence before assigning a specific cause.
 
-**Results and evidence:** [Program results and five-configuration comparison](SCTBench%20RQ3Comparison/README.md).
+#### 5. Additional Compatibility Checks and Failure Analysis
 
-**AI assistance:** AI assisted scripting, troubleshooting, data organization and documentation. Claims are limited to the archived records and documented audit scope.
+| Program / configuration | Recorded evidence | Interpretation and status |
+|---|---|---|
+| Splash2.LU / Native | `numFinished == P` assertion; exit `-6`, no timeout | Target assertion triggered after startup. Source inspection found an unprotected completion increment and a check after the worker returns; the observed trace does not establish early checking versus a lost update. |
+| Splash2.LU / PCT | `std::out_of_range`, abnormal termination | A PCT/tool-path failure was observed. Its exact cause remains unresolved. Other LU configurations are assessed separately. |
+| CB.stringbuffer / Native | LeakSanitizer: 72 bytes in two allocations | Detector-reported leakage, not evidence that Native cannot execute the benchmark. |
+| CB.stringbuffer / Maple and PERIOD | Maple checks included timeouts and an abnormal race-analysis exit; PERIOD passed its preliminary check | Compatibility remains incomplete. A preliminary PERIOD pass is not a formal timing result or proof of all-method compatibility. |
+| Inspect.boundedBuffer / PERIOD | One retest completed; two timed out during default-scheduling preanalysis | Intermittent stalls. Kernel observations included futex waits and `sched_yield`; a specific user-space deadlock cause was not established. |
+| RADBench.bug2 / build preparation | Required JS 1.7.0 and NSPR 4.6.7 archives absent at the checked locations | Dependency preparation blocked; five-configuration execution was not validated. |
 
-Contributor: 1240024116 梁羽帆.
+These diagnostic outcomes are preserved separately from the 1,500 adopted launches. An untested program is not classified as incompatible, and a target assertion is not automatically classified as a tool failure.
+
+#### 6. Output Files
+
+The experiment produced the following files. The ten-program table includes SWSQ; the existing figure, Excel workbook and report draft cover the original nine programs.
+
+| Output | What it shows | File |
+|---|---|---|
+| Comparison table | All ten programs and five configurations, with mean and standard deviation | [summary.md](SCTBench%20RQ3Comparison/results/summary.md) / [summary.csv](SCTBench%20RQ3Comparison/results/summary.csv) |
+| Runtime figure | Visual comparison of the original nine programs | [nine.png](SCTBench%20RQ3Comparison/results/figures/nine.png) |
+| Excel workbook | Nine-program measurements and statistical summaries | [Excel file](SCTBench%20RQ3Comparison/results/nine-programs/rq3-results-9-programs.xlsx) |
+| Report draft | Nine-program experiment setup, results and analysis | [PDF](SCTBench%20RQ3Comparison/results/nine-programs/RQ3-report-draft.pdf) |
+| Program records and code | Data and logs grouped by family and program; available source copies and common experiment scripts | [Program folders](SCTBench%20RQ3Comparison/README.md) / [Scripts](SCTBench%20RQ3Comparison/scripts/README.md) |
+
+#### 7. Interpretation, Discrepancies and Limitations
+
+PERIOD has lower measured slowdown than IPB, IDB and PCT for every selected program. This supports the qualitative direction of the paper's runtime-cost comparison on this subset; exact per-program numerical agreement with Figure 7 has not been established.
+
+| Factor | Evidence in our experiment | Implication for comparison with the paper |
+|---|---|---|
+| Benchmark coverage | Ten of 36 programs, covering four of seven families; all Chess and Misc programs are included | Results describe the selected subset, not the complete collection. |
+| Timing boundary | Child lifetime includes process/tool startup; Native means are approximately 0.015–0.022 seconds | Startup contributes to the reported ratio and may be substantial for short programs. Its individual contribution has not been isolated by a controlled test. |
+| Environment and configuration | Recorded VM/chroot environment, legacy tools and reduced launch budget | These settings must be matched against the paper before attributing numerical differences to a specific cause. No controlled comparison isolates the effect of the VM or kernel. |
+| Search budget | Ten adopted launches per session; profiling excluded; actual retests counted | Equal launch counts do not guarantee equal schedule coverage, exhaustive search or equal bug-finding probability. |
+| Target outcomes | Documented target assertions are retained under the adoption rules; tool failures and timeouts are treated separately | Runtime results should be interpreted together with exit classifications rather than assuming every adopted launch completes normally. |
+
+These are documented limits on comparability, not proven causes for every discrepancy. A unified ten-program figure and report, exact paper-value comparison and clean-machine validation of the historical scripts remain incomplete. Workload-extension studies belong to the separate Week 4 contributions.
+
+**Contributor: 1240024116 梁羽帆.**
 
 ### Week 4 – PERIOD Workload Extension and Robustness Evaluation
 
