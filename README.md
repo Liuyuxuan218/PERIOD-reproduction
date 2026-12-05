@@ -21,16 +21,16 @@ Contributors: 1240033600 赵士锦, 1240016737 刘语萱.
 
 ### Week 2 – SCTBench Reproduction
 
-- This experiment reproduces the 36 SCTBench programs in Table 2. The programs belong to seven groups: CS (18), CB (3), Chess (4), Inspect (2), Misc (1), Splash2 (3), and RADBench (5). The target was three repetitions per program.
-- The runs used the official image `wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc`, which provides Ubuntu 18.04.5, GCC 7.5.0, Clang/LLVM 10.0.0, Python 3.6.9, and PERIOD commit `b6f72a7`. The search used bug depth 3 and a schedule budget of 10,000, or 100,000 for `CS.twostage_100_bad`. The host was an Intel Core i7-13650HX under WSL2.
-- The submitted measurements contain 105 valid repetitions. `CS.account_bad`, `CS.queue_bad`, `Splash2.barnes`, `Splash2.fft`, and `RADBench.bug3` now have three valid repetitions; the repetitions that were missing from the first submission were recovered from the local experiment tree with their scheduler logs. `RADBench.bug4` still has no valid run. Its three attempts stop during PERIOD's 5-second dry run, before any schedule is explored, so they are not recorded as a failure to find a bug.
-- The CS group contains 18 programs from `evaluation/CS`, with 2 to 100 threads. Table 2 labels most of them AF and two of them DL, at published depths of 1 or 2. `CS.reorder_3_bad`, `CS.reorder_4_bad`, and `CS.reorder_5_bad` match Table 2. `CS.deadlock01_bad` matches the published total of 14 schedules and records 6 timeouts with 0 errors.
-- The CB group contains aget, stringbuffer, and pbzip2 from `evaluation/CB`. Table 2 labels aget and stringbuffer AF, and lists BOF, NPD, and UAF rows for pbzip2. `CB.stringbuffer` matches the published total of 163 schedules. `CB.pbzip2` recorded 104 ± 8.9 error interleavings.
-- The Chess group contains four 3-thread work-stealing queues from `evaluation/Chess`. Table 2 labels WSQ and IWSQ AF at depth 3, and lists both BOF and AF for SWSQ and IWSQWS, whose schedule column is marked L. `Chess.WSQ` matches the published count of 15 error interleavings. `Chess.SWSQ` and `Chess.IWSQWS` recorded 10,001 schedules.
-- The Inspect group contains `qsort_mt` (3 threads) and `boundedBuffer` (4 threads) from `evaluation/Inspect_benchmarks`. Table 2 labels both AF at depth 2. `Inspect.qsort_mt` found the first bug at schedule 27, matching Table 2. Both programs recorded 10,001 schedules.
-- The Misc group contains SafeStack, a 3-thread program from `evaluation/SafeStack`. Table 2 labels it AF, marks the bug depth as not applicable, and reports no bug across 6,519 schedules. These runs recorded 0 errors in 135 schedules.
-- The Splash2 group contains barnes, fft, and lu from `evaluation/Splash2`. Each program has 2 threads and is labeled AF at depth 1. Table 2 marks the schedule column L for barnes and fft, and lists 6,129 schedules for lu. The first bug occurred at schedule 2 for all three programs. The runs recorded 10,001 schedules.
-- The RADBench group contains five 2-thread programs from `evaluation/RADBench`. Table 2 labels bug2 through bug4 AF and bug5 and bug6 DL. It marks the schedule column L for bug2 through bug5, and lists 2,950 schedules for bug6. `RADBench.bug5` recorded 0 errors. `RADBench.bug6` recorded 330 ± 11.5 timeouts, compared with 340 buggy schedules in Table 2.
+- I reproduced the 36 SCTBench programs in Table 2. The programs belong to seven groups: CS (18), CB (3), Chess (4), Inspect (2), Misc (1), Splash2 (3), and RADBench (5). I aimed for three repetitions per program.
+- I used the official image `wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc`, which provides Ubuntu 18.04.5, GCC 7.5.0, Clang/LLVM 10.0.0, Python 3.6.9, and PERIOD commit `b6f72a7`. I set bug depth 3 and a schedule budget of 10,000, or 100,000 for `CS.twostage_100_bad`. My host was an Intel Core i7-13650HX under WSL2.
+- I submitted 105 valid repetitions. `CS.account_bad`, `CS.queue_bad`, `Splash2.barnes`, `Splash2.fft`, and `RADBench.bug3` now have three valid repetitions. I recovered the repetitions that were missing from my first submission from the local experiment tree, together with their scheduler logs. `RADBench.bug4` still has no valid run in my submission. Its three attempts stop during PERIOD's 5-second dry run, before any schedule is explored, so I do not record them as a failure to find a bug.
+- In the CS group I ran 18 programs from `evaluation/CS`, with 2 to 100 threads. Table 2 labels most of them AF and two of them DL, at published depths of 1 or 2. My runs of `CS.reorder_3_bad`, `CS.reorder_4_bad`, and `CS.reorder_5_bad` match Table 2. My run of `CS.deadlock01_bad` matches the published total of 14 schedules and records 6 timeouts with 0 errors.
+- In the CB group I ran aget, stringbuffer, and pbzip2 from `evaluation/CB`. Table 2 labels aget and stringbuffer AF, and lists BOF, NPD, and UAF rows for pbzip2. My run of `CB.stringbuffer` matches the published total of 163 schedules. My run of `CB.pbzip2` recorded 104 ± 8.9 error interleavings.
+- In the Chess group I ran four 3-thread work-stealing queues from `evaluation/Chess`. Table 2 labels WSQ and IWSQ AF at depth 3, and lists both BOF and AF for SWSQ and IWSQWS, whose schedule column is marked L. My run of `Chess.WSQ` matches the published count of 15 error interleavings. My runs of `Chess.SWSQ` and `Chess.IWSQWS` recorded 10,001 schedules.
+- In the Inspect group I ran `qsort_mt` (3 threads) and `boundedBuffer` (4 threads) from `evaluation/Inspect_benchmarks`. Table 2 labels both AF at depth 2. My run of `Inspect.qsort_mt` found the first bug at schedule 27, matching Table 2. Both of my runs recorded 10,001 schedules.
+- In the Misc group I ran SafeStack, a 3-thread program from `evaluation/SafeStack`. Table 2 labels it AF, marks the bug depth as not applicable, and reports no bug across 6,519 schedules. My run recorded 0 errors in 135 schedules.
+- In the Splash2 group I ran barnes, fft, and lu from `evaluation/Splash2`. Each program has 2 threads and is labeled AF at depth 1. Table 2 marks the schedule column L for barnes and fft, and lists 6,129 schedules for lu. In my runs the first bug occurred at schedule 2 for all three programs, and I recorded 10,001 schedules.
+- In the RADBench group I ran five 2-thread programs from `evaluation/RADBench`. Table 2 labels bug2 through bug4 AF and bug5 and bug6 DL. It marks the schedule column L for bug2 through bug5, and lists 2,950 schedules for bug6. My run of `RADBench.bug5` recorded 0 errors. My run of `RADBench.bug6` recorded 330 ± 11.5 timeouts, compared with 340 buggy schedules in Table 2.
 
 Contributor: 1240019547 邱洋.
 
@@ -110,9 +110,9 @@ Contributor: 1240016737 刘语萱.
 
 ## IPB and PCT Contributions – 邱洋 (1240019547)
 
-This section supplements the previous weekly progress records and summarizes the IPB and PCT columns of Table 1 completed and documented by **1240019547 邱洋** (GitHub: [Aeyoung0701](https://github.com/Aeyoung0701)).
+I add this section to the weekly progress records. I measured the IPB and PCT columns of Table 1 (GitHub: [Aeyoung0701](https://github.com/Aeyoung0701)).
 
-The measurements use SCTBench's Maple and Pin schedulers on the official ConVul CVE sources. They are not PERIOD instrumentation runs. Each method directory contains its protocol, environment record, campaign logs, and summary tables.
+I used SCTBench's Maple and Pin schedulers on the official ConVul CVE sources. I did not use PERIOD instrumentation. I put the protocol, environment record, campaign logs, and summary tables in each method directory.
 
 ### 1. Completed Programs
 
@@ -125,11 +125,11 @@ The measurements use SCTBench's Maple and Pin schedulers on the official ConVul 
 | [CVE-2016-7911](Table%201%20baseline%20reproduction/IPB/README.md) | 10/10 detected; first 3, explored 122, buggy 38 | 10/10 detected; first 5.5 ± 3.5, buggy 2441.5 ± 1429.7 |
 | [CVE-2016-9806](Table%201%20baseline%20reproduction/IPB/README.md) | 0/10 signal 11; explored 226, buggy 0 | 0/10 signal 11; buggy 0 |
 
-Each program has ten IPB campaigns and ten PCT campaigns. A signal 11 crash is a program-level count. Where Table 1 prints two bug rows, both rows are kept and the count is not split between them.
+I ran ten IPB campaigns and ten PCT campaigns for each program. I count a signal 11 crash as the program-level bug. Where Table 1 prints two bug rows, I keep both rows and I do not split the count between them.
 
 ### 2. Ten-campaign Experimental Results
 
-IPB values are schedules to the first bug, schedules explored, and buggy schedules. PCT values are schedules to the first bug and buggy schedules over 10,000 schedules. Entries are the mean ± sample standard deviation of the ten campaigns.
+For IPB I report schedules to the first bug, schedules explored, and buggy schedules. For PCT I report schedules to the first bug and buggy schedules over 10,000 schedules. Each entry is the mean ± sample standard deviation of my ten campaigns.
 
 | Program | IPB first / explored / buggy | PCT first / buggy |
 |---|---|---|
@@ -140,9 +140,9 @@ IPB values are schedules to the first bug, schedules explored, and buggy schedul
 | CVE-2016-7911 | 3 ± 0 / 122 ± 0 / 38 ± 0 | 5.5 ± 3.5 / 2441.5 ± 1429.7 |
 | CVE-2016-9806 | no signal 11 / 226 ± 0 / 0 ± 0 | no signal 11 / 0 ± 0 |
 
-`CVE-2011-2183` IPB campaigns form two groups of five. Five campaigns have bounds 0 through 4 equal to 61 schedules and 5 buggy schedules. The other five have bounds 0 through 4 equal to 98 schedules and 11 buggy schedules, with the first bug at schedule 8.
+My `CVE-2011-2183` IPB campaigns form two groups of five. In five campaigns, bounds 0 through 4 explore 61 schedules and 5 buggy schedules. In the other five, bounds 0 through 4 explore 98 schedules and 11 buggy schedules, and the first bug is at schedule 8.
 
-The PCT logs for `CVE-2009-3547` and `CVE-2011-2183` name different source files. Their signal 11 counts are the same in every repetition.
+The PCT logs I saved for `CVE-2009-3547` and `CVE-2011-2183` name different source files. The signal 11 counts are the same in every repetition.
 
 ### 3. Comparison with Published Table 1
 
@@ -157,17 +157,17 @@ The PCT logs for `CVE-2009-3547` and `CVE-2011-2183` name different source files
 | CVE-2015-7550 | IPB, bounds 0–5 | — | 8 / 95 / 14 | Bound 5 is included in the executed protocol |
 | CVE-2016-9806 | IPB explored | 226 | 226 | Match on the schedule count; buggy schedules are 0 |
 
-The other measured cells differ from the printed Table 1 cells. The campaign logs and per-bound counts are in the method READMEs.
+My other measured cells differ from the printed Table 1 cells. I put the campaign logs and per-bound counts in the method READMEs.
 
 ### 4. Reproduction Artifacts and Documentation
 
-The method directories preserve the materials needed to inspect the campaigns:
+I kept the materials needed to inspect the campaigns:
 
-- Environment record, source checksums, and the scheduler protocol.
-- Ten IPB campaign logs and ten PCT campaign logs for each finished program.
-- Per-campaign metrics and the generated summary tables.
+- My environment record, source checksums, and the scheduler protocol.
+- Ten IPB campaign logs and ten PCT campaign logs for each program I finished.
+- My per-campaign metrics and the summary tables I generated.
 
-The campaigns ran in an Ubuntu 14.04.6 guest, kernel 3.13.0-170-generic, under QEMU with WHPX, using Pin 2.12 from SCTBench commit `d59ab26ddaedcd575ffb6a1f5e9711f7d6d2d9f2` and GCC 4.8.
+I ran the campaigns in an Ubuntu 14.04.6 guest, kernel 3.13.0-170-generic, under QEMU with WHPX, using Pin 2.12 from SCTBench commit `d59ab26ddaedcd575ffb6a1f5e9711f7d6d2d9f2` and GCC 4.8.
 
 - [IPB](Table%201%20baseline%20reproduction/IPB/README.md)
 - [PCT](Table%201%20baseline%20reproduction/PCT/README.md)
