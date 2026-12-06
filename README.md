@@ -137,10 +137,6 @@ These are documented limits on comparability, not proven causes for every discre
 
 **Contributor: 1240016737 刘语萱**
 
----
-
-**Contributor: 1240016737 刘语萱**
-
 #### CVE Benchmark Reproduction – 赵士锦 (1240033600)
 
 Reproduced six CVE concurrency benchmarks using the official PERIOD environment.
