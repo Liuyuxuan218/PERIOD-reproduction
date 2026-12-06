@@ -25,7 +25,9 @@ Additionally, a separate reproduction attempt was conducted using WSL2 (preserve
 
 **Objective.** The PERIOD column of Table 2 was reproduced with three repetitions per program, bug depth 3, and `run_PDS.py`, in the image recorded in [environment/README.md](environment/README.md).
 
-**What to read first.** [SCTBench reproduction](SCTBench%20reproduction/README.md) is the entry point. It states how a cell is classified as matched, roughly matched, or distinct, and it links each program group, the scheduler logs, and the commands required to repeat that group.
+**Summary.** Each comparison cell is placed in one of three classes. A cell is matched when the measured mean equals the published value. Where Table 2 prints `L`, equality with the configured schedule budget is treated as a match. A cell is roughly matched when the absolute relative difference is at most 20%. A cell is distinct when the difference exceeds that margin.
+
+**Organization.** [SCTBench reproduction](SCTBench%20reproduction/README.md) is the entry point and holds the classified tables. The programs are divided into seven group directories: CS, CB, Chess, Inspect, Misc, Splash2, and RADBench. Each group contains its own README, environment note, manifest, and `scripts/run_sctbench.py` with `scripts/analyze.py`. Completed repetitions are stored under `results/cases/<program>/repNN/`, and `results/evidence.md` links the scheduler log for each repetition.
 
 **Contributor: 1240019547 邱洋.**
 
@@ -135,9 +137,11 @@ Detailed reproduction procedures, experimental logs, result summaries, and Addre
 
 ### IPB and PCT Comparison
 
-**Objective.** The IPB and PCT columns of Table 1 were measured on six ConVul CVE programs, with ten campaigns of each scheduler. Both schedulers are the Maple and Pin implementations in SCTBench. The campaigns were executed in an Ubuntu 14.04 guest because Pin 2.12 does not run in the PERIOD container.
+**Objective.** The IPB and PCT columns of Table 1 were measured on six ConVul CVE programs, with ten campaigns of each scheduler. Both schedulers are the Maple and Pin implementations in SCTBench. These campaigns use an Ubuntu 14.04 guest. Pin 2.12 does not run in the PERIOD container used for the Table 2 measurements.
 
-**What to read first.** [CVE Comparison](CVE%20Comparison/results.md) is the entry point. It applies the same matched, roughly matched, and distinct classification used for Table 2, and it links the campaign logs. The guest construction and the command for one campaign are in the [reproduction procedure](CVE%20Comparison/REPRODUCE.md).
+**Summary.** The same three classes are used. A cell is matched when the measured value equals the published value, roughly matched when the absolute relative difference is at most 20%, and distinct when the difference exceeds that margin. For IPB, the three quantities are the first-bug schedule, the number of schedules explored, and the number of buggy schedules. For PCT, the quantities are the first-bug schedule and the number of buggy schedules.
+
+**Organization.** [CVE Comparison](CVE%20Comparison/README.md) is the entry point. [results.md](CVE%20Comparison/results.md) holds the classified tables. [REPRODUCE.md](CVE%20Comparison/REPRODUCE.md) gives the guest construction and the command for one campaign. The directories `IPB/` and `PCT/` each contain a protocol, an environment note, and the campaign records under `results/cases/<CVE>/repNN/`.
 
 **Contributor: 1240019547 邱洋.**
 
