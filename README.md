@@ -157,7 +157,7 @@ Detailed reproduction procedures, experimental logs, result summaries, and Addre
 
 **Contributor: 1240033600 赵士锦.**
 
-## IPB and PCT Contributions – 邱洋 (1240019547)
+### IPB and PCT Contributions
 
 I reproduced the IPB and PCT columns of Table 1 for six CVE programs. Each finished program has ten IPB campaigns and ten PCT campaigns. I used SCTBench's Maple and Pin schedulers on the official ConVul sources.
 
