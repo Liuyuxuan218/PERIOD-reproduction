@@ -1,8 +1,8 @@
-# How I built the guest and ran one campaign
+# Reproduction of the CVE Comparison
 
-IPB and PCT are SCTBench's Maple and Pin 2.12 schedulers. Pin 2.12 runs on the Ubuntu 14.04 guest below. It does not run on the WSL kernel I use with Docker, so I did not run these campaigns inside the container described in [environment/README.md](../environment/README.md). That file is the setup for the PERIOD image. This file is the setup for the CVE comparison.
+IPB and PCT were executed with the Maple and Pin 2.12 schedulers in SCTBench. Those campaigns require the Ubuntu 14.04 guest specified below. The container documented in [environment/README.md](../environment/README.md) is the environment used for the PERIOD image and for the Table 2 measurements.
 
-The guest I used was Ubuntu 14.04.6, kernel `3.13.0-170-generic`, GCC 4.8.4, QEMU with WHPX, and Pin 2.12 from SCTBench commit `d59ab26ddaedcd575ffb6a1f5e9711f7d6d2d9f2`.
+The guest was Ubuntu 14.04.6, kernel `3.13.0-170-generic`, GCC 4.8.4, under QEMU with WHPX, with Pin 2.12 from SCTBench commit `d59ab26ddaedcd575ffb6a1f5e9711f7d6d2d9f2`.
 
 ## 1. Create the guest
 
@@ -12,7 +12,7 @@ Install QEMU with the WHPX accelerator. Download the Ubuntu 14.04 cloud image:
 https://cloud-images.ubuntu.com/trusty/current/trusty-server-cloudimg-amd64-disk1.img
 ```
 
-Create a qcow2 overlay, give it at least 20 GB, and boot it with 2 CPUs and 4 GB of RAM. Forward host port 2222 to guest port 22. The command I used is:
+Create a qcow2 overlay of at least 20 GB, and boot the guest with 2 CPUs and 4 GB of RAM. Forward host port 2222 to guest port 22. The invocation used for these campaigns is:
 
 ```text
 qemu-system-x86_64 -machine q35,accel=whpx -cpu qemu64 -m 4096 -smp 2 ^
@@ -49,7 +49,7 @@ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
 $PIN_HOME/pin.sh -injection child -- /bin/echo
 ```
 
-I saw `pin-ok`. I set `ptrace_scope` only inside this guest.
+A successful start prints `pin-ok`. The `ptrace_scope` setting above applies only inside this guest.
 
 ## 3. Compile one CVE and run IPB
 
@@ -59,12 +59,12 @@ Take the source from `evaluation/ConVul-CVE-Benchmarks/` in https://github.com/w
 g++ -g -fno-omit-frame-pointer -pthread -o target 2009-3547.cpp
 ```
 
-I did not use PERIOD's `build.sh`. From a fresh work directory that contains `target`, run one race profile and then one preemption bound. The environment variables I passed to `maple/script/maple/runner.py` are `PIN_HOME`, `MAPLE_HOME`, `PYTHONPATH`, `output=""`, `pb=1`, `delay_bound=0`, `timeout=120`, and `cpu=0`.
+PERIOD's `build.sh` is not used. From a fresh work directory that contains `target`, one race profile is run, followed by one preemption bound. The environment passed to `maple/script/maple/runner.py` is `PIN_HOME`, `MAPLE_HOME`, `PYTHONPATH`, `output=""`, `pb=1`, `delay_bound=0`, `timeout=120`, and `cpu=0`.
 
-- Race profile: `mode=race`, `limit=1`. I do not count this execution.
+- Race profile: `mode=race`, `limit=1`. This execution is excluded from the schedule count.
 - One IPB bound: `mode=chess`, `limit=10000`, `bound=0`. Repeat with `bound` from 0 through 5 for a full campaign. Each bound starts with a new `search.db`.
 
-A finished bound log contains `finished execution` lines and ends with `runner_exit`. `ERROR: signal 11` is the crash I count.
+A completed bound log contains `finished execution` lines and ends with `runner_exit`. `ERROR: signal 11` is the event counted as a buggy schedule.
 
 ## 4. Run PCT
 
@@ -74,16 +74,16 @@ Use the same binary and a fresh work directory.
 - `limit=10000`
 - `bug_depth=5`
 - `max_threads` equal to the number of `HandleThreadStart` lines in the race profile. For CVE-2009-3547 that number is 3.
-- `max_steps=64` for CVE-2009-3547, because the one-schedule probe printed `PCT NUM STEPS: 7` and I take at least 64.
-- One seed per campaign. My ten seeds are `202611231` through `202611240`, with `start_index=0`.
+- `max_steps=64` for CVE-2009-3547. A one-schedule probe printed `PCT NUM STEPS: 7`, and the campaign setting is at least 64.
+- One seed per campaign. The ten seeds are `202611231` through `202611240`, with `start_index=0`.
 
 A finished PCT log contains `finished execution 10000` and `runner_exit`.
 
-## 5. Finished logs already in this folder
+## 5. Records retained in this directory
 
-I already saved the ten campaigns. You can read them without rerunning the guest:
+The ten campaigns are already stored and can be inspected without reconstructing the guest.
 
 - IPB: `IPB/results/cases/<CVE>/repNN/metrics.json`
 - PCT: `PCT/results/cases/<CVE>/repNN/metrics.json`
 
-The matched cells are listed in [results.md](results.md).
+The comparison with Table 1 is given in [results.md](results.md).

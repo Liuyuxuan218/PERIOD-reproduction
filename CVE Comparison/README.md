@@ -1,18 +1,14 @@
 # CVE Comparison
 
-I compared the IPB and PCT columns of Table 1 on six official ConVul CVE programs. Each program has ten IPB campaigns and ten PCT campaigns.
+This directory compares the IPB and PCT columns of Table 1 on six ConVul programs. Each program was executed for ten IPB campaigns and ten PCT campaigns. IPB is the systematic preemption-bounding scheduler, and PCT is the probabilistic scheduler, both taken from SCTBench rather than from PERIOD instrumentation.
 
-## Where to start
+The comparison is separated into matched cells, roughly matched cells, and distinct results in [results.md](results.md). A matched cell equals the published value. A roughly matched cell differs by at most 20% in relative terms.
 
-| I want to… | Open |
+| Purpose | Location |
 |---|---|
-| See the cells that match the paper | [results.md](results.md) |
-| Build the guest and run one campaign | [REPRODUCE.md](REPRODUCE.md) |
-| Read one IPB campaign | [IPB/results/cases](IPB/results/cases) |
-| Read one PCT campaign | [PCT/results/cases](PCT/results/cases) |
+| Comparison with Table 1 | [results.md](results.md) |
+| Construction of the guest and execution of one campaign | [REPRODUCE.md](REPRODUCE.md) |
+| IPB protocol and records | [IPB/README.md](IPB/README.md) |
+| PCT protocol and records | [PCT/README.md](PCT/README.md) |
 
-## How I count a result
-
-A campaign is one full search, not one schedule. I count a line that contains `ERROR: signal 11` as a buggy schedule. The three IPB numbers are, in order, schedules until the first bug, schedules explored, and buggy schedules. PCT uses the first two of those ideas: schedules until the first bug, and buggy schedules, over 10,000 schedules.
-
-Open `metrics.json` inside a repetition for those counts. Open `bound-0.log.gz` through `bound-5.log.gz` for an IPB search, or `pct.log.gz` for a PCT search.
+A campaign is one search. A line containing `signal 11` is counted as a buggy schedule. For IPB, the three reported quantities are the schedule of the first bug, the number of schedules explored, and the number of buggy schedules. For PCT, the reported quantities are the schedule of the first bug and the number of buggy schedules in a budget of 10,000. The corresponding logs are `bound-0.log.gz` through `bound-5.log.gz` for IPB and `pct.log.gz` for PCT.

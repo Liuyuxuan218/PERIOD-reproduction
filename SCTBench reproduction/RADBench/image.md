@@ -1,6 +1,6 @@
 # PERIOD image identifier
 
-I used this image for the measurements in this group. Pull it before following section 4 of the README.
+This image was used for the measurements in this group. It should be pulled before the commands under How to rerun this group.
 
 Checked 2026-11-13 against Docker Hub and the local engine.
 

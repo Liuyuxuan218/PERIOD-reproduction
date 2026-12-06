@@ -1,15 +1,24 @@
 # CB
 
-I ran aget, stringbuffer, and pbzip2 from `evaluation/CB`, three repetitions each.
+The CB programs were executed for three repetitions with PERIOD. The classification criterion is stated in [../README.md](../README.md). Every matched and roughly matched cell for this group is listed below.
 
-## Results that match Table 2
+## Matched results
 
-| Program | Paper | My three repetitions |
-|---|---|---|
-| CB.stringbuffer | 163 schedules | 163 |
-| CB.aget-bug | first bug 9 | 9 |
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| CB.stringbuffer | schedules | 163 | 163 |
+| CB.aget-bug | first bug | 9 | 9 |
 
-Open `results/cases/CB.stringbuffer/rep01/metrics.json` or `results/cases/CB.aget-bug/rep01/metrics.json`. The scheduler logs are linked from [results/evidence.md](results/evidence.md).
+## Roughly matched results
+
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| CB.aget-bug | errors | 679 | 702.7 ± 11.6 |
+| CB.pbzip2 | schedules | 1626 | 1609.3 ± 200.4 |
+
+## Distinct results
+
+`CB.stringbuffer` agrees with Table 2 on the schedule total of 163. It records 4 error interleavings and a first bug at schedule 121, against the published values of 16 error interleavings and a first bug at schedule 12.
 
 ## Environment
 
@@ -140,6 +149,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
-## Where this sits in Table 2
+## Relation to Table 2
 
-The matching cells are in the table at the top of this file and in [../README.md](../README.md).
+The cells above are the matched, roughly matched, and distinct results for this group. The combined comparison is given in [../README.md](../README.md).

@@ -1,29 +1,47 @@
 # CS
 
-I ran the 18 CS programs from `evaluation/CS` with PERIOD, three repetitions each. The cells that match Table 2 are below. The full index is in [../README.md](../README.md).
+The CS programs were executed for three repetitions with PERIOD. The criterion used to separate matched, roughly matched, and distinct cells is stated in [../README.md](../README.md). Every matched and roughly matched cell for this group is listed below.
 
-Three numbers mean schedules explored, error interleavings, and the first bug schedule.
+## Matched results
 
-## Results that match Table 2
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| CS.reorder_3_bad | schedules, errors, first bug | 27 / 6 / 6 | 27 / 6 / 6 |
+| CS.reorder_4_bad | schedules, errors, first bug | 100 / 12 / 9 | 100 / 12 / 9 |
+| CS.reorder_5_bad | schedules, errors, first bug | 225 / 20 / 12 | 225 / 20 / 12 |
+| CS.account_bad | schedules | 65 | 65 |
+| CS.bluetooth_driver_bad | schedules; first bug | 205; 9 | 205; 9 |
+| CS.carter01_bad | schedules | 42 | 42 |
+| CS.deadlock01_bad | schedules | 14 | 14 |
+| CS.lazy01_bad | schedules; errors | 39; 12 | 39; 12 |
+| CS.reorder_10_bad | schedules; first bug | 2350; 27 | 2350; 27 |
+| CS.reorder_20_bad | schedules (`L`); first bug | 10000; 39 | 10000; 39 |
+| CS.stack_bad | schedules | 918 | 918 |
+| CS.token_ring_bad | schedules | 232 | 232 |
+| CS.twostage_100_bad | schedules (`L`) | 100000 | 100000 |
+| CS.twostage_bad | schedules; first bug | 33; 4 | 33; 4 |
+| CS.wronglock_3_bad | schedules; first bug | 172; 6 | 172; 6 |
+| CS.wronglock_bad | schedules; first bug | 1464; 10 | 1464; 10 |
 
-| Program | Paper | My three repetitions |
-|---|---|---|
-| CS.reorder_3_bad | 27 / 6 / 6 | 27 / 6 / 6 |
-| CS.reorder_4_bad | 100 / 12 / 9 | 100 / 12 / 9 |
-| CS.reorder_5_bad | 225 / 20 / 12 | 225 / 20 / 12 |
-| CS.deadlock01_bad | 14 schedules | 14 |
-| CS.account_bad | 65 schedules | 65 |
-| CS.bluetooth_driver_bad | 205 schedules, first bug 9 | 205, first bug 9 |
-| CS.lazy01_bad | 39 schedules, 12 errors | 39, 12 |
-| CS.reorder_10_bad | 2350 schedules, first bug 27 | 2350, first bug 27 |
-| CS.reorder_20_bad | first bug 39 | 39 |
-| CS.stack_bad | 918 schedules | 918 |
-| CS.token_ring_bad | 232 schedules | 232 |
-| CS.twostage_bad | 33 schedules, first bug 4 | 33, first bug 4 |
-| CS.wronglock_3_bad | 172 schedules, first bug 6 | 172, first bug 6 |
-| CS.wronglock_bad | 1464 schedules, first bug 10 | 1464, first bug 10 |
+## Roughly matched results
 
-Open `results/cases/<program>/rep01/metrics.json` for one repetition. The scheduler log is linked from [results/evidence.md](results/evidence.md).
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| CS.account_bad | errors | 26 | 26.3 ± 0.6 |
+| CS.reorder_10_bad | errors | 89 | 90 ± 2 |
+| CS.reorder_20_bad | errors | 2870 | 2848.7 ± 30.9 |
+| CS.token_ring_bad | errors | 58 | 53.3 ± 1.5 |
+| CS.token_ring_bad | first bug | 2 | 2.3 ± 0.6 |
+| CS.wronglock_3_bad | errors | 42 | 42.3 ± 0.6 |
+| CS.wronglock_bad | errors | 210 | 217.7 ± 2.1 |
+| CS.queue_bad | schedules | 998 | 975 ± 123 |
+| CS.queue_bad | errors | 119 | 137.3 ± 61.4 |
+| CS.stack_bad | errors | 144 | 117.7 ± 32.3 |
+| CS.circular_buffer_bad | first bug | 17 | 16.7 ± 0.6 |
+
+## Distinct results
+
+`CS.deadlock01_bad` agrees with Table 2 on the schedule total of 14 and records 0 error interleavings, together with 6 timeout interleavings. Table 2 reports 6 buggy schedules and a first bug at schedule 3. `CS.carter01_bad` agrees on the schedule total of 42 and records 0 error interleavings, against 11 published buggy schedules and a first bug at schedule 5.
 
 ## Environment
 
@@ -178,6 +196,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
-## Where this sits in Table 2
+## Relation to Table 2
 
-The matching cells are in the table at the top of this file and in [../README.md](../README.md).
+The cells above are the matched, roughly matched, and distinct results for this group. The combined comparison is given in [../README.md](../README.md).

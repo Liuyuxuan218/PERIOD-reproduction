@@ -1,14 +1,24 @@
 # Inspect
 
-I ran `qsort_mt` and `boundedBuffer` from `evaluation/Inspect_benchmarks`, three repetitions each.
+The Inspect programs were executed for three repetitions with PERIOD. The classification criterion is stated in [../README.md](../README.md). Every matched and roughly matched cell for this group is listed below.
 
-## Results that match Table 2
+## Matched results
 
-| Program | Paper | My three repetitions |
-|---|---|---|
-| Inspect.qsort_mt | first bug 27 | 27 |
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| Inspect.qsort_mt | first bug | 27 | 27 |
 
-Open `results/cases/Inspect.qsort_mt/rep01/metrics.json`. The scheduler log is linked from [results/evidence.md](results/evidence.md).
+## Roughly matched results
+
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| Inspect.qsort_mt | schedules | 8643 | 10001 ± 0 |
+| Inspect.qsort_mt | errors | 135 | 138.7 ± 2.3 |
+| Inspect.boundedbuffer | schedules (`L`) | 10000 | 10001 ± 0 |
+
+## Distinct results
+
+`Inspect.boundedbuffer` reaches the schedule budget denoted by `L`. Its error count is 714.3 ± 28.4, against the published count of 1514.
 
 ## Environment
 
@@ -138,6 +148,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
-## Where this sits in Table 2
+## Relation to Table 2
 
-The matching cells are in the table at the top of this file and in [../README.md](../README.md).
+The cells above are the matched, roughly matched, and distinct results for this group. The combined comparison is given in [../README.md](../README.md).

@@ -21,9 +21,7 @@ Additionally, a separate reproduction attempt was conducted using WSL2 (preserve
 
 ### Week 2 – SCTBench Reproduction
 
-I reproduced the PERIOD column of Table 2 with three repetitions of each finished program. I used the pinned image in [environment/README.md](environment/README.md), bug depth 3, and `run_PDS.py`.
-
-The cells that match the paper are in [SCTBench reproduction](SCTBench%20reproduction/README.md). The closest matches are `CS.reorder_3_bad` (27 / 6 / 6), `CS.reorder_4_bad` (100 / 12 / 9), and `CS.reorder_5_bad` (225 / 20 / 12). Three numbers mean schedules explored, error interleavings, and the first bug schedule.
+The PERIOD column of Table 2 was reproduced with three repetitions per program, using the image in [environment/README.md](environment/README.md), bug depth 3, and `run_PDS.py`. The comparison is reported in [SCTBench reproduction](SCTBench%20reproduction/README.md). Cells equal to the published values are listed as matched, including `CS.reorder_3_bad` (27 / 6 / 6), `CS.reorder_4_bad` (100 / 12 / 9), and `CS.reorder_5_bad` (225 / 20 / 12). Cells within a relative difference of 20% are listed as roughly matched. A separate section reports distinct results.
 
 **Contributor: 1240019547 邱洋.**
 
@@ -129,21 +127,19 @@ Detailed reproduction procedures, experimental logs, result summaries, and Addre
 
 ### IPB and PCT Contributions
 
-I reproduced the IPB and PCT columns of Table 1 for six CVE programs. Each finished program has ten IPB campaigns and ten PCT campaigns. I used SCTBench's Maple and Pin schedulers on the official ConVul sources.
+The IPB and PCT columns of Table 1 were measured for six CVE programs, with ten campaigns of each scheduler. The schedulers are SCTBench's Maple and Pin implementations, applied to the official ConVul sources. The comparison in [CVE Comparison](CVE%20Comparison/results.md) separates matched cells, roughly matched cells (relative difference at most 20%), and distinct results.
 
-The cells I matched are below. Three numbers mean first bug, schedules explored, and buggy schedules.
-
-| Program | What I matched | Paper | My result |
+| Program | Cell | Published | Measured |
 |---|---|---|---|
 | [CVE-2009-3547](CVE%20Comparison/results.md) | IPB, bounds 0–4 | 3 / 36 / 5 | 3 / 36 / 5 |
 | [CVE-2013-1792](CVE%20Comparison/results.md) | IPB, bounds 0–5 | 15 / 321 / 18 | 15 / 321 / 18 |
 | [CVE-2015-7550](CVE%20Comparison/results.md) | IPB, first row, bounds 0–4 | 8 / 73 / 11 | 8 / 73 / 11 |
-| [CVE-2011-2183](CVE%20Comparison/results.md) | IPB, five campaigns, bounds 0–4 | 8 / 98 / 11 | 8 / 98 / 11 |
-| [CVE-2009-3547](CVE%20Comparison/results.md) | PCT buggy schedules | 3333 | 3333.4 ± 48.5 |
+| [CVE-2011-2183](CVE%20Comparison/results.md) | IPB, campaigns 6–10, bounds 0–4 | 8 / 98 / 11 | 8 / 98 / 11 |
+| [CVE-2009-3547](CVE%20Comparison/results.md) | PCT, buggy schedules | 3333 | 3333.4 ± 48.5 |
 
-I explain how to read a campaign and where each log sits in [CVE Comparison](CVE%20Comparison/README.md). The step-by-step guest setup is in [How to reproduce](CVE%20Comparison/REPRODUCE.md).
+The three IPB quantities are the schedule of the first bug, the number of schedules explored, and the number of buggy schedules. The guest procedure is given in [REPRODUCE.md](CVE%20Comparison/REPRODUCE.md).
 
-I ran the campaigns in an Ubuntu 14.04.6 guest, kernel 3.13.0-170-generic, under QEMU with WHPX, using Pin 2.12 from SCTBench commit `d59ab26ddaedcd575ffb6a1f5e9711f7d6d2d9f2` and GCC 4.8.4.
+The campaigns were executed in an Ubuntu 14.04.6 guest, kernel 3.13.0-170-generic, under QEMU with WHPX, using Pin 2.12 from SCTBench commit `d59ab26ddaedcd575ffb6a1f5e9711f7d6d2d9f2` and GCC 4.8.4.
 
 **Contributor: 1240019547 邱洋 (GitHub: [Aeyoung0701](https://github.com/Aeyoung0701)).**
 

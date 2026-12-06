@@ -1,6 +1,6 @@
 # Splash2 environment
 
-I measured this group inside the pinned PERIOD image. The pull command and the container steps are in [environment/README.md](../../environment/README.md). Section 4 of this group's README runs only this group.
+This group was measured inside the pinned PERIOD image. The pull command and the container procedure are given in [environment/README.md](../../environment/README.md). The commands under How to rerun this group execute only this group.
 
 These measurements were produced by 1240019547 邱洋. The host and the container are different layers. The container uses the host kernel.
 

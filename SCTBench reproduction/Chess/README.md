@@ -1,14 +1,27 @@
 # Chess
 
-I ran the four work-stealing queues from `evaluation/Chess`, three repetitions each.
+The Chess programs were executed for three repetitions with PERIOD. The classification criterion is stated in [../README.md](../README.md). Every matched and roughly matched cell for this group is listed below.
 
-## Results that match Table 2
+## Matched results
 
-| Program | Paper | My three repetitions |
-|---|---|---|
-| Chess.WSQ | 15 error interleavings | 15 |
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| Chess.WSQ | errors | 15 | 15 |
 
-Open `results/cases/Chess.WSQ/rep01/metrics.json`. The scheduler log is linked from [results/evidence.md](results/evidence.md).
+## Roughly matched results
+
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| Chess.WSQ | first bug | 105 | 95.3 ± 5.8 |
+| Chess.IWSQ | schedules | 711 | 684 ± 25.2 |
+| Chess.IWSQ | errors | 17 | 16.3 ± 0.6 |
+| Chess.IWSQ | first bug | 108 | 120.7 ± 3.1 |
+| Chess.SWSQ | schedules (`L`) | 10000 | 10001 ± 0 |
+| Chess.IWSQWS | schedules (`L`) | 10000 | 10001 ± 0 |
+
+## Distinct results
+
+`Chess.WSQ` reproduces the published error count of 15. Its schedule total is 320.3 ± 23.1, against the published total of 434.
 
 ## Environment
 
@@ -140,6 +153,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
-## Where this sits in Table 2
+## Relation to Table 2
 
-The matching cells are in the table at the top of this file and in [../README.md](../README.md).
+The cells above are the matched, roughly matched, and distinct results for this group. The combined comparison is given in [../README.md](../README.md).

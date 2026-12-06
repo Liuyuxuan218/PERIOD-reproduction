@@ -1,14 +1,18 @@
 # Misc
 
-I ran SafeStack from `evaluation/SafeStack`, three repetitions.
+SafeStack was executed for three repetitions with PERIOD. The classification criterion is stated in [../README.md](../README.md).
 
-## Results that match Table 2
+## Matched results
 
-| Program | Paper | My three repetitions |
-|---|---|---|
-| Misc.safestack | no bug found | 0 errors |
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| Misc.safestack | errors | 0 | 0 |
 
-Open `results/cases/Misc.safestack/rep01/metrics.json`. The scheduler log is linked from [results/evidence.md](results/evidence.md).
+The measured error count agrees with the published report that no bug was found.
+
+## Distinct results
+
+The schedule total is 135, against the published total of 6519.
 
 ## Environment
 
@@ -137,6 +141,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
-## Where this sits in Table 2
+## Relation to Table 2
 
-The matching cells are in the table at the top of this file and in [../README.md](../README.md).
+The cells above are the matched, roughly matched, and distinct results for this group. The combined comparison is given in [../README.md](../README.md).

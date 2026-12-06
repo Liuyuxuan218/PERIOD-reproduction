@@ -1,23 +1,37 @@
-# Results I matched in Table 1
+# Comparison with Table 1
 
-I finished ten IPB campaigns and ten PCT campaigns for CVE-2009-3547, CVE-2011-2183, CVE-2013-1792, CVE-2015-7550, CVE-2016-7911, and CVE-2016-9806. This page lists the cells that match the paper.
+Ten IPB campaigns and ten PCT campaigns were completed for CVE-2009-3547, CVE-2011-2183, CVE-2013-1792, CVE-2015-7550, CVE-2016-7911, and CVE-2016-9806. A campaign is one search. An IPB result is reported as first bug / schedules explored / buggy schedules. A PCT result is reported as first bug / buggy schedules over 10,000 schedules. A line containing `signal 11` is counted as a buggy schedule. A value with `±` is the mean and sample standard deviation of the ten campaigns.
 
-Three numbers mean **first bug / schedules explored / buggy schedules**. A `±` value is the mean and sample standard deviation of the ten campaigns.
+A cell is **matched** when the measured value equals the published value. A cell is **roughly matched** when it is not equal and the absolute relative difference does not exceed 20%. Every cell in those two classes is listed below.
 
-| Program | Setting | Paper | My result | Log |
-|---|---|---|---|---|
-| CVE-2009-3547 | IPB bounds 0–4 | 3 / 36 / 5 | 3 / 36 / 5 | [rep01](IPB/results/cases/CVE-2009-3547/rep01/metrics.json) |
-| CVE-2013-1792 | IPB bounds 0–5 | 15 / 321 / 18 | 15 / 321 / 18 | [rep01](IPB/results/cases/CVE-2013-1792/rep01/metrics.json) |
-| CVE-2015-7550 | IPB bounds 0–4, first published row | 8 / 73 / 11 | 8 / 73 / 11 | [rep01](IPB/results/cases/CVE-2015-7550/rep01/metrics.json) |
-| CVE-2011-2183 | IPB bounds 0–4, five of my ten campaigns | 8 / 98 / 11 | 8 / 98 / 11 | [rep06](IPB/results/cases/CVE-2011-2183/rep06/metrics.json) |
-| CVE-2009-3547 | PCT buggy schedules | 3333 | 3333.4 ± 48.5 | [rep01](PCT/results/cases/CVE-2009-3547/rep01/metrics.json) |
+Campaign records are stored at `IPB/results/cases/<CVE>/repNN/metrics.json` and `PCT/results/cases/<CVE>/repNN/metrics.json`.
 
-## How to read one row
+## Matched results
 
-- **CVE-2009-3547 IPB.** In every campaign, bounds 0 through 4 explore 36 schedules and 5 buggy schedules, and the first bug is at schedule 3. That is the published cell. I also ran bound 5, so the full search I saved is 46 schedules and 6 buggy schedules.
-- **CVE-2013-1792 IPB.** All ten campaigns are identical: first bug 15, 321 schedules, 18 buggy schedules. That is the published cell.
-- **CVE-2015-7550 IPB.** Bounds 0 through 4 match the first published row: first bug 8, 73 schedules, 11 buggy schedules.
-- **CVE-2011-2183 IPB.** Campaigns 6 through 10 match the published cell on bounds 0 through 4: first bug 8, 98 schedules, 11 buggy schedules. Start at `rep06`.
-- **CVE-2009-3547 PCT.** Each campaign runs 10,000 schedules. The buggy-schedule mean is 3333.4 ± 48.5, next to the paper's 3333.
+| Program | Cell | Published | Measured |
+|---|---|---|---|
+| CVE-2009-3547 | IPB, bounds 0–4 | 3 / 36 / 5 | 3 / 36 / 5 |
+| CVE-2013-1792 | IPB, bounds 0–5 | 15 / 321 / 18 | 15 / 321 / 18 |
+| CVE-2015-7550 | IPB, first published row, bounds 0–4 | 8 / 73 / 11 | 8 / 73 / 11 |
+| CVE-2011-2183 | IPB, bounds 0–4, campaigns 6–10 | 8 / 98 / 11 | 8 / 98 / 11 |
+| CVE-2016-9806 | IPB, schedules explored | 226 | 226 |
 
-The same layout is repeated for `rep01` through `rep10` under `IPB/results/cases/<CVE>/` and `PCT/results/cases/<CVE>/`.
+For CVE-2009-3547 the agreement holds in all ten campaigns on bounds 0 through 4. Inclusion of bound 5 yields 46 schedules and 6 buggy schedules, with the first bug still at schedule 3. For CVE-2013-1792 the three quantities are identical in all ten campaigns. For CVE-2015-7550 the agreement is with the first published row on bounds 0 through 4; inclusion of bound 5 yields 95 schedules and 14 buggy schedules. For CVE-2011-2183 the published cell is reproduced by campaigns 6 through 10. For CVE-2016-9806 the explored-schedule count is identical across the ten campaigns.
+
+## Roughly matched results
+
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| CVE-2009-3547 | PCT, first bug | 5 | 4 ± 2.7 |
+| CVE-2009-3547 | PCT, buggy schedules | 3333 | 3333.4 ± 48.5 |
+| CVE-2011-2183 | PCT, first bug | 5 | 4 ± 2.7 |
+| CVE-2013-1792 | PCT, first bug | 61 | 56.5 ± 26.1 |
+| CVE-2016-7911 | PCT, first bug | 5 | 5.5 ± 3.5 |
+
+## Distinct results
+
+For CVE-2016-7911, IPB records a first bug at schedule 3, 122 schedules explored, and 38 buggy schedules, against the published cell 8 / 204 / 66.
+
+For CVE-2011-2183, PCT records 3333.4 ± 48.5 buggy schedules, against the published count of 394. The first-bug schedule remains near the published value of 5, as reported above.
+
+For CVE-2016-9806, none of the ten IPB campaigns and none of the ten PCT campaigns records `signal 11`. Table 1 reports 84 buggy IPB schedules and 1135 buggy PCT schedules. The IPB schedule total of 226 agrees with the published schedule count.

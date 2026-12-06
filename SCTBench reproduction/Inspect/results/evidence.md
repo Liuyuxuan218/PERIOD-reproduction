@@ -1,6 +1,6 @@
 # Scheduler logs
 
-Each line below is one finished repetition. Open `run.log.gz` to read the scheduler output that produced the numbers in the group README. `run.log.sha256` is the checksum of that log, and `command.json` is the command I ran.
+Each entry below is one completed repetition. `run.log.gz` is the scheduler output underlying the quantities in the group README. `run.log.sha256` is the checksum of that log, and `command.json` records the command.
 
 ## Repetitions
 

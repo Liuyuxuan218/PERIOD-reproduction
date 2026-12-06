@@ -1,16 +1,27 @@
 # Splash2
 
-I ran barnes, fft, and lu from `evaluation/Splash2`, three repetitions each.
+The Splash2 programs were executed for three repetitions with PERIOD. The classification criterion is stated in [../README.md](../README.md). Every matched and roughly matched cell for this group is listed below.
 
-## Results that match Table 2
+## Matched results
 
-| Program | Paper | My three repetitions |
-|---|---|---|
-| Splash2.barnes | first bug 2 | 2 |
-| Splash2.fft | first bug 2 | 2 |
-| Splash2.lu | first bug 2 | 2 |
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| Splash2.barnes | first bug | 2 | 2 |
+| Splash2.fft | first bug | 2 | 2 |
+| Splash2.lu | first bug | 2 | 2 |
 
-Open `results/cases/<program>/rep01/metrics.json`. The scheduler logs are linked from [results/evidence.md](results/evidence.md).
+## Roughly matched results
+
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| Splash2.barnes | schedules (`L`) | 10000 | 10001 ± 0 |
+| Splash2.barnes | errors | 1186 | 1357.3 ± 106.8 |
+| Splash2.fft | schedules (`L`) | 10000 | 10001 ± 0 |
+| Splash2.fft | errors | 3963 | 3911 ± 105.4 |
+
+## Distinct results
+
+`Splash2.lu` finds the first bug at schedule 2, in agreement with Table 2. The schedule total is 10001, against 6129, and the error count is 4740.3 ± 384.7, against 2848.
 
 ## Environment
 
@@ -141,6 +152,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
-## Where this sits in Table 2
+## Relation to Table 2
 
-The matching cells are in the table at the top of this file and in [../README.md](../README.md).
+The cells above are the matched, roughly matched, and distinct results for this group. The combined comparison is given in [../README.md](../README.md).

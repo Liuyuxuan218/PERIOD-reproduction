@@ -1,14 +1,29 @@
 # RADBench
 
-I ran the RADBench programs from `evaluation/RADBench` with three finished repetitions each for the programs in the table.
+The RADBench programs were executed for three repetitions with PERIOD. The classification criterion is stated in [../README.md](../README.md). Every matched and roughly matched cell for this group is listed below.
 
-## Results that match Table 2
+## Matched results
 
-| Program | Paper | My three repetitions |
-|---|---|---|
-| RADBench.bug5 | no bug found | 0 errors |
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| RADBench.bug5 | errors | 0 | 0 |
 
-Open `results/cases/RADBench.bug5/rep01/metrics.json`. The scheduler log is linked from [results/evidence.md](results/evidence.md).
+The measured error count agrees with the published report that no bug was found.
+
+## Roughly matched results
+
+| Program | Cell | Published | Measured |
+|---|---|---:|---:|
+| RADBench.bug2 | schedules (`L`) | 10000 | 8476.7 ± 141.4 |
+| RADBench.bug2 | errors | 9 | 8.7 ± 0.6 |
+| RADBench.bug3 | schedules (`L`) | 10000 | 10001.3 ± 0.6 |
+| RADBench.bug3 | errors | 3478 | 3803.3 ± 13.3 |
+| RADBench.bug5 | schedules (`L`) | 10000 | 10001.3 ± 0.6 |
+| RADBench.bug6 | schedules | 2950 | 3131.7 ± 12.4 |
+
+## Distinct results
+
+`RADBench.bug6` explores 3131.7 ± 12.4 schedules, near the published total of 2950, and records 0 error interleavings, against the published count of 340.
 
 ## Environment
 
@@ -140,6 +155,6 @@ To aggregate an external cases directory without copying it, pass that directory
 python3 "${GROUP}/scripts/analyze.py" "${SCT_DATA}/sctbench/cases"
 ```
 
-## Where this sits in Table 2
+## Relation to Table 2
 
-The matching cells are in the table at the top of this file and in [../README.md](../README.md).
+The cells above are the matched, roughly matched, and distinct results for this group. The combined comparison is given in [../README.md](../README.md).
