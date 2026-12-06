@@ -17,7 +17,7 @@ This repository records our weekly work on setting up, understanding, and reprod
 
 Additionally, a separate reproduction attempt was conducted using WSL2 (preserved in the archive).
 
-Contributors: 1240033600 赵士锦, 1240016737 刘语萱.
+**Contributors: 1240033600 赵士锦, 1240016737 刘语萱.**
 
 ### Week 2 – SCTBench Reproduction
 
@@ -25,7 +25,7 @@ I reproduced the PERIOD column of Table 2 with three repetitions of each finishe
 
 The cells that match the paper are in [SCTBench reproduction](SCTBench%20reproduction/README.md). The closest matches are `CS.reorder_3_bad` (27 / 6 / 6), `CS.reorder_4_bad` (100 / 12 / 9), and `CS.reorder_5_bad` (225 / 20 / 12). Three numbers mean schedules explored, error interleavings, and the first bug schedule.
 
-Contributor: 1240019547 邱洋.
+**Contributor: 1240019547 邱洋.**
 
 ### Week 3 – RQ3 Runtime Overhead Comparison
 
@@ -86,8 +86,6 @@ The results support the qualitative direction of Figure 7 on this subset. Exact 
 
 ### Week 4 – PERIOD Workload Extension and Robustness Evaluation
 
-**Contributor: 1240016737 刘语萱**
-
 **Goal and motivation.** I evaluated how different workload structures affect PERIOD's Key Points (KPs), first-error discovery, failing schedules, and search cost. A further experiment was motivated by **Limitation 2 of the paper: potentially insufficient coverage of meaningful Key Points**. I asked whether manually adding a semantically meaningful scheduling point could improve bug discovery—or simply add exploration overhead.
 
 **Experiments and file guide**
@@ -104,6 +102,10 @@ The results support the qualitative direction of Figure 7 on this subset. Exact 
 **Takeaway.** **More Key Points do not automatically mean more bugs found.** KPs guide schedule exploration, but their value depends on whether they participate in feasible, bug-relevant interleavings. KP counts should therefore be considered together with bug-triggering schedules, first-error discovery, and exploration cost.
 
 **How to review the work.** Start with the [Workload Extension overview README](PERIOD-workload-extension/README.md) for the shared motivation, configurations, and cross-experiment comparison. Then open each experiment README above for its design, results, figures, CSV data, scripts, and reproduction notes. The manual-augmentation README also documents its runner adjustment and limitations.
+
+**Contributor: 1240016737 刘语萱**
+
+---
 
 #### CVE Benchmark Reproduction – 赵士锦 (1240033600)
 
@@ -125,7 +127,7 @@ Detailed reproduction procedures, experimental logs, result summaries, and Addre
 
 **Contributor: 1240033600 赵士锦.**
 
-## IPB and PCT Contributions – 邱洋 (1240019547)
+### IPB and PCT Contributions
 
 I reproduced the IPB and PCT columns of Table 1 for six CVE programs. Each finished program has ten IPB campaigns and ten PCT campaigns. I used SCTBench's Maple and Pin schedulers on the official ConVul sources.
 
