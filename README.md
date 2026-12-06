@@ -86,48 +86,44 @@ The results support the qualitative direction of Figure 7 on this subset. Exact 
 
 ### Week 4 – PERIOD Workload Extension and Robustness Evaluation
 
-- Investigated the robustness of PERIOD under different workload structures. The goal was to understand how controlled workload perturbations affect Key Points and DKPS-related schedule exploration, bug-discovery behavior, and exploration cost, including first-error discovery round, failing schedules, and runtime.
-- Designed and evaluated three complementary workload extensions on 10 official CVE concurrency benchmarks:
-  - **Shared Mutex + Counter Workload:** added a process-wide mutex protecting a shared counter, introducing shared writes and synchronization contention.
-  - **Thread-local Mutex Workload:** added mutex creation and lock/unlock operations local to each worker, without sharing the added mutex across threads.
-  - **Shared Read-only Memory-access Workload:** initialized a shared table before worker creation and added worker-side read-only accesses, without worker-side writes or an additional mutex. The read source site was manually added to ConConfig as a scheduling point.
-- Used the same experiment matrix for each workload: workload levels `N = {0, 1, 2, 3, 4, 8}`, three repetitions per CVE and level (180 planned runs per workload), PERIOD depth bound 4, schedule budget 60, and a 5-second per-execution timeout. Runs used the pinned official image `wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc`.
-- Collected and analyzed initial Key Point counts, first-error discovery rounds, failing schedules, search runtime, and run-completion status. The archived datasets contain 178/180 valid runs for Shared Mutex + Counter, 166/180 for Thread-local Mutex, and 175/180 for Shared Read-only Memory.
-- Compared workload levels using benchmark-balanced summaries and matched N=0 versus N=8 runs. Across the three studies, the recorded Key Point count increased from N=0 to N=8, while the mean number of failing schedules did not increase. Search runtime also increased:
+**Contributor: 1240016737 刘语萱**
 
-  | Workload | Key Points (N=0 → N=8) | First-error round* (N=0 → N=8) | Failing schedules (N=0 → N=8) | Runtime (N=0 → N=8) |
-  |---|---:|---:|---:|---:|
-  | Shared Mutex + Counter | 11.60 → 27.60 | 5.40 → 11.59 | 7.87 → 6.13 | 2.48s → 2.90s |
-  | Thread-local Mutex | 11.60 → 21.60 | 5.37 → 9.56 | 7.87 → 6.60 | 2.51s → 3.18s |
-  | Shared Read-only Memory | 13.60 → 19.60 | 9.70 → 9.80 | 8.10 → 7.40 | 3.02s → 4.06s |
+**Goal and motivation.** I evaluated how different workload structures affect PERIOD's Key Points (KPs), first-error discovery, failing schedules, and search cost. A further experiment was motivated by **Limitation 2 of the paper: potentially insufficient coverage of meaningful Key Points**. I asked whether manually adding a semantically meaningful scheduling point could improve bug discovery—or simply add exploration overhead.
 
-  *First-error means include only benchmark groups with an observed first error; denominators can differ across workload levels. Failing schedules count error-triggering schedules/interleavings, not distinct bugs. Incomplete runs are retained and are not treated as zero.
-- The results suggest that increasing workload or the recorded Key Point structure does not automatically improve bug-discovery effectiveness. The observed effects vary by benchmark and workload type, and greater workload can increase search cost without increasing the number of failing schedules. The shared read-only experiment is specifically a memory-access workload with a manually added scheduling point; it should not be interpreted as automatic SVF discovery of additional static Key Points.
-- Organized the experiment configurations, run-level CSVs, per-CVE summaries, figures, plotting/retry scripts, and methodology in [PERIOD-workload-extension](PERIOD-workload-extension/README.md).
+**Experiments and file guide**
 
-#### Additional Experiment – Manual Augmentation of Meaningful Key Points
+| Study | What I did | Detailed README |
+|---|---|---|
+| **1. Shared Mutex + Counter** | Added a shared mutex-protected counter to 10 CVE benchmarks; varied workload level `N = 0, 1, 2, 3, 4, 8`. 178/180 runs completed. | [Open experiment README](PERIOD-workload-extension/experiments/01_shared_mutex_counter/README.md) |
+| **2. Thread-local Mutex** | Added a separate local mutex lifecycle to each worker, without sharing the added mutex across threads. 166/180 runs completed. | [Open experiment README](PERIOD-workload-extension/experiments/02_thread_local_mutex/README.md) |
+| **3. Shared Read-only Memory** | Added worker-side reads from a shared table initialized before thread creation; the read site was manually added to `ConConfig`. 175/180 runs completed. | [Open experiment README](PERIOD-workload-extension/experiments/03_shared_readonly_memory/README.md) |
+| **4. Manual Key Point Augmentation** | Added one manually selected source-level point to each of two CVEs, then compared Baseline and Augmented configurations (three repetitions per condition). | [Open experiment README](PERIOD-workload-extension/experiments/04_manual_keypoint_augmentation/README.md) |
 
-**Motivation: Limitation 2 – Potentially Insufficient Coverage of Meaningful Key Points.**
+**Main findings.** In the three workload studies, increasing `N` increased the recorded KP count, but did not increase failing schedules; search time generally rose, while first-error discovery did not consistently improve. In the manual augmentation study, each CVE gained one static `ConConfig` entry, but the dynamic `MaxKpNum` increased for only one benchmark, and error-triggering interleavings did not decrease.
 
-Our analysis of the paper's second limitation raised a specific question: if static analysis does not identify some semantically meaningful scheduling points, could PERIOD miss useful opportunities to explore bug-triggering thread interleavings? Key Points guide where PERIOD can control and observe concurrent execution, and they contribute to the dynamic Key Point Slices (DKPSs) used during schedule exploration. Therefore, adding a meaningful Key Point may expose additional scheduling opportunities and could, in principle, help reveal existing concurrency bugs.
+**Takeaway.** **More Key Points do not automatically mean more bugs found.** KPs guide schedule exploration, but their value depends on whether they participate in feasible, bug-relevant interleavings. KP counts should therefore be considered together with bug-triggering schedules, first-error discovery, and exploration cost.
 
-However, **the number of Key Points is not the same as the number of bugs**. A newly added point only helps when it participates in a feasible, bug-relevant interleaving. Its effect also depends on thread dependencies, execution reachability, and the finite schedule budget. More points may enlarge the candidate schedule space and increase exploration cost without improving bug discovery. Our hypothesis was therefore that manually adding a meaningful point might improve the exploration structure and bug-discovery effectiveness, but this needed to be tested rather than assumed.
+**How to review the work.** Start with the [Workload Extension overview README](PERIOD-workload-extension/README.md) for the shared motivation, configurations, and cross-experiment comparison. Then open each experiment README above for its design, results, figures, CSV data, scripts, and reproduction notes. The manual-augmentation README also documents its runner adjustment and limitations.
 
-- **Experimental design:** Selected one source-level memory-access point absent from the original SVF-generated `ConConfig` for each of two CVEs (CVE-2013-1792 and CVE-2017-15265). Compared the original configuration (**Baseline**) with a configuration containing exactly one additional manually selected point (**Augmented**). The original CVE source code and bug-triggering logic were unchanged. Each condition used three repetitions, PERIOD depth bound 4, and a schedule budget of 60 (12 final run records in total).
-- **Results:**
+#### CVE Benchmark Reproduction – 赵士锦 (1240033600)
 
-  | CVE | Static ConConfig entries (Baseline → Augmented) | Dynamic MaxKpNum | Mean error-triggering interleavings |
-  |---|---:|---:|---:|
-  | CVE-2013-1792 | 9 → 10 | 8 → 9 | 2.00 → 3.00 |
-  | CVE-2017-15265 | 16 → 17 | 11 → 11 | 1.33 → 1.67 |
+Reproduced six CVE concurrency benchmarks using the official PERIOD environment.
 
-  For CVE-2013-1792, the added static entry was also reflected in the dynamic `MaxKpNum`; for CVE-2017-15265, the dynamic value did not change. The mean error-triggering interleavings did not decrease in either benchmark. These are counts of error-triggering schedules/interleavings, **not counts of distinct bugs or vulnerabilities**. The observed wall-clock means were slightly lower in the Augmented runs, but three repetitions are insufficient to establish a reliable efficiency improvement. For CVE-2017-15265, the Rep 3 first-error index was unavailable, so its first-error comparison uses only two observations per condition.
-- **Interpretation:** The experiment does not support a simple “more Key Points means more bugs found” relationship. Adding a static point does not guarantee an increase in runtime-observed Key Points, and a higher Key Point count alone does not establish better bug-discovery effectiveness. The broader three-workload study also showed that Key Points increased from N=0 to N=8 while mean failing schedules decreased. Together, these results suggest that the *semantic relevance and participation of a Key Point in feasible bug-triggering interleavings* matter more than the raw count alone.
-- **Takeaway:** Key Points are important guidance for schedule exploration, but they are an exploration signal—not a direct measure of bug count or detection quality. PERIOD should be evaluated using Key Point structure together with bug-triggering schedules, first-error discovery, and exploration cost.
+- **Manual Reproduction:**
+  - [CVE-2009-3547](CVE%20reproduction/CVE-2009-3547/README.md): Manually performed compilation, instrumentation, PERIOD scheduling exploration, and error replay by following the benchmark reproduction instructions.
 
-Detailed configuration, run-level data, summary tables, figures, retry notes, and analysis scripts are available in [Manual Key Point Augmentation](PERIOD-workload-extension/experiments/04_manual_keypoint_augmentation/README.md).
+- **Script-based Reproduction:**
+  - [CVE-2013-1792](CVE%20reproduction/CVE-2013-1792/README.md)
+  - [CVE-2015-7550](CVE%20reproduction/CVE-2015-7550/README.md)
+  - [CVE-2016-1972](CVE%20reproduction/CVE-2016-1972/README.md)
+  - [CVE-2016-9806](CVE%20reproduction/CVE-2016-9806/README.md)
+  - [CVE-2017-15265](CVE%20reproduction/CVE-2017-15265/README.md)
 
-Contributor: 1240016737 刘语萱.
+  Each benchmark provides four scripts: `config.sh`, `run_experiment.sh`, `check_results.py`, and `replay_errors.sh`.
+
+Detailed reproduction procedures, experimental logs, result summaries, and AddressSanitizer replay records are preserved in the corresponding benchmark directories.
+
+**Contributor: 1240033600 赵士锦.**
 
 ## IPB and PCT Contributions – 邱洋 (1240019547)
 
@@ -150,103 +146,3 @@ I ran the campaigns in an Ubuntu 14.04.6 guest, kernel 3.13.0-170-generic, under
 **Contributor: 1240019547 邱洋 (GitHub: [Aeyoung0701](https://github.com/Aeyoung0701)).**
 
 ---
-
-## CVE Reproduction Contributions – 赵士锦 (1240033600)
-
-This section supplements the previous weekly progress records and summarizes five CVE benchmark reproductions completed and documented by **1240033600 赵士锦** (GitHub: [livfoor](https://github.com/livfoor)).
-
-The reproductions use the official PERIOD repository and preserve the original benchmark source files. Each benchmark directory contains its own reproduction guide, configuration, scripts, experiment logs, statistical summaries, and replay evidence.
-
-### 1. Completed CVE Benchmarks
-
-| Benchmark | Bug Type | Experiment Depth | Main Reproduction Result |
-|---|---|---:|---|
-| [CVE-2013-1792](CVE%20reproduction/CVE-2013-1792/README.md) | SEGV | 5 | 6 error interleavings in each run; first bug at schedule 13 |
-| [CVE-2015-7550](CVE%20reproduction/CVE-2015-7550/README.md) | NPD (ASAN SEGV) | 5 | 6 error interleavings in each run; first bug at schedule 3 |
-| [CVE-2016-1972](CVE%20reproduction/CVE-2016-1972/README.md) | SEGV, UAF, Double-free | 5 | 28 error interleavings per run, including all three observed error categories |
-| [CVE-2016-9806](CVE%20reproduction/CVE-2016-9806/README.md) | Double-free | 3 | 4 buggy schedules in each run; first bug at schedule 6 |
-| [CVE-2017-15265](CVE%20reproduction/CVE-2017-15265/README.md) | UAF | 5 | 1 UAF interleaving in each run; first bug at schedule 11 |
-
-### 2. Three-run Experimental Results
-
-The following table summarizes the recorded results of the three independent experiments for each benchmark.
-
-| Benchmark | First Bug Schedule (Runs 1/2/3) | Total Schedules (Runs 1/2/3) | Error Interleavings per Run | Timeouts per Run |
-|---|---:|---:|---:|---:|
-| CVE-2013-1792 | 13 / 13 / 13 | 179 / 179 / 179 | 6 / 6 / 6 | Not reported in summary |
-| CVE-2015-7550 | 3 / 3 / 3 | 14 / 14 / 14 | 6 / 6 / 6 | 0 / 0 / 0 |
-| CVE-2016-1972 | 3 / 3 / 3 | 354 / 346 / 346 | 28 / 28 / 28 | 0 / 0 / 0 |
-| CVE-2016-9806 | 6 / 6 / 6 | 42 / 42 / 42 | 4 / 4 / 4 | 0 / 0 / 0 |
-| CVE-2017-15265 | 11 / 11 / 11 | 96 / 96 / 96 | 1 / 1 / 1 | 0 / 0 / 0 |
-
-For CVE-2016-1972, each run discovered:
-
-| Error Category | Count per Run |
-|---|---:|
-| SEGV | 16 |
-| Heap-use-after-free | 11 |
-| Double-free | 1 |
-| **Total** | **28** |
-
-The mean number of explored schedules for CVE-2016-1972 was 348.67, with a sample standard deviation of 4.62.
-
-These error interleavings are schedule-level observations and should not be interpreted as counts of distinct vulnerabilities.
-
-### 3. Runtime Statistics
-
-Runtime statistics below are reported in seconds. They use the three-run mean and sample standard deviation from the corresponding archived aggregate CSV files.
-
-| Benchmark | Mean Runtime (s) | Sample Standard Deviation (s) |
-|---|---:|---:|
-| CVE-2013-1792 | 2.72996 | 0.22067 |
-| CVE-2015-7550 | 0.56808 | 0.17164 |
-| CVE-2016-9806 | 0.99112 | 0.66954 |
-| CVE-2017-15265 | 1.93387 | 1.35446 |
-
-CVE-2016-1972 is excluded from this normalized runtime table because its archived run logs contain raw timing values without a sufficiently established unit for conversion. The original timing records are preserved in its reproduction logs.
-
-### 4. AddressSanitizer Replay Validation
-
-Representative or complete replay executions were performed according to each benchmark's reproduction procedure.
-
-| Benchmark | Replay Executions | Successful Reproductions | Validated Error Type |
-|---|---:|---:|---|
-| CVE-2013-1792 | 18 | 18 | SEGV |
-| CVE-2015-7550 | 18 | 18 | NPD |
-| CVE-2016-1972 | 3 | 3 | SEGV, UAF, Double-free |
-| CVE-2016-9806 | 3 | 3 | Double-free |
-| CVE-2017-15265 | 3 | 3 | UAF |
-| **Total** | **45** | **45** | |
-
-For CVE-2016-1972, one representative error schedule was replayed for each of the three observed error categories. The three replay executions validate those categories; they do not represent all 84 discovered error records.
-
-### 5. Comparison with Published PERIOD Results
-
-Two reproductions have explicit three-metric comparisons against the published PERIOD results in their archived analysis.
-
-| Benchmark | Metric | Paper | Observed | Match |
-|---|---|---:|---:|---|
-| CVE-2016-9806 | First Bug Schedule | 6 | 6 | YES |
-| CVE-2016-9806 | Total Schedules | 42 | 42 | YES |
-| CVE-2016-9806 | Buggy Schedules | 4 | 4 | YES |
-| CVE-2017-15265 | First Bug Schedule | 11 | 11 | YES |
-| CVE-2017-15265 | Total Schedules | 96 | 96 | YES |
-| CVE-2017-15265 | Buggy Schedules | 1 | 1 | YES |
-
-For CVE-2016-1972, the paper reports 573 total schedules, whereas our three runs explored 354, 346, and 346 schedules (mean 348.67). Therefore, the total-schedule count does not exactly match the paper. The observed UAF count of 11 and double-free count of 1 match the corresponding reported counts. No exact paper-match claim is made for the other benchmarks in this section without a corresponding archived comparison.
-
-### 6. Reproduction Artifacts and Documentation
-
-The five benchmark directories preserve the materials needed to inspect and repeat the experiments:
-
-- Original benchmark source files and source metadata.
-- Configuration and experiment scripts.
-- Build logs and complete independent run logs.
-- Per-run error-triggering interleaving records where archived.
-- Per-run summaries and aggregate statistical CSV files.
-- Representative or complete AddressSanitizer replay logs and replay summaries.
-- Benchmark-specific reproduction instructions and conclusions.
-
-For detailed commands, environment requirements, file structures, and individual experimental results, refer to the corresponding benchmark README files linked above.
-
-**Contributor: 1240033600 赵士锦 (GitHub: [livfoor](https://github.com/livfoor)).**
