@@ -23,17 +23,9 @@ Additionally, a separate reproduction attempt was conducted using WSL2 (preserve
 
 ### Week 2 – SCTBench Reproduction
 
-**Objective.** The PERIOD column of Table 2 was reproduced under a fixed configuration: three repetitions per program, bug depth 3, and `run_PDS.py`, using the image recorded in [environment/README.md](environment/README.md).
+**Objective.** The PERIOD column of Table 2 was reproduced with three repetitions per program, bug depth 3, and `run_PDS.py`, in the image recorded in [environment/README.md](environment/README.md).
 
-**Records**
-
-| Item | Scope | Location |
-|---|---|---|
-| Table 2 comparison | Matched cells, roughly matched cells (relative difference at most 20%), and distinct results | [SCTBench reproduction](SCTBench%20reproduction/README.md) |
-
-**Principal results.** `CS.reorder_3_bad`, `CS.reorder_4_bad`, and `CS.reorder_5_bad` agree with Table 2 on schedules explored, error interleavings, and the first-bug schedule: 27 / 6 / 6, 100 / 12 / 9, and 225 / 20 / 12. Every additional cell equal to the published value, and every cell whose relative difference does not exceed 20%, is tabulated in that directory.
-
-**Review.** The directory index states the classification criterion and links each program group, its logs, and the commands required to repeat the group.
+**What to read first.** [SCTBench reproduction](SCTBench%20reproduction/README.md) is the entry point. It states how a cell is classified as matched, roughly matched, or distinct, and it links each program group, the scheduler logs, and the commands required to repeat that group.
 
 **Contributor: 1240019547 邱洋.**
 
@@ -143,18 +135,9 @@ Detailed reproduction procedures, experimental logs, result summaries, and Addre
 
 ### IPB and PCT Comparison
 
-**Objective.** The IPB and PCT columns of Table 1 were measured on six ConVul CVE programs. Ten IPB campaigns and ten PCT campaigns were executed for each program. Both schedulers are the Maple and Pin implementations in SCTBench.
+**Objective.** The IPB and PCT columns of Table 1 were measured on six ConVul CVE programs, with ten campaigns of each scheduler. Both schedulers are the Maple and Pin implementations in SCTBench. The campaigns were executed in an Ubuntu 14.04 guest because Pin 2.12 does not run in the PERIOD container.
 
-**Records**
-
-| Item | Scope | Location |
-|---|---|---|
-| Comparison with Table 1 | Matched cells, roughly matched cells (relative difference at most 20%), and distinct results | [CVE Comparison](CVE%20Comparison/results.md) |
-| Execution environment | Ubuntu 14.04.6, kernel 3.13.0-170-generic, QEMU with WHPX, Pin 2.12 (`d59ab26`), GCC 4.8.4 | [Reproduction procedure](CVE%20Comparison/REPRODUCE.md) |
-
-**Principal results.** IPB agrees with the published cells for CVE-2009-3547 on bounds 0–4 (3 / 36 / 5), CVE-2013-1792 (15 / 321 / 18), CVE-2015-7550 on bounds 0–4 (8 / 73 / 11), and CVE-2011-2183 in campaigns 6–10 (8 / 98 / 11). The three quantities are the first-bug schedule, the number of schedules explored, and the number of buggy schedules. For CVE-2009-3547, the PCT buggy-schedule mean is 3333.4 ± 48.5, against the published count of 3333.
-
-**Review.** The classification and the per-campaign logs are in the comparison document. The guest construction and the command for one campaign are in the reproduction procedure.
+**What to read first.** [CVE Comparison](CVE%20Comparison/results.md) is the entry point. It applies the same matched, roughly matched, and distinct classification used for Table 2, and it links the campaign logs. The guest construction and the command for one campaign are in the [reproduction procedure](CVE%20Comparison/REPRODUCE.md).
 
 **Contributor: 1240019547 邱洋.**
 
