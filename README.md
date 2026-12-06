@@ -17,7 +17,7 @@ This repository records our weekly work on setting up, understanding, and reprod
 
 Additionally, a separate reproduction attempt was conducted using WSL2 (preserved in the archive).
 
-Contributors: 1240033600 赵士锦, 1240016737 刘语萱.
+**Contributors: 1240033600 赵士锦, 1240016737 刘语萱.**
 
 ### Week 2 – SCTBench Reproduction
 
@@ -25,7 +25,7 @@ I reproduced the PERIOD column of Table 2 with three repetitions of each finishe
 
 The cells that match the paper are in [SCTBench reproduction](SCTBench%20reproduction/README.md). The closest matches are `CS.reorder_3_bad` (27 / 6 / 6), `CS.reorder_4_bad` (100 / 12 / 9), and `CS.reorder_5_bad` (225 / 20 / 12). Three numbers mean schedules explored, error interleavings, and the first bug schedule.
 
-Contributor: 1240019547 邱洋.
+**Contributor: 1240019547 邱洋.**
 
 ### Week 3 – RQ3 Runtime Overhead Comparison
 
