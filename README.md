@@ -159,6 +159,26 @@ Detailed configuration, run-level data, summary tables, figures, retry notes, an
 
 Contributor: 1240016737 刘语萱.
 
+#### CVE Benchmark Reproduction – 赵士锦 (1240033600)
+
+Reproduced six CVE concurrency benchmarks using the official PERIOD environment.
+
+- **Manual Reproduction:**
+  - [CVE-2009-3547](CVE%20reproduction/CVE-2009-3547/README.md): Manually performed compilation, instrumentation, PERIOD scheduling exploration, and error replay by following the benchmark reproduction instructions.
+
+- **Script-based Reproduction:**
+  - [CVE-2013-1792](CVE%20reproduction/CVE-2013-1792/README.md)
+  - [CVE-2015-7550](CVE%20reproduction/CVE-2015-7550/README.md)
+  - [CVE-2016-1972](CVE%20reproduction/CVE-2016-1972/README.md)
+  - [CVE-2016-9806](CVE%20reproduction/CVE-2016-9806/README.md)
+  - [CVE-2017-15265](CVE%20reproduction/CVE-2017-15265/README.md)
+
+  Each benchmark provides four scripts: `config.sh`, `run_experiment.sh`, `check_results.py`, and `replay_errors.sh`.
+
+Detailed reproduction procedures, experimental logs, result summaries, and AddressSanitizer replay records are preserved in the corresponding benchmark directories.
+
+**Contributor: 1240033600 赵士锦.**
+
 ## IPB and PCT Contributions – 邱洋 (1240019547)
 
 I reproduced the IPB and PCT columns of Table 1 for six CVE programs. Each finished program has ten IPB campaigns and ten PCT campaigns. I used SCTBench's Maple and Pin schedulers on the official ConVul sources.
@@ -180,103 +200,3 @@ I ran the campaigns in an Ubuntu 14.04.6 guest, kernel 3.13.0-170-generic, under
 **Contributor: 1240019547 邱洋 (GitHub: [Aeyoung0701](https://github.com/Aeyoung0701)).**
 
 ---
-
-## CVE Reproduction Contributions – 赵士锦 (1240033600)
-
-This section supplements the previous weekly progress records and summarizes five CVE benchmark reproductions completed and documented by **1240033600 赵士锦** (GitHub: [livfoor](https://github.com/livfoor)).
-
-The reproductions use the official PERIOD repository and preserve the original benchmark source files. Each benchmark directory contains its own reproduction guide, configuration, scripts, experiment logs, statistical summaries, and replay evidence.
-
-### 1. Completed CVE Benchmarks
-
-| Benchmark | Bug Type | Experiment Depth | Main Reproduction Result |
-|---|---|---:|---|
-| [CVE-2013-1792](CVE%20reproduction/CVE-2013-1792/README.md) | SEGV | 5 | 6 error interleavings in each run; first bug at schedule 13 |
-| [CVE-2015-7550](CVE%20reproduction/CVE-2015-7550/README.md) | NPD (ASAN SEGV) | 5 | 6 error interleavings in each run; first bug at schedule 3 |
-| [CVE-2016-1972](CVE%20reproduction/CVE-2016-1972/README.md) | SEGV, UAF, Double-free | 5 | 28 error interleavings per run, including all three observed error categories |
-| [CVE-2016-9806](CVE%20reproduction/CVE-2016-9806/README.md) | Double-free | 3 | 4 buggy schedules in each run; first bug at schedule 6 |
-| [CVE-2017-15265](CVE%20reproduction/CVE-2017-15265/README.md) | UAF | 5 | 1 UAF interleaving in each run; first bug at schedule 11 |
-
-### 2. Three-run Experimental Results
-
-The following table summarizes the recorded results of the three independent experiments for each benchmark.
-
-| Benchmark | First Bug Schedule (Runs 1/2/3) | Total Schedules (Runs 1/2/3) | Error Interleavings per Run | Timeouts per Run |
-|---|---:|---:|---:|---:|
-| CVE-2013-1792 | 13 / 13 / 13 | 179 / 179 / 179 | 6 / 6 / 6 | Not reported in summary |
-| CVE-2015-7550 | 3 / 3 / 3 | 14 / 14 / 14 | 6 / 6 / 6 | 0 / 0 / 0 |
-| CVE-2016-1972 | 3 / 3 / 3 | 354 / 346 / 346 | 28 / 28 / 28 | 0 / 0 / 0 |
-| CVE-2016-9806 | 6 / 6 / 6 | 42 / 42 / 42 | 4 / 4 / 4 | 0 / 0 / 0 |
-| CVE-2017-15265 | 11 / 11 / 11 | 96 / 96 / 96 | 1 / 1 / 1 | 0 / 0 / 0 |
-
-For CVE-2016-1972, each run discovered:
-
-| Error Category | Count per Run |
-|---|---:|
-| SEGV | 16 |
-| Heap-use-after-free | 11 |
-| Double-free | 1 |
-| **Total** | **28** |
-
-The mean number of explored schedules for CVE-2016-1972 was 348.67, with a sample standard deviation of 4.62.
-
-These error interleavings are schedule-level observations and should not be interpreted as counts of distinct vulnerabilities.
-
-### 3. Runtime Statistics
-
-Runtime statistics below are reported in seconds. They use the three-run mean and sample standard deviation from the corresponding archived aggregate CSV files.
-
-| Benchmark | Mean Runtime (s) | Sample Standard Deviation (s) |
-|---|---:|---:|
-| CVE-2013-1792 | 2.72996 | 0.22067 |
-| CVE-2015-7550 | 0.56808 | 0.17164 |
-| CVE-2016-9806 | 0.99112 | 0.66954 |
-| CVE-2017-15265 | 1.93387 | 1.35446 |
-
-CVE-2016-1972 is excluded from this normalized runtime table because its archived run logs contain raw timing values without a sufficiently established unit for conversion. The original timing records are preserved in its reproduction logs.
-
-### 4. AddressSanitizer Replay Validation
-
-Representative or complete replay executions were performed according to each benchmark's reproduction procedure.
-
-| Benchmark | Replay Executions | Successful Reproductions | Validated Error Type |
-|---|---:|---:|---|
-| CVE-2013-1792 | 18 | 18 | SEGV |
-| CVE-2015-7550 | 18 | 18 | NPD |
-| CVE-2016-1972 | 3 | 3 | SEGV, UAF, Double-free |
-| CVE-2016-9806 | 3 | 3 | Double-free |
-| CVE-2017-15265 | 3 | 3 | UAF |
-| **Total** | **45** | **45** | |
-
-For CVE-2016-1972, one representative error schedule was replayed for each of the three observed error categories. The three replay executions validate those categories; they do not represent all 84 discovered error records.
-
-### 5. Comparison with Published PERIOD Results
-
-Two reproductions have explicit three-metric comparisons against the published PERIOD results in their archived analysis.
-
-| Benchmark | Metric | Paper | Observed | Match |
-|---|---|---:|---:|---|
-| CVE-2016-9806 | First Bug Schedule | 6 | 6 | YES |
-| CVE-2016-9806 | Total Schedules | 42 | 42 | YES |
-| CVE-2016-9806 | Buggy Schedules | 4 | 4 | YES |
-| CVE-2017-15265 | First Bug Schedule | 11 | 11 | YES |
-| CVE-2017-15265 | Total Schedules | 96 | 96 | YES |
-| CVE-2017-15265 | Buggy Schedules | 1 | 1 | YES |
-
-For CVE-2016-1972, the paper reports 573 total schedules, whereas our three runs explored 354, 346, and 346 schedules (mean 348.67). Therefore, the total-schedule count does not exactly match the paper. The observed UAF count of 11 and double-free count of 1 match the corresponding reported counts. No exact paper-match claim is made for the other benchmarks in this section without a corresponding archived comparison.
-
-### 6. Reproduction Artifacts and Documentation
-
-The five benchmark directories preserve the materials needed to inspect and repeat the experiments:
-
-- Original benchmark source files and source metadata.
-- Configuration and experiment scripts.
-- Build logs and complete independent run logs.
-- Per-run error-triggering interleaving records where archived.
-- Per-run summaries and aggregate statistical CSV files.
-- Representative or complete AddressSanitizer replay logs and replay summaries.
-- Benchmark-specific reproduction instructions and conclusions.
-
-For detailed commands, environment requirements, file structures, and individual experimental results, refer to the corresponding benchmark README files linked above.
-
-**Contributor: 1240033600 赵士锦 (GitHub: [livfoor](https://github.com/livfoor)).**
