@@ -116,8 +116,6 @@ These are documented limits on comparability, not proven causes for every discre
 
 ### Week 4 – PERIOD Workload Extension and Robustness Evaluation
 
-**Contributor: 1240016737 刘语萱**
-
 **Goal and motivation.** I evaluated how different workload structures affect PERIOD's Key Points (KPs), first-error discovery, failing schedules, and search cost. A further experiment was motivated by **Limitation 2 of the paper: potentially insufficient coverage of meaningful Key Points**. I asked whether manually adding a semantically meaningful scheduling point could improve bug discovery—or simply add exploration overhead.
 
 **Experiments and file guide**
@@ -134,6 +132,10 @@ These are documented limits on comparability, not proven causes for every discre
 **Takeaway.** **More Key Points do not automatically mean more bugs found.** KPs guide schedule exploration, but their value depends on whether they participate in feasible, bug-relevant interleavings. KP counts should therefore be considered together with bug-triggering schedules, first-error discovery, and exploration cost.
 
 **How to review the work.** Start with the [Workload Extension overview README](PERIOD-workload-extension/README.md) for the shared motivation, configurations, and cross-experiment comparison. Then open each experiment README above for its design, results, figures, CSV data, scripts, and reproduction notes. The manual-augmentation README also documents its runner adjustment and limitations.
+
+---
+
+**Contributor: 1240016737 刘语萱**
 
 #### CVE Benchmark Reproduction – 赵士锦 (1240033600)
 
