@@ -133,9 +133,9 @@ These are documented limits on comparability, not proven causes for every discre
 
 **How to review the work.** Start with the [Workload Extension overview README](PERIOD-workload-extension/README.md) for the shared motivation, configurations, and cross-experiment comparison. Then open each experiment README above for its design, results, figures, CSV data, scripts, and reproduction notes. The manual-augmentation README also documents its runner adjustment and limitations.
 
----
-
 **Contributor: 1240016737 刘语萱**
+
+---
 
 #### CVE Benchmark Reproduction – 赵士锦 (1240033600)
 
